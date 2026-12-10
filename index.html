@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claro Campo</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#DA291C">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23DA291C'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+:root{--red:#DA291C;--ink:#111;--mut:#555;--bg:#f2f2f2;--card:#fff;--ok:#0a7a2f;--warn:#b45309;--line:#cfcfcf}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:17px/1.35 system-ui,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--red);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:20px}header small{opacity:.9}
+main{padding:10px 12px;max-width:640px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;padding:12px 4px;font-size:15px;font-weight:700;color:var(--mut);min-height:56px}
+nav button.on{color:var(--red);border-top:4px solid var(--red)}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:2px solid #999;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:90px}label{display:block;font-weight:700;margin:12px 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--red);background:#fff;color:var(--red);font:700 16px system-ui;text-decoration:none;cursor:pointer}
+.btn.p{background:var(--red);color:#fff}.btn.g{border-color:#128c3e;color:#128c3e}.btn.g.p{background:#128c3e;color:#fff}.btn.b{width:100%;margin-top:10px}
+.card{background:var(--card);border-radius:14px;padding:12px;margin:10px 0;border-left:8px solid var(--line);box-shadow:0 1px 3px #0003}
+.card.v{border-color:var(--red)}.card.h{border-color:var(--warn)}.card.x{border-color:#2563eb}
+.card h3{margin:0 0 2px;font-size:19px}.mut{color:var(--mut);font-size:15px}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:14px;font-weight:800;color:#fff;background:#666}
+.Caliente{background:#c2260c}.Tibio{background:#b45309}.Fr\00edo{background:#1d4ed8}.Cerrado{background:var(--ok)}.Seguimiento{background:#6d28d9}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sec{font-weight:900;font-size:16px;margin:16px 2px 0;text-transform:uppercase;letter-spacing:.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-block;margin:0;font-weight:600}.opt input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.opt span{display:inline-block;padding:11px 14px;border:2px solid #999;border-radius:99px;background:#fff;min-height:46px}
+.opt input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt input:focus-visible+span{outline:3px solid #2563eb}
+.row.t .opt{flex:1}.row.t .opt span{display:block;text-align:center;border-radius:10px;font-weight:800}
+.fs{border:2px solid var(--line);border-radius:12px;padding:4px 12px 12px;margin:14px 0;background:#fff}.fs legend{font-weight:900;padding:0 6px}
+.chk{display:flex;gap:10px;align-items:center;margin:0;padding:10px 0;font-weight:600}.chk input{width:26px;height:26px;min-height:0;flex:none}
+#m{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:20}
+#m>div{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:10px;z-index:30;display:none;max-width:90%}
+details summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--mut)}
+.err{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>Claro Campo</h1><small id="sub"></small></header>
+<main id="main"></main>
+<nav>
+<button data-a="tab" data-t="inbox">📋 Pendientes</button>
+<button data-a="tab" data-t="new">➕ Nuevo</button>
+<button data-a="tab" data-t="tools">🧰 Cierre/Respaldo</button>
+</nav>
+<div id="m"><div id="mc"></div></div>
+<div id="toast"></div>
+<script>
+const KEY='claro_campo_v1';
+let db={p:[],check:{}},tab='inbox',Q='',FLT='Todos';
+const ESTADOS=['Caliente','Tibio','Frío','Cerrado','Seguimiento'];
+const CHIPS=['Tiene CableSat','Tiene Tigo','Le interesa deportes/ESPN','Quiere Claro Video/Universal+','Lo consultará/quincena','Volver al pasar por la zona'];
+const EXTRAS=['HBO Max ($3 1er año)','FOX+ ($7)','NBA ($2.50)','One Baseball ($2.50–3)','Otro'];
+const CHECK=['DUI del titular (vigente)','Recibo de luz o agua','Correo electrónico','Validación de cobertura en la dirección','Datos del titular (nombre, teléfono, dirección exacta)','Confirmar paquete, extras y cajas adicionales'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const nowS=()=>{const d=new Date();return iso(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes())};
+const fdt=s=>{if(!s)return'';const[d,t]=s.split('T'),a=d.split('-');return a[2]+'/'+a[1]+' '+t};
+const days=s=>s?Math.round((new Date(iso(new Date())+'T00:00')-new Date(s+'T00:00'))/864e5):0;
+const fph=v=>{v=String(v).replace(/\D/g,'').slice(-8);return v.length>4?v.slice(0,4)+'-'+v.slice(4):v};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.p))db={p:d.p,check:d.check||{}}}}catch(e){toast('No se pudieron leer los datos guardados')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast('Error al guardar: exporta un respaldo');return false}}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2800)}
+function modal(h){$('#mc').innerHTML=h;$('#m').style.display='flex'}
+function closeM(){$('#m').style.display='none';$('#mc').innerHTML=''}
+const get=id=>db.p.find(p=>p.id===id);
+function pkg(p){const a=[];if(p.internet)a.push('Internet: '+p.internet);if(p.tv)a.push('TV 150 canales (87 HD + 63 est.)');if(p.fija)a.push('Línea fija');if(p.pos)a.push('Pospago');if(p.full)a.push('Full Claro');if(p.caja)a.push('Caja extra x'+(p.cajaQty||1));(p.extras||[]).forEach(x=>a.push(x));return a.join(' · ')||'Sin paquete definido'}
+function groups(list){const n=nowS(),t=iso(new Date()),g={v:[],h:[],x:[],s:[]};list.forEach(p=>{const r=p.rem;if(!r)g.s.push(p);else if(r.at<n)g.v.push(p);else if(r.at.slice(0,10)===t)g.h.push(p);else g.x.push(p)});[g.v,g.h,g.x].forEach(a=>a.sort((a,b)=>a.rem.at.localeCompare(b.rem.at)));g.s.sort((a,b)=>(b.last||'').localeCompare(a.last||''));return g}
+function filtered(){const q=Q.toLowerCase().trim(),qd=q.replace(/\D/g,'');return db.p.filter(p=>(FLT==='Todos'||p.estado===FLT)&&(!q||(p.name+' '+p.zone+' '+(p.ref||'')).toLowerCase().includes(q)||(qd&&p.phone.includes(qd))))}
+function card(p,cls){const d=days(p.last),r=p.rem,goal=r?r.goal:p.lastGoal;
+return `<div class="card ${cls}"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(p.name)}</h3><span class="badge ${p.estado}">${p.estado}</span></div>
+<div class="mut">📍 ${esc(p.zone)}${p.ref?' · '+esc(p.ref):''} · ☎ ${fph(p.phone)}</div>
+<div><b>${d===0?'Último contacto: hoy':'Hace '+d+' día'+(d>1?'s':'')+' sin contacto'}</b></div>
+${goal?`<div>🎯 Objetivo: ${esc(goal)}</div>`:''}
+${r?`<div class="${cls==='v'?'err':''}">${r.type==='Llamada'?'📞':'💬'} ${cls==='v'?'VENCIDO · ':''}${r.type} ${fdt(r.at)}</div>`:'<div class="mut">Sin recordatorio</div>'}
+<details><summary>Ver detalle</summary><div class="mut"><p>${esc(pkg(p))}</p>${p.pnotes?`<p>Notas de producto: ${esc(p.pnotes)}</p>`:''}${(p.chips||[]).length?`<p>${p.chips.map(esc).join(' · ')}</p>`:''}${(p.hist||[]).slice().reverse().map(h=>`<p>• ${fdt(h.at)} — ${esc(h.t)}</p>`).join('')}</div></details>
+<div class="acts"><button class="btn g p" data-a="wa" data-id="${p.id}">💬 WhatsApp</button><a class="btn p" href="tel:+503${p.phone}">📞 Llamar</a><button class="btn" data-a="done" data-id="${p.id}">✔ Hecho / Reprogramar</button><button class="btn" data-a="st" data-id="${p.id}">📝 Estado / Nota</button></div></div>`}
+function listHTML(){const g=groups(filtered());const S=(t,a,c)=>a.length?`<div class="sec">${t} (${a.length})</div>`+a.map(p=>card(p,c)).join(''):'';
+const h=S('🔴 Vencidos',g.v,'v')+S('🟠 Hoy',g.h,'h')+S('🔵 Próximos',g.x,'x')+S('Sin recordatorio',g.s,'');
+return h||'<p class="mut" style="text-align:center;margin-top:30px">No hay prospectos. Registra el primero en ➕ Nuevo después de salir de la puerta.</p>'}
+function renderInbox(){$('#main').innerHTML=`<input id="q" type="search" placeholder="Buscar nombre, teléfono o colonia" value="${esc(Q)}"><div class="row" style="margin-top:8px">${['Todos',...ESTADOS].map(s=>`<button class="btn ${FLT===s?'p':''}" style="min-height:40px;padding:0 10px" data-a="flt" data-s="${s}">${s}</button>`).join('')}</div><div id="list">${listHTML()}</div>`;
+$('#q').oninput=e=>{Q=e.target.value;$('#list').innerHTML=listHTML()}}
+const SC=f=>`<div class="row" style="margin-bottom:6px">${[['Hoy',0],['Mañana',1],['+3 días',3],['+1 sem',7]].map(([l,n])=>`<button type="button" class="btn" style="min-height:40px;padding:0 10px" data-a="sc" data-n="${n}" data-for="${f}">${l}</button>`).join('')}</div>`;
+const remFields=(x,def)=>`<label>Tipo de acción</label><div class="row t">${['Llamada','WhatsApp'].map(t=>`<label class="opt"><input type="radio" name="${x}type" value="${t}" ${(def||'WhatsApp')===t?'checked':''}><span>${t==='Llamada'?'📞':'💬'} ${t}</span></label>`).join('')}</div>
+<label>Fecha (elígela tú)</label>${SC(x+'date')}<input type="date" id="${x}date"><label>Hora exacta (elígela tú)</label><input type="time" id="${x}time"><label>Objetivo breve</label><input id="${x}goal" maxlength="120" placeholder="Ej: confirmar si decidió tras la quincena">`;
+function readRem(x){const date=$('#'+x+'date').value,time=$('#'+x+'time').value,type=(document.querySelector(`input[name=${x}type]:checked`)||{}).value;
+if(!date||!time)return{err:'Elige fecha y hora del recordatorio'};return{type,at:date+'T'+time,goal:$('#'+x+'goal').value.trim()}}
+function renderNew(){const o=(n,v,t)=>`<label class="opt"><input type="${t}" name="${n}" value="${esc(v)}"><span>${esc(v)}</span></label>`;
+$('#main').innerHTML=`<form id="f" novalidate><fieldset class="fs"><legend>Prospecto</legend>
+<label>Nombre</label><input id="name" autocomplete="off" maxlength="80">
+<label>Teléfono (8 dígitos)</label><input id="phone" inputmode="numeric" placeholder="7123-4567">
+<label>Zona</label><select id="zone"><option>San Miguel</option><option>Usulután</option><option>Otra</option></select>
+<label>Colonia / referencia</label><input id="ref" maxlength="100" placeholder="Ej: Col. Milagro de la Paz, casa azul"></fieldset>
+<fieldset class="fs"><legend>Paquete</legend><label>Internet</label><select id="internet"><option value="">— Sin definir —</option><option>100 MB oferta focalizada $20/mes</option><option>Plan desde $30</option><option>Otro plan</option></select>
+<label class="chk"><input type="checkbox" id="tv">TV 150 canales (87 HD + 63 est.) · ESPN/FOX · Claro Video + Universal+ + Atresplayer</label>
+<label class="chk"><input type="checkbox" id="fija">Línea fija</label>
+<label class="chk"><input type="checkbox" id="pos">Plan Pospago (desde $23)</label>
+<label class="chk"><input type="checkbox" id="full">Full Claro (Hogar desde $30 + Pospago desde $23)</label>
+<label class="chk"><input type="checkbox" id="caja">Caja extra</label><input type="number" id="cajaQty" min="1" value="1" style="display:none">
+<label>Extras / add-ons</label><div class="row">${EXTRAS.map(x=>o('extras',x,'checkbox')).join('')}</div>
+<label>Notas del producto</label><textarea id="pnotes" placeholder="Detalles de paquete, extras, promoción ofrecida…"></textarea></fieldset>
+<fieldset class="fs"><legend>Termómetro de cierre</legend><div class="row t">${['Caliente','Tibio','Frío'].map(t=>`<label class="opt"><input type="radio" name="temp" value="${t}"><span>${t==='Caliente'?'🔥':t==='Tibio'?'🌤':'❄'} ${t}</span></label>`).join('')}</div></fieldset>
+<fieldset class="fs"><legend>Relato de la reunión</legend><div class="row">${CHIPS.map(x=>o('chips',x,'checkbox')).join('')}</div><label>¿Qué pasó? (escribe o usa dictado del teclado)</label><textarea id="story"></textarea></fieldset>
+<fieldset class="fs"><legend>Recordatorio</legend><label class="chk"><input type="checkbox" id="remon" checked>Programar recordatorio</label><div id="rembox">${remFields('r_')}</div></fieldset>
+<div id="ferr" class="err"></div><button class="btn p b" type="submit">Guardar prospecto</button></form>`;
+$('#caja').onchange=e=>$('#cajaQty').style.display=e.target.checked?'block':'none';
+$('#remon').onchange=e=>$('#rembox').style.display=e.target.checked?'block':'none';
+$('#phone').oninput=e=>e.target.value=fph(e.target.value);
+$('#f').onsubmit=e=>{e.preventDefault();saveNew()}}
+function saveNew(){const err=m=>{$('#ferr').textContent=m;window.scrollTo(0,document.body.scrollHeight)};
+const name=$('#name').value.trim(),phone=$('#phone').value.replace(/\D/g,'').slice(-8),temp=(document.querySelector('input[name=temp]:checked')||{}).value;
+if(!name)return err('Falta el nombre');if(phone.length!==8)return err('El teléfono debe tener 8 dígitos');if(!temp)return err('Elige Caliente, Tibio o Frío');
+let rem=null;if($('#remon').checked){rem=readRem('r_');if(rem.err)return err(rem.err)}
+if(db.p.some(p=>p.phone===phone)&&!confirm('Ya existe un prospecto con ese teléfono. ¿Guardar de todos modos?'))return;
+const ck=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
+db.p.push({id:uid(),name,phone,zone:$('#zone').value,ref:$('#ref').value.trim(),internet:$('#internet').value,tv:$('#tv').checked,fija:$('#fija').checked,pos:$('#pos').checked,full:$('#full').checked,caja:$('#caja').checked,cajaQty:+$('#cajaQty').value||1,extras:ck('extras'),pnotes:$('#pnotes').value.trim(),estado:temp,chips:ck('chips'),story:$('#story').value.trim(),created:nowS(),last:iso(new Date()),lastGoal:'',rem,hist:$('#story').value.trim()?[{at:nowS(),t:$('#story').value.trim()}]:[]});
+if(save()){toast('Prospecto guardado');go('inbox')}}
+function summary(){const g=groups(db.p),c=s=>db.p.filter(p=>p.estado===s).length,L=a=>a.map(p=>`- ${p.name} (${fph(p.phone)}) ${fdt(p.rem.at)} ${p.rem.type}${p.rem.goal?': '+p.rem.goal:''}`).join('\n')||'- ninguno';
+return `RESUMEN CLARO CAMPO ${new Date().toLocaleDateString('es-SV')}\nProspectos: ${db.p.length} | Calientes ${c('Caliente')} | Tibios ${c('Tibio')} | Fríos ${c('Frío')} | Cerrados ${c('Cerrado')}\n\nVENCIDOS:\n${L(g.v)}\n\nHOY:\n${L(g.h)}\n\nPRÓXIMOS:\n${L(g.x)}\n\nCALIENTES:\n${db.p.filter(p=>p.estado==='Caliente').map(p=>`- ${p.name} (${fph(p.phone)}) ${p.zone}`).join('\n')||'- ninguno'}`}
+function renderTools(){$('#main').innerHTML=`<div class="sec">✅ Checklist de cierre</div><div class="fs" style="padding-top:8px">${CHECK.map((t,i)=>`<label class="chk"><input type="checkbox" data-ck="${i}" ${db.check[i]?'checked':''}>${esc(t)}</label>`).join('')}<button class="btn b" data-a="ckreset">Reiniciar checklist</button></div>
+<div class="sec">📄 Resumen y respaldo</div><button class="btn p b" data-a="sum">Copiar resumen de la jornada</button><button class="btn b" data-a="exp">Exportar respaldo JSON</button><button class="btn b" data-a="imp">Importar respaldo</button>
+<p class="mut">Las alarmas en segundo plano no son confiables en una PWA: abre la app para ver vencidos y hoy. Exporta respaldo seguido por si se borra el caché.</p>
+<div class="sec">ℹ️ Apoyo comercial</div><details class="fs"><summary>Oferta y argumentos</summary><div class="mut"><p><b>Hogar $20/mes:</b> 100 MB + 150 canales (87 HD, 63 est.) + línea fija.</p><p><b>Deportes:</b> familia ESPN (Champions, Europa League, Serie A, NBA, NFL, MLB), FOX HD (Premier League, Liga Mayor, Ascenso, Bundesliga, Liga MX), Claro Sports, Canal 4. No hay LaLiga sin ViX Premium ni 100% Premier sin add-on.</p><p><b>Claro Video incluido:</b> catálogo Sony/Paramount/Lionsgate/Warner, canales en vivo gratis, alquiler de estrenos a factura, Universal+ y Atresplayer sin costo (ahorro ref. +$12/mes).</p><p><b>Add-ons a factura:</b> HBO Max $3 (1er año), FOX+ $7, NBA $2.50, One Baseball $2.50–3.</p><p><b>Full Claro:</b> Hogar (desde $30) + Pospago (desde $23), mismo titular: +50% velocidad y doble de gigas.</p><p><b>Vs CableSat:</b> estabilidad, 100 MB reales, 87 HD, ESPN/FOX, Claro Video + Universal+ + Atresplayer.</p><p><b>Vs Tigo:</b> deportes lineales a la par; ganas con Claro Video + aliados incluidos y Full Claro.</p></div></details>`}
+function go(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));({inbox:renderInbox,new:renderNew,tools:renderTools})[t]();window.scrollTo(0,0);stat()}
+function stat(){const g=groups(db.p);$('#sub').textContent=`${g.v.length} vencidos · ${g.h.length} hoy · ${db.p.length} prospectos`}
+function copy(t){return(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}).then(()=>toast('Copiado'))}
+function waMsg(p){const first=p.name.split(' ')[0];let t=p.full?'Full Claro (Hogar + Pospago con +50% de velocidad y el doble de gigas)':'Claro Hogar ($20/mes: 100 MB, 150 canales y línea fija)';
+if((p.chips||[]).some(c=>/deportes/.test(c)))t+=', con la familia ESPN y FOX';if((p.chips||[]).some(c=>/Video/.test(c)))t+=' y Claro Video con Universal+ y Atresplayer incluidos';
+return `Hola ${first}, soy ejecutivo de Claro. Platicamos sobre ${t}. ¿Pudo pensarlo? Quedo atento para ayudarle con su instalación.`}
+const A={
+tab:(i,b)=>go(b.dataset.t),flt:(i,b)=>{FLT=b.dataset.s;renderInbox()},closem:closeM,
+sc:(i,b)=>{const d=new Date();d.setDate(d.getDate()+ +b.dataset.n);$('#'+b.dataset.for).value=iso(d)},
+wa:id=>{const p=get(id);modal(`<h3>WhatsApp a ${esc(p.name)}</h3><label>Mensaje (editable)</label><textarea id="wam" style="min-height:140px">${esc(waMsg(p))}</textarea><button class="btn g p b" data-a="wago" data-id="${id}">Abrir WhatsApp</button><button class="btn b" data-a="closem">Cancelar</button>`)},
+wago:id=>{const p=get(id);window.open('https://wa.me/503'+p.phone+'?text='+encodeURIComponent($('#wam').value),'_blank');closeM()},
+done:id=>{const p=get(id);modal(`<h3>${esc(p.name)}</h3>${p.rem?`<p class="mut">Pendiente: ${p.rem.type} ${fdt(p.rem.at)} — ${esc(p.rem.goal)}</p>`:''}<label>Resultado (opcional)</label><textarea id="dres"></textarea><label class="chk"><input type="checkbox" id="dnew" checked>Programar nuevo recordatorio</label><div id="dbox">${remFields('d_',p.rem&&p.rem.type)}</div><div id="derr" class="err"></div><button class="btn p b" data-a="donesave" data-id="${id}">Guardar</button><button class="btn b" data-a="closem">Cancelar</button>`);$('#dnew').onchange=e=>$('#dbox').style.display=e.target.checked?'block':'none'},
+donesave:id=>{const p=get(id);let n=null;if($('#dnew').checked){n=readRem('d_');if(n.err){$('#derr').textContent=n.err;return}}
+const r=$('#dres').value.trim();if(p.rem||r)(p.hist=p.hist||[]).push({at:nowS(),t:(p.rem?'Hecho: '+p.rem.type+(p.rem.goal?' — '+p.rem.goal:''):'Contacto')+(r?'. '+r:'')});
+if(p.rem&&p.rem.goal)p.lastGoal=p.rem.goal;p.last=iso(new Date());p.rem=n;save();closeM();go(tab);toast('Actualizado')},
+st:id=>{const p=get(id);modal(`<h3>${esc(p.name)}</h3><label>Estado</label><select id="sest">${ESTADOS.map(s=>`<option ${s===p.estado?'selected':''}>${s}</option>`).join('')}</select><label>Nota rápida (escribe o dicta)</label><textarea id="snote"></textarea><button class="btn p b" data-a="stsave" data-id="${id}">Guardar</button><button class="btn b" data-a="del" data-id="${id}">🗑 Eliminar prospecto</button><button class="btn b" data-a="closem">Cancelar</button>`)},
+stsave:id=>{const p=get(id),n=$('#snote').value.trim();p.estado=$('#sest').value;if(n)(p.hist=p.hist||[]).push({at:nowS(),t:n});save();closeM();go(tab)},
+del:id=>{if(confirm('¿Eliminar este prospecto definitivamente?')){db.p=db.p.filter(p=>p.id!==id);save();closeM();go(tab)}},
+ckreset:()=>{db.check={};save();renderTools()},
+sum:()=>{const t=summary();copy(t);modal(`<h3>Resumen</h3><textarea style="min-height:260px">${esc(t)}</textarea><button class="btn b" data-a="closem">Cerrar</button>`)},
+exp:()=>{const j=JSON.stringify(db,null,1);try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='claro-campo-respaldo-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){}copy(j)},
+imp:()=>modal(`<h3>Importar respaldo</h3><label>Archivo .json</label><input type="file" id="ifile" accept=".json,application/json"><label>…o pega el JSON</label><textarea id="itxt"></textarea><button class="btn p b" data-a="impgo">Importar (combina por ID)</button><button class="btn b" data-a="closem">Cancelar</button>`),
+impgo:()=>{const f=$('#ifile').files[0];if(f){const r=new FileReader();r.onload=()=>doImp(r.result);r.readAsText(f)}else doImp($('#itxt').value)}};
+function doImp(t){try{let d=JSON.parse(t);if(Array.isArray(d))d={p:d};if(!d||!Array.isArray(d.p))throw 0;const ok=d.p.filter(x=>x&&x.id&&x.name&&/^\d{8}$/.test(String(x.phone)));
+if(!ok.length||!confirm('Se importarán '+ok.length+' prospectos (los del mismo ID se sobrescriben). ¿Continuar?'))return;
+ok.forEach(x=>{x.estado=ESTADOS.includes(x.estado)?x.estado:'Seguimiento';x.zone=x.zone||'';x.last=x.last||iso(new Date());const i=db.p.findIndex(p=>p.id===x.id);i>=0?db.p[i]=x:db.p.push(x)});
+if(d.check)db.check=d.check;save();closeM();go('inbox');toast('Importados '+ok.length)}catch(e){toast('Archivo inválido')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.id,b);else if(e.target.id==='m')closeM()});
+document.addEventListener('change',e=>{if(e.target.dataset.ck!==undefined){db.check[e.target.dataset.ck]=e.target.checked;save()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='inbox'&&!$('#m').style.display.includes('flex'))go('inbox')});
+setInterval(stat,60000);
+load();go('inbox');
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
