@@ -1,171 +1,1517 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Claro Campo</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#DA291C">
+<meta charset="UTF-8">
+<title>ClaroExpress 360°</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D4231A" id="meta-theme">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23DA291C'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Claro360">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23D4231A'/%3E%3Ctext x='96' y='118' font-size='88' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900'%3E360%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23D4231A'/%3E%3Ctext x='96' y='118' font-size='88' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900'%3E360%3C/text%3E%3C/svg%3E">
 <style>
-:root{--red:#DA291C;--ink:#111;--mut:#555;--bg:#f2f2f2;--card:#fff;--ok:#0a7a2f;--warn:#b45309;--line:#cfcfcf}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font:17px/1.35 system-ui,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{background:var(--red);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:20px}header small{opacity:.9}
-main{padding:10px 12px;max-width:640px;margin:auto}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;border:0;background:none;padding:12px 4px;font-size:15px;font-weight:700;color:var(--mut);min-height:56px}
-nav button.on{color:var(--red);border-top:4px solid var(--red)}
-input,select,textarea{width:100%;font:inherit;padding:12px;border:2px solid #999;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
-textarea{min-height:90px}label{display:block;font-weight:700;margin:12px 0 4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--red);background:#fff;color:var(--red);font:700 16px system-ui;text-decoration:none;cursor:pointer}
-.btn.p{background:var(--red);color:#fff}.btn.g{border-color:#128c3e;color:#128c3e}.btn.g.p{background:#128c3e;color:#fff}.btn.b{width:100%;margin-top:10px}
-.card{background:var(--card);border-radius:14px;padding:12px;margin:10px 0;border-left:8px solid var(--line);box-shadow:0 1px 3px #0003}
-.card.v{border-color:var(--red)}.card.h{border-color:var(--warn)}.card.x{border-color:#2563eb}
-.card h3{margin:0 0 2px;font-size:19px}.mut{color:var(--mut);font-size:15px}
-.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:14px;font-weight:800;color:#fff;background:#666}
-.Caliente{background:#c2260c}.Tibio{background:#b45309}.Fr\00edo{background:#1d4ed8}.Cerrado{background:var(--ok)}.Seguimiento{background:#6d28d9}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.sec{font-weight:900;font-size:16px;margin:16px 2px 0;text-transform:uppercase;letter-spacing:.5px}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.opt{display:inline-block;margin:0;font-weight:600}.opt input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.opt span{display:inline-block;padding:11px 14px;border:2px solid #999;border-radius:99px;background:#fff;min-height:46px}
-.opt input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
-.opt input:focus-visible+span{outline:3px solid #2563eb}
-.row.t .opt{flex:1}.row.t .opt span{display:block;text-align:center;border-radius:10px;font-weight:800}
-.fs{border:2px solid var(--line);border-radius:12px;padding:4px 12px 12px;margin:14px 0;background:#fff}.fs legend{font-weight:900;padding:0 6px}
-.chk{display:flex;gap:10px;align-items:center;margin:0;padding:10px 0;font-weight:600}.chk input{width:26px;height:26px;min-height:0;flex:none}
-#m{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:20}
-#m>div{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
-#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:10px;z-index:30;display:none;max-width:90%}
-details summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--mut)}
-.err{color:var(--red);font-weight:700}
+:root{
+  --bg:#F4F5F8;--card:#FFFFFF;--soft:#ECEEF3;--ink:#151921;--mute:#5F6878;--line:#E4E7EE;
+  --red:#D4231A;--rs:#FDF0EF;
+  --ok:#0B6B46;--os:#E7F6EF;
+  --warn:#925300;--amber:#D97706;--ws:#FEF5E4;
+  --info:#1757A3;--is:#EAF2FC;
+  --pur:#6D28D9;--ps:#F2ECFD;
+  --shadow:0 2px 10px rgba(15,23,42,.045);
+  --shadow-lg:0 8px 28px rgba(15,23,42,.16);
+  --nav-bg:rgba(255,255,255,.95);
+  --head-bg:rgba(255,255,255,.95);
+}
+:root[data-theme="dark"]{
+  --bg:#11151B;--card:#1A2029;--soft:#242C38;--ink:#ECF0F5;--mute:#9AA5B6;--line:#2B3443;
+  --red:#EA4A42;--rs:#331D1D;
+  --ok:#4ED19A;--os:#142E25;
+  --warn:#F2B84B;--amber:#F59E0B;--ws:#332711;
+  --info:#6EA8F5;--is:#152A44;
+  --pur:#B594F9;--ps:#271C3B;
+  --shadow:0 2px 10px rgba(0,0,0,.22);
+  --shadow-lg:0 10px 30px rgba(0,0,0,.45);
+  --nav-bg:rgba(26,32,41,.95);
+  --head-bg:rgba(26,32,41,.95);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.4;font-size:15px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  font-variant-numeric:tabular-nums;
+}
+button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+
+header{
+  position:sticky;top:0;z-index:25;background:var(--head-bg);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;
+  display:flex;align-items:center;gap:9px;
+}
+.logo{
+  width:38px;height:38px;border-radius:11px;background:var(--red);color:#fff;
+  display:grid;place-items:center;font-weight:900;font-size:.82rem;letter-spacing:-.04em;flex:none;
+  box-shadow:0 3px 10px rgba(212,35,26,.28);
+}
+.brand{flex:1;min-width:0}
+.brand h1{font-size:1rem;font-weight:900;line-height:1.12;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .meta{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--mute);margin-top:2px}
+.dot-ok{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.fb-top{
+  border:1.5px solid var(--ok);background:var(--os);color:var(--ok);
+  border-radius:10px;padding:7px 10px;font-size:.74rem;font-weight:800;
+  display:inline-flex;align-items:center;gap:5px;min-height:36px;flex:none;white-space:nowrap;
+}
+.fb-top:active{transform:scale(.96)}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);display:grid;place-items:center;flex:none;
+}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+main{max-width:700px;margin:0 auto;padding:12px 13px 22px}
+.view{display:none}.view.on{display:block;animation:fade .15s ease}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+.vh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.vh h2{font-size:1.2rem;font-weight:900;letter-spacing:-.02em}
+.vh .sub{font-size:.76rem;color:var(--mute);margin-top:1px}
+
+.legend{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.leg{font-size:.66rem;font-weight:800;padding:3px 7px;border-radius:99px;display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line)}
+.leg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:3px;margin-bottom:11px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{
+  flex:1;border:0;background:transparent;color:var(--mute);border-radius:9px;
+  padding:8px 7px;font-size:.77rem;font-weight:800;min-height:36px;white-space:nowrap;
+}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.seg.pur button.on{background:var(--pur);color:#fff}
+.seg.info button.on{background:var(--info);color:#fff}
+
+.search-wrap{position:relative;margin-bottom:9px}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--mute);fill:none;stroke-width:2;pointer-events:none}
+.search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 36px;outline:0;font-size:.9rem;min-height:42px;box-shadow:var(--shadow)}
+.search:focus{border-color:var(--red)}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:6px 11px;font-size:.75rem;font-weight:750;white-space:nowrap;min-height:32px;flex:none}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip.pick.on{background:var(--rs);color:var(--red);border-color:var(--red)}
+
+.info-bar{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:11px;overflow:hidden;box-shadow:var(--shadow)}
+.info-bar summary{list-style:none;padding:9px 12px;font-size:.77rem;font-weight:700;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.info-bar summary::-webkit-details-marker{display:none}
+.info-bar summary b{color:var(--ink)}
+.info-bar .ib{padding:8px 12px 10px;font-size:.79rem;color:var(--mute);border-top:1px solid var(--line);display:grid;gap:4px}
+.info-bar .chev{transition:transform .15s;font-size:.82rem}
+.info-bar[open] .chev{transform:rotate(180deg)}
+
+.list{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow);display:grid;gap:8px}
+.card.tap{cursor:pointer;transition:transform .12s}
+.card.tap:active{transform:scale(.995)}
+.card.accent-red{border-left:5px solid var(--red)}
+.card.accent-ok{border-left:5px solid var(--ok)}
+.card.accent-warn{border-left:5px solid var(--amber)}
+.card.accent-info{border-left:5px solid var(--info)}
+.card.accent-pur{border-left:5px solid var(--pur)}
+
+.ctop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ctop-l{display:grid;gap:4px;min-width:0}
+.ctop h3{font-size:1rem;font-weight:850;line-height:1.2}
+.price{text-align:right;flex:none}
+.price b{font-size:1.58rem;font-weight:900;color:var(--red);line-height:1;letter-spacing:-.03em}
+.price.info b{color:var(--info)}
+.price.warn b{color:var(--amber)}
+.price.pur b{color:var(--pur)}
+.price.ok b{color:var(--ok)}
+.price small{display:block;font-size:.67rem;color:var(--mute);font-weight:700;margin-top:2px}
+.strike{text-decoration:line-through;color:var(--mute);font-size:.76rem;font-weight:700;margin-right:4px}
+
+.pills{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:.69rem;font-weight:800;padding:3px 7px;border-radius:7px;background:var(--soft);color:var(--ink)}
+.tag.red{background:var(--rs);color:var(--red)}
+.tag.ok{background:var(--os);color:var(--ok)}
+.tag.warn{background:var(--ws);color:var(--warn)}
+.tag.info{background:var(--is);color:var(--info)}
+.tag.pur{background:var(--ps);color:var(--pur)}
+
+.golden{font-size:.76rem;font-weight:700;color:var(--ink);background:var(--soft);padding:6px 9px;border-radius:9px}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:7px;border-top:1px solid var(--line);font-size:.75rem;color:var(--mute);font-weight:650}
+.cfoot .act{color:var(--red);font-weight:800}
+
+.spd-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.spd-box{background:var(--soft);border-radius:10px;padding:7px 9px}
+.spd-box small{display:block;font-size:.65rem;color:var(--mute);font-weight:700}
+.spd-box strong{font-size:.96rem;font-weight:850}
+.spd-box.full{background:var(--rs)}
+.spd-box.full small,.spd-box.full strong{color:var(--red)}
+.spd-arrow{color:var(--mute);font-weight:800}
+
+/* INLINE FEEDBACK BOX INSIDE EVERY OFFER */
+details.fb-inline{border-top:1px dashed var(--line);padding-top:7px;margin-top:2px}
+details.fb-inline summary{list-style:none;font-size:.72rem;font-weight:800;color:var(--warn);cursor:pointer;display:flex;align-items:center;gap:5px}
+details.fb-inline summary::-webkit-details-marker{display:none}
+.fb-box{display:grid;gap:6px;margin-top:7px;background:var(--ws);border:1px solid rgba(217,119,6,.3);border-radius:10px;padding:9px}
+.fb-box label{font-size:.74rem;font-weight:800;color:var(--warn)}
+.fb-box textarea{width:100%;min-height:58px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:.82rem;resize:vertical;outline:0}
+.fb-box textarea:focus{border-color:var(--amber)}
+.fb-actions{display:flex;gap:6px;flex-wrap:wrap}
+.fb-btn{border:0;border-radius:8px;padding:7px 11px;font-size:.74rem;font-weight:800;background:var(--red);color:#fff;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.fb-btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+
+/* ACCORDIONS & TABLES */
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+details.acc summary{list-style:none;padding:12px 14px;cursor:pointer;display:grid;gap:5px}
+details.acc summary::-webkit-details-marker{display:none}
+.acc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.acc-head h3{font-size:.95rem;font-weight:850}
+.acc-body{border-top:1px solid var(--line);padding:11px 14px;display:grid;gap:8px;font-size:.83rem}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:start}
+.kv span{font-size:.72rem;font-weight:800;color:var(--mute);padding-top:1px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-weight:800;color:var(--mute);font-size:.71rem;background:var(--soft)}
+td:first-child,th:first-child{text-align:left}
+
+/* GPON */
+.hero-gpon{background:var(--card);border:2px solid var(--ok);border-radius:15px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;box-shadow:var(--shadow)}
+.hero-gpon small{font-size:.7rem;font-weight:800;color:var(--ok);text-transform:uppercase}
+.hero-gpon h3{font-size:1.05rem;font-weight:900}
+.hero-gpon p{font-size:.75rem;color:var(--mute)}
+.hero-gpon .big{font-size:2rem;font-weight:900;color:var(--ok);line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini-cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.mini-cell small{font-size:.75rem;font-weight:750;color:var(--mute)}
+.mini-cell b{font-size:1.08rem;font-weight:900}
+.mini-cell.esc{border-color:var(--amber);background:var(--ws)}
+.mini-cell.esc small{color:var(--warn)}
+
+/* DEP ITEMS */
+.dep-item{background:var(--soft);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:7px}
+.dep-item span{font-size:.8rem;font-weight:650;flex:1;min-width:0}
+.dep-item select{font-size:.73rem;font-weight:750;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 6px;min-height:30px}
+.dep-item .x-sm{border:0;background:transparent;color:var(--mute);font-size:1.1rem;padding:2px 5px}
+
+/* CAMPO */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 7px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.4rem;font-weight:900;line-height:1.1}
+.stat span{display:block;font-size:.69rem;font-weight:750;color:var(--mute);margin-top:2px}
+.fg{display:grid;gap:4px;margin-bottom:10px}
+.fg:last-child{margin-bottom:0}
+.fg label{font-size:.75rem;font-weight:800;color:var(--mute)}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px 11px;min-height:42px;outline:0;font-size:.9rem}
+.fg textarea{min-height:72px;resize:vertical}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red);background:var(--card)}
+.chk{display:flex;align-items:center;gap:9px;padding:6px 2px;font-size:.84rem;font-weight:650;cursor:pointer}
+.chk input[type="checkbox"]{width:19px;height:19px;accent-color:var(--red);flex:none}
+.temp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.temp-btn{border:1.5px solid var(--line);background:var(--bg);border-radius:11px;padding:9px 5px;font-size:.82rem;font-weight:800;text-align:center;min-height:40px}
+.temp-btn.on[data-t="Caliente"]{background:var(--rs);border-color:var(--red);color:var(--red)}
+.temp-btn.on[data-t="Tibio"]{background:var(--ws);border-color:var(--amber);color:var(--warn)}
+.temp-btn.on[data-t="Frío"]{background:var(--is);border-color:var(--info);color:var(--info)}
+.prefill-bar{background:var(--os);border:1px solid var(--ok);color:var(--ok);border-radius:11px;padding:8px 11px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.79rem;font-weight:750}
+.prefill-bar button{border:0;background:rgba(11,107,70,.14);color:var(--ok);border-radius:7px;padding:4px 8px;font-size:.72rem;font-weight:800}
+
+.btn{border:0;border-radius:11px;padding:10px 13px;min-height:44px;font-weight:800;font-size:.88rem;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
+.btn.w{width:100%}
+.btn.sec{background:var(--soft);color:var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.del{background:var(--rs);color:var(--red)}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:.76rem;border-radius:9px}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:7px;border-top:1px solid var(--line)}
+.acts3 a,.acts3 button{border:0;background:var(--soft);color:var(--ink);border-radius:9px;padding:8px 4px;font-size:.74rem;font-weight:800;text-align:center;text-decoration:none;min-height:36px;display:flex;align-items:center;justify-content:center;gap:3px}
+.acts3 .wa{background:var(--os);color:var(--ok)}
+
+textarea.nb{width:100%;min-height:44vh;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;line-height:1.5;resize:vertical;outline:0;box-shadow:var(--shadow);font-size:.92rem}
+.empty{padding:22px 14px;text-align:center;color:var(--mute);font-size:.84rem;background:var(--card);border:1.5px dashed var(--line);border-radius:15px}
+.alert-warn{background:var(--ws);border:1px solid rgba(217,119,6,.35);color:var(--warn);border-radius:12px;padding:9px 11px;font-size:.79rem;font-weight:700;margin-bottom:10px}
+.alert-pur{background:var(--ps);border:1px solid rgba(109,40,217,.28);color:var(--pur);border-radius:12px;padding:9px 11px;font-size:.79rem;font-weight:700;margin-bottom:10px}
+.muted{font-size:.78rem;color:var(--mute)}
+.sep{height:1px;background:var(--line);margin:5px 0}
+
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nav-bg);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);
+  padding:4px 4px calc(6px + env(safe-area-inset-bottom,0px));
+}
+nav button{background:none;border:0;padding:5px 2px;display:grid;justify-items:center;gap:2px;font-size:.65rem;font-weight:800;color:var(--mute);position:relative;min-height:49px}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--red)}
+nav button.on .ni{background:var(--rs);border-radius:9px;padding:3px 11px}
+.ni{padding:3px 11px;display:grid;place-items:center;position:relative}
+.nbadge{position:absolute;top:-2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:.6rem;font-weight:900;display:grid;place-items:center}
+
+.bd{position:fixed;inset:0;background:rgba(10,14,22,.54);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.bd.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:580px;max-height:92vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg)}
+.handle{width:38px;height:4px;border-radius:99px;background:var(--line);margin:8px auto 0}
+.sh{padding:9px 15px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.sh h3{font-size:1.02rem;font-weight:900}
+.x{background:var(--soft);border:0;border-radius:50%;width:32px;height:32px;font-size:1.25rem;color:var(--mute);display:grid;place-items:center}
+.sb{padding:13px 15px;overflow-y:auto;display:grid;gap:10px;font-size:.86rem}
+.sf{padding:11px 15px calc(11px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:8px}
+.hero-sheet{background:var(--rs);border-radius:13px;padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero-sheet b{font-size:1.9rem;font-weight:900;color:var(--red);line-height:1}
+.hero-sheet p{font-size:.76rem;color:var(--mute);font-weight:650;margin-top:2px}
+.blk{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:5px}
+.blk-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.blk-h h4{font-size:.73rem;font-weight:850;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.blk-h em{font-style:normal;font-size:.94rem;font-weight:900;color:var(--red)}
+.blk ul{padding-left:16px;display:grid;gap:3px;font-size:.83rem}
+
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);font-weight:800;font-size:.81rem;padding:9px 15px;border-radius:99px;display:none;z-index:80;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg)}
+@media(min-width:680px){.bd{align-items:center}.sheet{border-radius:22px}}
 </style>
 </head>
 <body>
-<header><h1>Claro Campo</h1><small id="sub"></small></header>
-<main id="main"></main>
-<nav>
-<button data-a="tab" data-t="inbox">📋 Pendientes</button>
-<button data-a="tab" data-t="new">➕ Nuevo</button>
-<button data-a="tab" data-t="tools">🧰 Cierre/Respaldo</button>
+
+<header>
+  <div class="logo">360°</div>
+  <div class="brand">
+    <h1>ClaroExpress 360°</h1>
+    <div class="meta"><span class="dot-ok"></span>Todo-en-uno · Offline · Oriente SV</div>
+  </div>
+  <button class="fb-top" id="btn-fb-gen" type="button" title="Enviar sugerencia o error">✉ Feedback</button>
+  <button class="icon-btn" id="btn-theme" type="button" aria-label="Cambiar tema">
+    <svg id="ic-theme" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- TAB 1: FULL CLARO COMBOS -->
+  <section id="v-combos" class="view on">
+    <div class="vh">
+      <div>
+        <h2>Full Claro (Combos)</h2>
+        <p class="sub">Móvil Pospago + Hogar Triple con Doble Datos y +50% velocidad</p>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg"><i style="background:var(--red)"></i>Full Claro</span>
+      <span class="leg"><i style="background:var(--info)"></i>Regular</span>
+      <span class="leg"><i style="background:var(--amber)"></i>Focalizada</span>
+      <span class="leg"><i style="background:var(--pur)"></i>Pospago</span>
+      <span class="leg"><i style="background:var(--ok)"></i>GPON / Reglas</span>
+    </div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q-combos" class="search" type="search" placeholder="Buscar precio, zona, HBO, GB...">
+    </div>
+    <div class="chips" id="combo-chips"></div>
+    <details class="info-bar">
+      <summary><span><b>Incluye en los 4 combos:</b> Doble Datos · +50% vel. · Fijo $1</span><span class="chev">▾</span></summary>
+      <div class="ib">
+        <div>• <strong>Móvil (18 meses):</strong> Doble Datos cada mes + llamadas/SMS ilimitados a Claro + América Sin Fronteras (sin venta de equipo físico).</div>
+        <div>• <strong>Hogar fijo (24 meses):</strong> +50% velocidad en GPON, llamadas ilimitadas a Claro CA y teléfono fijo inalámbrico por $1.</div>
+        <div>• <strong>Streaming base:</strong> Claro TV+, Claro Video (Universal+, Atresplayer, Europa y Conference League) + 1 mes Prime Video cortesía.</div>
+      </div>
+    </details>
+    <div id="list-combos" class="list"></div>
+  </section>
+
+  <!-- TAB 2: HOGAR (FOCALIZADA / FULL CLARO TRIPLE / REGULAR) -->
+  <section id="v-hogar" class="view">
+    <div class="vh">
+      <div>
+        <h2>Hogar Fijo</h2>
+        <p class="sub">Focalizadas oficiales, Full Claro Triple y Oferta Regular</p>
+      </div>
+    </div>
+    <div class="seg info" id="h-tabs">
+      <button class="on" data-ht="focalizada" type="button">Focalizada</button>
+      <button data-ht="full" type="button">Full Claro Triple</button>
+      <button data-ht="regular" type="button">Regular (Solo Claro)</button>
+    </div>
+
+    <div id="h-foc-box">
+      <div class="alert-warn">Validar siempre cobertura en <strong>IntraSAC &gt; Promociones &gt; Residencial: Focalizada GPON y HFC</strong>. Fuera de zona autorizada se toma como inconsistencia.</div>
+      <div id="list-foc" class="list"></div>
+    </div>
+
+    <div id="h-full-box" style="display:none">
+      <div class="list" id="list-hfull"></div>
+      <details class="info-bar" style="margin-top:10px">
+        <summary><span><b>Nota técnica:</b> 800 Mb solo en GPON</span><span class="chev">▾</span></summary>
+        <div class="ib">
+          <div>• Los <strong>800 Megas</strong> del plan $65 son exclusivos en fibra óptica (<strong>GPON</strong>) e incluyen <strong>HBO Max</strong>.</div>
+          <div>• Todos incluyen Claro TV+, Claro Video y 1 mes Prime Video cortesía.</div>
+        </div>
+      </details>
+    </div>
+
+    <div id="h-reg-box" style="display:none">
+      <div class="list" id="list-hreg"></div>
+      <details class="info-bar" style="margin-top:10px">
+        <summary><span><b>Nota comercial:</b> fijo $1, Ultra WiFi $3 y ONT ZTE</span><span class="chev">▾</span></summary>
+        <div class="ib">
+          <div>• Precio incluye teléfono fijo financiado por $1/mes y Ultra WiFi financiado por $3/mes en paquetes desde 300 Megas (recuadro de lámina indica prima de $10).</div>
+          <div>• <strong>800 Megas requiere módem ONT marca ZTE</strong>; despacho no pone en servicio 800 Mb con otra marca.</div>
+          <div>• Precios incluyen tributos aplicables.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- TAB 3: MÓVIL POSPAGO + ULTRA WIFI -->
+  <section id="v-movil" class="view">
+    <div class="vh">
+      <div>
+        <h2>Móvil Pospago &amp; WiFi</h2>
+        <p class="sub">4 líneas del ZIP + Prepago ref. + Ultra WiFi Huawei AX3 NEW</p>
+      </div>
+    </div>
+    <div class="alert-pur"><strong>Regla operativa:</strong> Pospago sin venta de equipo físico (línea nueva, portabilidad, migración/aportado). Plazos aportados: 6, 12 y 18m · Con equipo (otra modalidad): 3–24m, cliente ≥23 años.</div>
+    <div class="seg pur" id="m-tabs">
+      <button class="on" data-mt="dex" type="button">DEX</button>
+      <button data-mt="regular" type="button">Regular</button>
+      <button data-mt="especial" type="button">Especiales</button>
+      <button data-mt="incremento" type="button">Incremento</button>
+      <button data-mt="wifi" type="button">Ultra WiFi</button>
+    </div>
+    <div id="m-list" class="list"></div>
+    <div id="m-wifi-box" style="display:none" class="list"></div>
+    <details class="info-bar" style="margin-top:11px" id="m-note-box">
+      <summary><span><b>Consideraciones móviles:</b> apps, tarifas y roaming</span><span class="chev">▾</span></summary>
+      <div class="ib">
+        <div>• <strong>Claro Música</strong> incluida sin consumo de datos. Suscripción <strong>Claro Video</strong> no incluida en móvil regular ($6.50/mes adicional), pero el tráfico dentro de la app no descuenta navegación libre.</div>
+        <div>• Apps ilimitadas y capacidad YT/TikTok/Claro Video son de <strong>uso local</strong>.</div>
+        <div>• FB/IG/WhatsApp <strong>no</strong> incluyen llamadas ni videollamadas; X no incluye GIF de terceros; Spotify no incluye podcast ni suscripción; YouTube incluye YT Music; Waze aplica dentro de la app.</div>
+        <div>• Minuto adicional SV off-net: móviles <strong>$0.14100/min</strong> · fijos <strong>$0.09780/min</strong>.</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- TAB 4: REGLAS, GPON & GUÍAS -->
+  <section id="v-reglas" class="view">
+    <div class="vh">
+      <div>
+        <h2>Reglas &amp; Guías</h2>
+        <p class="sub">Convergencia, instalación GPON, requisitos, portabilidad y más</p>
+      </div>
+    </div>
+    <div class="seg" id="r-tabs">
+      <button class="on" data-rt="conv" type="button">Convergencia</button>
+      <button data-rt="gpon" type="button">GPON</button>
+      <button data-rt="guia" type="button">Guías</button>
+      <button data-rt="pend" type="button">Depurar</button>
+    </div>
+
+    <div id="rt-conv" class="list"></div>
+
+    <div id="rt-gpon" style="display:none">
+      <div class="seg" id="gpon-play">
+        <button class="on" data-gp="3 Play" type="button">3 Play</button>
+        <button data-gp="2 Play" type="button">2 Play</button>
+        <button data-gp="1 Play" type="button">1 Play</button>
+      </div>
+      <div id="gpon-view"></div>
+      <details class="info-bar" style="margin-top:10px">
+        <summary><span><b>Plazos y márgenes GPON:</b> 36m principal · *18/24m autorización</span><span class="chev">▾</span></summary>
+        <div class="ib">
+          <div>• En fibra óptica (<strong>GPON</strong>), solo se comercializa <strong>Solo Internet o Triple Play</strong> (no solo línea fija ni solo cable).</div>
+          <div>• Plazo principal: <strong>36 meses ($10)</strong>. Plazos <strong>18 y 24 meses*</strong> requieren autorización de jefe/supervisor.</div>
+          <div>• <strong>Márgenes:</strong> TV adicional $4.00/mes (venta nueva hasta 1 caja sin costo); cableado adicional IPTV $10.00 y Módem a Smart TV $10.00. Ingresar terminal <code>AUTORIZACIÓN COMERCIAL</code> detallando margen y autorizador en Número de serie.</div>
+        </div>
+      </details>
+    </div>
+
+    <div id="rt-guia" class="list" style="display:none"></div>
+
+    <div id="rt-pend" class="list" style="display:none">
+      <details class="acc" open>
+        <summary>
+          <div class="acc-head">
+            <h3>Inconsistencias y puntos por validar</h3>
+            <span class="tag warn" id="dep-count">3 pendientes</span>
+          </div>
+          <p class="muted">Anota o actualiza observaciones de capacitación antes de vender.</p>
+        </summary>
+        <div class="acc-body">
+          <div id="dep-list" style="display:grid;gap:6px"></div>
+          <div style="display:flex;gap:6px;margin-top:4px">
+            <input id="dep-in" type="text" placeholder="Agregar punto o duda..." style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px;font-size:.84rem">
+            <button id="dep-add" class="btn sm" type="button">Añadir</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- TAB 5: CAMPO (CRM INTEGRADO + CIERRE + NOTAS) -->
+  <section id="v-campo" class="view">
+    <div class="vh">
+      <div>
+        <h2>Campo &amp; Prospectos</h2>
+        <p class="sub">Todo integrado en esta misma app · guardado local</p>
+      </div>
+    </div>
+    <div class="seg" id="cp-tabs">
+      <button class="on" data-cpt="pendientes" type="button">Clientes</button>
+      <button data-cpt="nuevo" type="button">+ Nuevo</button>
+      <button data-cpt="cierre" type="button">Cierre</button>
+      <button data-cpt="notas" type="button">Notas</button>
+    </div>
+
+    <div id="cp-pendientes">
+      <div class="stats" id="cp-stats"></div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="q-cl" class="search" type="search" placeholder="Buscar nombre, teléfono, zona...">
+      </div>
+      <div class="chips" id="cp-chips"></div>
+      <div id="list-cl" class="list"></div>
+    </div>
+
+    <div id="cp-nuevo" style="display:none">
+      <div id="prefill-banner" class="prefill-bar" style="display:none">
+        <span id="prefill-txt">Oferta cargada</span>
+        <button id="prefill-clear" type="button">Limpiar</button>
+      </div>
+      <form id="f-cl" novalidate class="list">
+        <input type="hidden" id="cl-id">
+        <div class="card">
+          <div class="fg"><label for="cl-name">Nombre del titular *</label><input id="cl-name" type="text" placeholder="Ej. Evelyn Martínez" maxlength="80"></div>
+          <div class="grid2">
+            <div class="fg"><label for="cl-phone">Teléfono (8 dígitos)</label><input id="cl-phone" type="tel" inputmode="numeric" placeholder="7123-4567"></div>
+            <div class="fg"><label for="cl-zone">Zona</label>
+              <select id="cl-zone">
+                <option value="Usulután">Usulután</option>
+                <option value="San Miguel">San Miguel</option>
+                <option value="Otra">Otra</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label for="cl-ref">Colonia / municipio / referencia</label><input id="cl-ref" type="text" maxlength="100" placeholder="Ej. Jiquilisco, casa portón negro"></div>
+        </div>
+
+        <details class="acc" open>
+          <summary><div class="acc-head"><h3>Paquete seleccionado</h3><span class="tag red" id="pkg-sum-tag">Sin definir</span></div></summary>
+          <div class="acc-body">
+            <div class="fg">
+              <label for="cl-net">Internet / Oferta</label>
+              <select id="cl-net">
+                <option value="">— Sin definir —</option>
+                <option>Focalizada Oriente 100→150 Mb ($28)</option>
+                <option>Focalizada Sitios Selec. 100→150 Mb ($32)</option>
+                <option>Full Claro Hogar 150→225 Mb ($32)</option>
+                <option>Full Claro Hogar 200→300 Mb ($36)</option>
+                <option>Full Claro Hogar 300→450 Mb ($45)</option>
+                <option>Full Claro Hogar 500→800 Mb ($65 GPON)</option>
+                <option>Hogar Regular (Solo Int. / Triple)</option>
+                <option>Solo Pospago (sin equipo)</option>
+                <option>Otro plan</option>
+              </select>
+            </div>
+            <div style="display:grid;gap:2px">
+              <label class="chk"><input type="checkbox" id="cl-tv">Claro TV+ / IPTV+</label>
+              <label class="chk"><input type="checkbox" id="cl-fija">Línea fija ($1)</label>
+              <label class="chk"><input type="checkbox" id="cl-pos">Plan Pospago (sin equipo)</label>
+              <label class="chk"><input type="checkbox" id="cl-full">Full Claro (Móvil + Hogar)</label>
+              <label class="chk"><input type="checkbox" id="cl-caja">Caja extra (+$4/mes)</label>
+              <div id="cl-caja-wrap" style="display:none;padding-left:28px;margin-bottom:4px">
+                <input id="cl-caja-qty" type="number" min="1" value="1" style="width:90px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 10px">
+              </div>
+            </div>
+            <div class="fg">
+              <label>Extras / add-ons</label>
+              <div class="chips" id="cl-extras-chips" style="flex-wrap:wrap;overflow:visible"></div>
+            </div>
+            <div class="fg">
+              <label for="cl-pnotes">Detalles de oferta</label>
+              <textarea id="cl-pnotes" placeholder="Se llena solo al tocar «Usar en Campo» en cualquier oferta..."></textarea>
+            </div>
+          </div>
+        </details>
+
+        <div class="card">
+          <div class="fg">
+            <label>Termómetro / Estado *</label>
+            <div class="temp-row" id="temp-row">
+              <button type="button" class="temp-btn on" data-t="Caliente">🔥 Caliente</button>
+              <button type="button" class="temp-btn" data-t="Tibio">🌤 Tibio</button>
+              <button type="button" class="temp-btn" data-t="Frío">❄ Frío</button>
+            </div>
+          </div>
+          <div class="fg" id="est-extra-wrap" style="display:none">
+            <label for="cl-est-sel">O cambiar estado</label>
+            <select id="cl-est-sel">
+              <option>Caliente</option><option>Tibio</option><option>Frío</option><option>Seguimiento</option><option>Cerrado</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="acc">
+          <summary><div class="acc-head"><h3>Reunión y recordatorio</h3><span class="tag info" id="rem-sum-tag">Opcional</span></div></summary>
+          <div class="acc-body">
+            <div class="fg"><label>Etiquetas rápidas</label><div class="chips" id="cl-story-chips" style="flex-wrap:wrap;overflow:visible"></div></div>
+            <div class="fg"><label for="cl-story">¿Qué pasó?</label><textarea id="cl-story" placeholder="Notas de la visita, objeciones o dudas..."></textarea></div>
+            <div class="sep"></div>
+            <label class="chk"><input type="checkbox" id="cl-rem-on">Programar recordatorio</label>
+            <div id="cl-rem-box" style="display:none">
+              <div class="seg" id="cl-rem-type">
+                <button type="button" class="on" data-rt="WhatsApp">💬 WhatsApp</button>
+                <button type="button" data-rt="Llamada">📞 Llamada</button>
+              </div>
+              <div class="chips" id="cl-rem-sc" style="margin-bottom:6px">
+                <button type="button" class="chip" data-d="0">Hoy</button>
+                <button type="button" class="chip" data-d="1">Mañana</button>
+                <button type="button" class="chip" data-d="3">+3 días</button>
+                <button type="button" class="chip" data-d="7">+1 sem</button>
+              </div>
+              <div class="grid2">
+                <div class="fg"><label for="cl-rem-date">Fecha</label><input id="cl-rem-date" type="date"></div>
+                <div class="fg"><label for="cl-rem-time">Hora</label><input id="cl-rem-time" type="time" value="09:00"></div>
+              </div>
+              <div class="fg"><label for="cl-rem-goal">Objetivo breve</label><input id="cl-rem-goal" type="text" maxlength="120" placeholder="Ej. confirmar tras quincena"></div>
+            </div>
+          </div>
+        </details>
+
+        <button type="button" class="btn w" id="cl-save">Guardar prospecto</button>
+        <button type="button" class="btn del w" id="cl-del" style="display:none">Eliminar prospecto</button>
+      </form>
+    </div>
+
+    <div id="cp-cierre" style="display:none" class="list">
+      <details class="acc" open>
+        <summary><div class="acc-head"><h3>Checklist de cierre</h3><span class="tag ok" id="ck-count">0/6</span></div></summary>
+        <div class="acc-body">
+          <div id="ck-list"></div>
+          <button type="button" class="btn sec sm" id="ck-reset">Reiniciar checklist</button>
+        </div>
+      </details>
+      <details class="acc">
+        <summary><div class="acc-head"><h3>Apoyo comercial rápido</h3><span class="tag info">Vs competencia</span></div></summary>
+        <div class="acc-body muted" style="gap:6px">
+          <div><strong>Deportes:</strong> ESPN (Champions, Europa, Serie A, NBA, NFL, MLB), FOX HD (Premier, Liga Mayor, Ascenso, Bundesliga, Liga MX), Claro Sports, Canal 4.</div>
+          <div><strong>Claro Video incluido:</strong> Universal+, Atresplayer, Europa/Conference League, Sony/Paramount/Lionsgate/Warner.</div>
+          <div><strong>Add-ons a factura:</strong> HBO Max $3 (1er año), FOX+ $7, NBA $2.50, One Baseball $2.50–3.</div>
+          <div><strong>Canales de pago y apoyo:</strong> Mi Claro App · WhatsApp 6060-5555 · Tel. 2250-5555 · sv.mipagoclaro.com.</div>
+        </div>
+      </details>
+      <div class="card">
+        <h3 style="font-size:.94rem">Respaldos locales (JSON)</h3>
+        <div class="btn-grid">
+          <button type="button" class="btn sec sm" id="cp-sum">Copiar resumen</button>
+          <button type="button" class="btn sec sm" id="cp-exp">Descargar JSON</button>
+        </div>
+        <button type="button" class="btn ok sm w" id="cp-imp">Importar respaldo JSON</button>
+      </div>
+    </div>
+
+    <div id="cp-notas" style="display:none" class="list">
+      <div class="vh" style="margin-bottom:2px">
+        <span class="muted">Bloc rápido de campo · <b id="ns" style="color:var(--ok)">Listo</b></span>
+        <button class="btn del sm" id="cn" type="button">Limpiar</button>
+      </div>
+      <div class="chips" id="note-chips">
+        <button type="button" class="chip" data-ins="• Dirección: ">+ Dirección</button>
+        <button type="button" class="chip" data-ins="• Objeción: ">+ Objeción</button>
+        <button type="button" class="chip" data-ins="• Llamar: ">+ Llamar</button>
+        <button type="button" class="chip" data-ins="• Cobertura GPON: ">+ GPON</button>
+      </div>
+      <textarea id="nb" class="nb" placeholder="Escribe recordatorios, direcciones, zonas con cobertura GPON o notas de campo..."></textarea>
+    </div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button class="on" data-v="combos" type="button">
+    <span class="ni"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg></span>
+    Combos
+  </button>
+  <button data-v="hogar" type="button">
+    <span class="ni"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5M9.5 20v-5.5h5V20"/></svg></span>
+    Hogar
+  </button>
+  <button data-v="movil" type="button">
+    <span class="ni"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg></span>
+    Pospago
+  </button>
+  <button data-v="reglas" type="button">
+    <span class="ni"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+    Reglas
+  </button>
+  <button data-v="campo" type="button">
+    <span class="ni"><svg viewBox="0 0 24 24"><path d="M9 5h6M9 3h6a2 2 0 012 2v1h2a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h2V5a2 2 0 012-2zM8 12h8M8 16h5"/></svg><span id="nav-badge" class="nbadge" style="display:none">0</span></span>
+    Campo
+  </button>
 </nav>
-<div id="m"><div id="mc"></div></div>
-<div id="toast"></div>
+
+<div id="m-det" class="bd"><div class="sheet">
+  <div class="handle"></div>
+  <div class="sh"><h3 id="md-t">Detalle</h3><button class="x" data-x="m-det" type="button">&times;</button></div>
+  <div class="sb" id="md-b"></div>
+  <div class="sf">
+    <div class="btn-grid">
+      <button class="btn sec" id="md-copy" type="button">Copiar oferta</button>
+      <button class="btn" id="md-campo" type="button">Usar en Campo</button>
+    </div>
+  </div>
+</div></div>
+
+<div id="m-gen" class="bd"><div class="sheet">
+  <div class="handle"></div>
+  <div class="sh"><h3 id="mg-t">Acción</h3><button class="x" data-x="m-gen" type="button">&times;</button></div>
+  <div class="sb" id="mg-b"></div>
+  <div class="sf" id="mg-f"></div>
+</div></div>
+
+<div id="toast" class="toast">Listo</div>
+
 <script>
-const KEY='claro_campo_v1';
-let db={p:[],check:{}},tab='inbox',Q='',FLT='Todos';
-const ESTADOS=['Caliente','Tibio','Frío','Cerrado','Seguimiento'];
-const CHIPS=['Tiene CableSat','Tiene Tigo','Le interesa deportes/ESPN','Quiere Claro Video/Universal+','Lo consultará/quincena','Volver al pasar por la zona'];
-const EXTRAS=['HBO Max ($3 1er año)','FOX+ ($7)','NBA ($2.50)','One Baseball ($2.50–3)','Otro'];
-const CHECK=['DUI del titular (vigente)','Recibo de luz o agua','Correo electrónico','Validación de cobertura en la dirección','Datos del titular (nombre, teléfono, dirección exacta)','Confirmar paquete, extras y cajas adicionales'];
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const p2=n=>String(n).padStart(2,'0');
-const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
-const nowS=()=>{const d=new Date();return iso(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes())};
-const fdt=s=>{if(!s)return'';const[d,t]=s.split('T'),a=d.split('-');return a[2]+'/'+a[1]+' '+t};
-const days=s=>s?Math.round((new Date(iso(new Date())+'T00:00')-new Date(s+'T00:00'))/864e5):0;
-const fph=v=>{v=String(v).replace(/\D/g,'').slice(-8);return v.length>4?v.slice(0,4)+'-'+v.slice(4):v};
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.p))db={p:d.p,check:d.check||{}}}}catch(e){toast('No se pudieron leer los datos guardados')}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast('Error al guardar: exporta un respaldo');return false}}
-let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2800)}
-function modal(h){$('#mc').innerHTML=h;$('#m').style.display='flex'}
-function closeM(){$('#m').style.display='none';$('#mc').innerHTML=''}
-const get=id=>db.p.find(p=>p.id===id);
-function pkg(p){const a=[];if(p.internet)a.push('Internet: '+p.internet);if(p.tv)a.push('TV 150 canales (87 HD + 63 est.)');if(p.fija)a.push('Línea fija');if(p.pos)a.push('Pospago');if(p.full)a.push('Full Claro');if(p.caja)a.push('Caja extra x'+(p.cajaQty||1));(p.extras||[]).forEach(x=>a.push(x));return a.join(' · ')||'Sin paquete definido'}
-function groups(list){const n=nowS(),t=iso(new Date()),g={v:[],h:[],x:[],s:[]};list.forEach(p=>{const r=p.rem;if(!r)g.s.push(p);else if(r.at<n)g.v.push(p);else if(r.at.slice(0,10)===t)g.h.push(p);else g.x.push(p)});[g.v,g.h,g.x].forEach(a=>a.sort((a,b)=>a.rem.at.localeCompare(b.rem.at)));g.s.sort((a,b)=>(b.last||'').localeCompare(a.last||''));return g}
-function filtered(){const q=Q.toLowerCase().trim(),qd=q.replace(/\D/g,'');return db.p.filter(p=>(FLT==='Todos'||p.estado===FLT)&&(!q||(p.name+' '+p.zone+' '+(p.ref||'')).toLowerCase().includes(q)||(qd&&p.phone.includes(qd))))}
-function card(p,cls){const d=days(p.last),r=p.rem,goal=r?r.goal:p.lastGoal;
-return `<div class="card ${cls}"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(p.name)}</h3><span class="badge ${p.estado}">${p.estado}</span></div>
-<div class="mut">📍 ${esc(p.zone)}${p.ref?' · '+esc(p.ref):''} · ☎ ${fph(p.phone)}</div>
-<div><b>${d===0?'Último contacto: hoy':'Hace '+d+' día'+(d>1?'s':'')+' sin contacto'}</b></div>
-${goal?`<div>🎯 Objetivo: ${esc(goal)}</div>`:''}
-${r?`<div class="${cls==='v'?'err':''}">${r.type==='Llamada'?'📞':'💬'} ${cls==='v'?'VENCIDO · ':''}${r.type} ${fdt(r.at)}</div>`:'<div class="mut">Sin recordatorio</div>'}
-<details><summary>Ver detalle</summary><div class="mut"><p>${esc(pkg(p))}</p>${p.pnotes?`<p>Notas de producto: ${esc(p.pnotes)}</p>`:''}${(p.chips||[]).length?`<p>${p.chips.map(esc).join(' · ')}</p>`:''}${(p.hist||[]).slice().reverse().map(h=>`<p>• ${fdt(h.at)} — ${esc(h.t)}</p>`).join('')}</div></details>
-<div class="acts"><button class="btn g p" data-a="wa" data-id="${p.id}">💬 WhatsApp</button><a class="btn p" href="tel:+503${p.phone}">📞 Llamar</a><button class="btn" data-a="done" data-id="${p.id}">✔ Hecho / Reprogramar</button><button class="btn" data-a="st" data-id="${p.id}">📝 Estado / Nota</button></div></div>`}
-function listHTML(){const g=groups(filtered());const S=(t,a,c)=>a.length?`<div class="sec">${t} (${a.length})</div>`+a.map(p=>card(p,c)).join(''):'';
-const h=S('🔴 Vencidos',g.v,'v')+S('🟠 Hoy',g.h,'h')+S('🔵 Próximos',g.x,'x')+S('Sin recordatorio',g.s,'');
-return h||'<p class="mut" style="text-align:center;margin-top:30px">No hay prospectos. Registra el primero en ➕ Nuevo después de salir de la puerta.</p>'}
-function renderInbox(){$('#main').innerHTML=`<input id="q" type="search" placeholder="Buscar nombre, teléfono o colonia" value="${esc(Q)}"><div class="row" style="margin-top:8px">${['Todos',...ESTADOS].map(s=>`<button class="btn ${FLT===s?'p':''}" style="min-height:40px;padding:0 10px" data-a="flt" data-s="${s}">${s}</button>`).join('')}</div><div id="list">${listHTML()}</div>`;
-$('#q').oninput=e=>{Q=e.target.value;$('#list').innerHTML=listHTML()}}
-const SC=f=>`<div class="row" style="margin-bottom:6px">${[['Hoy',0],['Mañana',1],['+3 días',3],['+1 sem',7]].map(([l,n])=>`<button type="button" class="btn" style="min-height:40px;padding:0 10px" data-a="sc" data-n="${n}" data-for="${f}">${l}</button>`).join('')}</div>`;
-const remFields=(x,def)=>`<label>Tipo de acción</label><div class="row t">${['Llamada','WhatsApp'].map(t=>`<label class="opt"><input type="radio" name="${x}type" value="${t}" ${(def||'WhatsApp')===t?'checked':''}><span>${t==='Llamada'?'📞':'💬'} ${t}</span></label>`).join('')}</div>
-<label>Fecha (elígela tú)</label>${SC(x+'date')}<input type="date" id="${x}date"><label>Hora exacta (elígela tú)</label><input type="time" id="${x}time"><label>Objetivo breve</label><input id="${x}goal" maxlength="120" placeholder="Ej: confirmar si decidió tras la quincena">`;
-function readRem(x){const date=$('#'+x+'date').value,time=$('#'+x+'time').value,type=(document.querySelector(`input[name=${x}type]:checked`)||{}).value;
-if(!date||!time)return{err:'Elige fecha y hora del recordatorio'};return{type,at:date+'T'+time,goal:$('#'+x+'goal').value.trim()}}
-function renderNew(){const o=(n,v,t)=>`<label class="opt"><input type="${t}" name="${n}" value="${esc(v)}"><span>${esc(v)}</span></label>`;
-$('#main').innerHTML=`<form id="f" novalidate><fieldset class="fs"><legend>Prospecto</legend>
-<label>Nombre</label><input id="name" autocomplete="off" maxlength="80">
-<label>Teléfono (8 dígitos)</label><input id="phone" inputmode="numeric" placeholder="7123-4567">
-<label>Zona</label><select id="zone"><option>San Miguel</option><option>Usulután</option><option>Otra</option></select>
-<label>Colonia / referencia</label><input id="ref" maxlength="100" placeholder="Ej: Col. Milagro de la Paz, casa azul"></fieldset>
-<fieldset class="fs"><legend>Paquete</legend><label>Internet</label><select id="internet"><option value="">— Sin definir —</option><option>100 MB oferta focalizada $20/mes</option><option>Plan desde $30</option><option>Otro plan</option></select>
-<label class="chk"><input type="checkbox" id="tv">TV 150 canales (87 HD + 63 est.) · ESPN/FOX · Claro Video + Universal+ + Atresplayer</label>
-<label class="chk"><input type="checkbox" id="fija">Línea fija</label>
-<label class="chk"><input type="checkbox" id="pos">Plan Pospago (desde $23)</label>
-<label class="chk"><input type="checkbox" id="full">Full Claro (Hogar desde $30 + Pospago desde $23)</label>
-<label class="chk"><input type="checkbox" id="caja">Caja extra</label><input type="number" id="cajaQty" min="1" value="1" style="display:none">
-<label>Extras / add-ons</label><div class="row">${EXTRAS.map(x=>o('extras',x,'checkbox')).join('')}</div>
-<label>Notas del producto</label><textarea id="pnotes" placeholder="Detalles de paquete, extras, promoción ofrecida…"></textarea></fieldset>
-<fieldset class="fs"><legend>Termómetro de cierre</legend><div class="row t">${['Caliente','Tibio','Frío'].map(t=>`<label class="opt"><input type="radio" name="temp" value="${t}"><span>${t==='Caliente'?'🔥':t==='Tibio'?'🌤':'❄'} ${t}</span></label>`).join('')}</div></fieldset>
-<fieldset class="fs"><legend>Relato de la reunión</legend><div class="row">${CHIPS.map(x=>o('chips',x,'checkbox')).join('')}</div><label>¿Qué pasó? (escribe o usa dictado del teclado)</label><textarea id="story"></textarea></fieldset>
-<fieldset class="fs"><legend>Recordatorio</legend><label class="chk"><input type="checkbox" id="remon" checked>Programar recordatorio</label><div id="rembox">${remFields('r_')}</div></fieldset>
-<div id="ferr" class="err"></div><button class="btn p b" type="submit">Guardar prospecto</button></form>`;
-$('#caja').onchange=e=>$('#cajaQty').style.display=e.target.checked?'block':'none';
-$('#remon').onchange=e=>$('#rembox').style.display=e.target.checked?'block':'none';
-$('#phone').oninput=e=>e.target.value=fph(e.target.value);
-$('#f').onsubmit=e=>{e.preventDefault();saveNew()}}
-function saveNew(){const err=m=>{$('#ferr').textContent=m;window.scrollTo(0,document.body.scrollHeight)};
-const name=$('#name').value.trim(),phone=$('#phone').value.replace(/\D/g,'').slice(-8),temp=(document.querySelector('input[name=temp]:checked')||{}).value;
-if(!name)return err('Falta el nombre');if(phone.length!==8)return err('El teléfono debe tener 8 dígitos');if(!temp)return err('Elige Caliente, Tibio o Frío');
-let rem=null;if($('#remon').checked){rem=readRem('r_');if(rem.err)return err(rem.err)}
-if(db.p.some(p=>p.phone===phone)&&!confirm('Ya existe un prospecto con ese teléfono. ¿Guardar de todos modos?'))return;
-const ck=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
-db.p.push({id:uid(),name,phone,zone:$('#zone').value,ref:$('#ref').value.trim(),internet:$('#internet').value,tv:$('#tv').checked,fija:$('#fija').checked,pos:$('#pos').checked,full:$('#full').checked,caja:$('#caja').checked,cajaQty:+$('#cajaQty').value||1,extras:ck('extras'),pnotes:$('#pnotes').value.trim(),estado:temp,chips:ck('chips'),story:$('#story').value.trim(),created:nowS(),last:iso(new Date()),lastGoal:'',rem,hist:$('#story').value.trim()?[{at:nowS(),t:$('#story').value.trim()}]:[]});
-if(save()){toast('Prospecto guardado');go('inbox')}}
-function summary(){const g=groups(db.p),c=s=>db.p.filter(p=>p.estado===s).length,L=a=>a.map(p=>`- ${p.name} (${fph(p.phone)}) ${fdt(p.rem.at)} ${p.rem.type}${p.rem.goal?': '+p.rem.goal:''}`).join('\n')||'- ninguno';
-return `RESUMEN CLARO CAMPO ${new Date().toLocaleDateString('es-SV')}\nProspectos: ${db.p.length} | Calientes ${c('Caliente')} | Tibios ${c('Tibio')} | Fríos ${c('Frío')} | Cerrados ${c('Cerrado')}\n\nVENCIDOS:\n${L(g.v)}\n\nHOY:\n${L(g.h)}\n\nPRÓXIMOS:\n${L(g.x)}\n\nCALIENTES:\n${db.p.filter(p=>p.estado==='Caliente').map(p=>`- ${p.name} (${fph(p.phone)}) ${p.zone}`).join('\n')||'- ninguno'}`}
-function renderTools(){$('#main').innerHTML=`<div class="sec">✅ Checklist de cierre</div><div class="fs" style="padding-top:8px">${CHECK.map((t,i)=>`<label class="chk"><input type="checkbox" data-ck="${i}" ${db.check[i]?'checked':''}>${esc(t)}</label>`).join('')}<button class="btn b" data-a="ckreset">Reiniciar checklist</button></div>
-<div class="sec">📄 Resumen y respaldo</div><button class="btn p b" data-a="sum">Copiar resumen de la jornada</button><button class="btn b" data-a="exp">Exportar respaldo JSON</button><button class="btn b" data-a="imp">Importar respaldo</button>
-<p class="mut">Las alarmas en segundo plano no son confiables en una PWA: abre la app para ver vencidos y hoy. Exporta respaldo seguido por si se borra el caché.</p>
-<div class="sec">ℹ️ Apoyo comercial</div><details class="fs"><summary>Oferta y argumentos</summary><div class="mut"><p><b>Hogar $20/mes:</b> 100 MB + 150 canales (87 HD, 63 est.) + línea fija.</p><p><b>Deportes:</b> familia ESPN (Champions, Europa League, Serie A, NBA, NFL, MLB), FOX HD (Premier League, Liga Mayor, Ascenso, Bundesliga, Liga MX), Claro Sports, Canal 4. No hay LaLiga sin ViX Premium ni 100% Premier sin add-on.</p><p><b>Claro Video incluido:</b> catálogo Sony/Paramount/Lionsgate/Warner, canales en vivo gratis, alquiler de estrenos a factura, Universal+ y Atresplayer sin costo (ahorro ref. +$12/mes).</p><p><b>Add-ons a factura:</b> HBO Max $3 (1er año), FOX+ $7, NBA $2.50, One Baseball $2.50–3.</p><p><b>Full Claro:</b> Hogar (desde $30) + Pospago (desde $23), mismo titular: +50% velocidad y doble de gigas.</p><p><b>Vs CableSat:</b> estabilidad, 100 MB reales, 87 HD, ESPN/FOX, Claro Video + Universal+ + Atresplayer.</p><p><b>Vs Tigo:</b> deportes lineales a la par; ganas con Claro Video + aliados incluidos y Full Claro.</p></div></details>`}
-function go(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));({inbox:renderInbox,new:renderNew,tools:renderTools})[t]();window.scrollTo(0,0);stat()}
-function stat(){const g=groups(db.p);$('#sub').textContent=`${g.v.length} vencidos · ${g.h.length} hoy · ${db.p.length} prospectos`}
-function copy(t){return(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}).then(()=>toast('Copiado'))}
-function waMsg(p){const first=p.name.split(' ')[0];let t=p.full?'Full Claro (Hogar + Pospago con +50% de velocidad y el doble de gigas)':'Claro Hogar ($20/mes: 100 MB, 150 canales y línea fija)';
-if((p.chips||[]).some(c=>/deportes/.test(c)))t+=', con la familia ESPN y FOX';if((p.chips||[]).some(c=>/Video/.test(c)))t+=' y Claro Video con Universal+ y Atresplayer incluidos';
-return `Hola ${first}, soy ejecutivo de Claro. Platicamos sobre ${t}. ¿Pudo pensarlo? Quedo atento para ayudarle con su instalación.`}
-const A={
-tab:(i,b)=>go(b.dataset.t),flt:(i,b)=>{FLT=b.dataset.s;renderInbox()},closem:closeM,
-sc:(i,b)=>{const d=new Date();d.setDate(d.getDate()+ +b.dataset.n);$('#'+b.dataset.for).value=iso(d)},
-wa:id=>{const p=get(id);modal(`<h3>WhatsApp a ${esc(p.name)}</h3><label>Mensaje (editable)</label><textarea id="wam" style="min-height:140px">${esc(waMsg(p))}</textarea><button class="btn g p b" data-a="wago" data-id="${id}">Abrir WhatsApp</button><button class="btn b" data-a="closem">Cancelar</button>`)},
-wago:id=>{const p=get(id);window.open('https://wa.me/503'+p.phone+'?text='+encodeURIComponent($('#wam').value),'_blank');closeM()},
-done:id=>{const p=get(id);modal(`<h3>${esc(p.name)}</h3>${p.rem?`<p class="mut">Pendiente: ${p.rem.type} ${fdt(p.rem.at)} — ${esc(p.rem.goal)}</p>`:''}<label>Resultado (opcional)</label><textarea id="dres"></textarea><label class="chk"><input type="checkbox" id="dnew" checked>Programar nuevo recordatorio</label><div id="dbox">${remFields('d_',p.rem&&p.rem.type)}</div><div id="derr" class="err"></div><button class="btn p b" data-a="donesave" data-id="${id}">Guardar</button><button class="btn b" data-a="closem">Cancelar</button>`);$('#dnew').onchange=e=>$('#dbox').style.display=e.target.checked?'block':'none'},
-donesave:id=>{const p=get(id);let n=null;if($('#dnew').checked){n=readRem('d_');if(n.err){$('#derr').textContent=n.err;return}}
-const r=$('#dres').value.trim();if(p.rem||r)(p.hist=p.hist||[]).push({at:nowS(),t:(p.rem?'Hecho: '+p.rem.type+(p.rem.goal?' — '+p.rem.goal:''):'Contacto')+(r?'. '+r:'')});
-if(p.rem&&p.rem.goal)p.lastGoal=p.rem.goal;p.last=iso(new Date());p.rem=n;save();closeM();go(tab);toast('Actualizado')},
-st:id=>{const p=get(id);modal(`<h3>${esc(p.name)}</h3><label>Estado</label><select id="sest">${ESTADOS.map(s=>`<option ${s===p.estado?'selected':''}>${s}</option>`).join('')}</select><label>Nota rápida (escribe o dicta)</label><textarea id="snote"></textarea><button class="btn p b" data-a="stsave" data-id="${id}">Guardar</button><button class="btn b" data-a="del" data-id="${id}">🗑 Eliminar prospecto</button><button class="btn b" data-a="closem">Cancelar</button>`)},
-stsave:id=>{const p=get(id),n=$('#snote').value.trim();p.estado=$('#sest').value;if(n)(p.hist=p.hist||[]).push({at:nowS(),t:n});save();closeM();go(tab)},
-del:id=>{if(confirm('¿Eliminar este prospecto definitivamente?')){db.p=db.p.filter(p=>p.id!==id);save();closeM();go(tab)}},
-ckreset:()=>{db.check={};save();renderTools()},
-sum:()=>{const t=summary();copy(t);modal(`<h3>Resumen</h3><textarea style="min-height:260px">${esc(t)}</textarea><button class="btn b" data-a="closem">Cerrar</button>`)},
-exp:()=>{const j=JSON.stringify(db,null,1);try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='claro-campo-respaldo-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){}copy(j)},
-imp:()=>modal(`<h3>Importar respaldo</h3><label>Archivo .json</label><input type="file" id="ifile" accept=".json,application/json"><label>…o pega el JSON</label><textarea id="itxt"></textarea><button class="btn p b" data-a="impgo">Importar (combina por ID)</button><button class="btn b" data-a="closem">Cancelar</button>`),
-impgo:()=>{const f=$('#ifile').files[0];if(f){const r=new FileReader();r.onload=()=>doImp(r.result);r.readAsText(f)}else doImp($('#itxt').value)}};
-function doImp(t){try{let d=JSON.parse(t);if(Array.isArray(d))d={p:d};if(!d||!Array.isArray(d.p))throw 0;const ok=d.p.filter(x=>x&&x.id&&x.name&&/^\d{8}$/.test(String(x.phone)));
-if(!ok.length||!confirm('Se importarán '+ok.length+' prospectos (los del mismo ID se sobrescriben). ¿Continuar?'))return;
-ok.forEach(x=>{x.estado=ESTADOS.includes(x.estado)?x.estado:'Seguimiento';x.zone=x.zone||'';x.last=x.last||iso(new Date());const i=db.p.findIndex(p=>p.id===x.id);i>=0?db.p[i]=x:db.p.push(x)});
-if(d.check)db.check=d.check;save();closeM();go('inbox');toast('Importados '+ok.length)}catch(e){toast('Archivo inválido')}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.id,b);else if(e.target.id==='m')closeM()});
-document.addEventListener('change',e=>{if(e.target.dataset.ck!==undefined){db.check[e.target.dataset.ck]=e.target.checked;save()}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='inbox'&&!$('#m').style.display.includes('flex'))go('inbox')});
-setInterval(stat,60000);
-load();go('inbox');
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+(function(){
+'use strict';
+
+const FB_EMAIL = 'Cseuropa1890@gmail.com';
+const K_DB = 'claro_campo_v1';
+const K_OLD_CL = 'fc_clients_v2';
+const K_NOTES = 'fc_notes_v2';
+const K_THEME = 'fc_theme_v2';
+const K_DEP = 'fc_dep_v3';
+
+const ESTADOS = ['Caliente','Tibio','Frío','Seguimiento','Cerrado'];
+const STORY_CHIPS = ['Tiene CableSat','Tiene Tigo','Le interesa deportes/ESPN','Quiere Claro Video/Universal+','Lo consultará/quincena','Volver al pasar por la zona'];
+const EXTRAS = ['HBO Max ($3 1er año)','FOX+ ($7)','NBA ($2.50)','One Baseball ($2.50–3)','Ultra WiFi AX3','Otro'];
+const CHECK = [
+  'DUI 150% del titular (revés y derecho)',
+  'Comprobante de ingresos o factura competencia',
+  'Recibo de luz (máx. 60 días vencido)',
+  'Validación de cobertura GPON / Focalizada en IntraSAC',
+  'Datos del titular (nombre, teléfono, dirección exacta)',
+  'Confirmar paquete, extras, cajas y plazo'
+];
+
+const DATA = {
+  combos: [
+    {
+      id:'fc37', filtro:'oriente', perfil:'Cliente Nuevo · Oriente', tagCls:'ok',
+      precio:'$37', titulo:'Full Claro $37', golden:'150 Mb + 14 GB (7+7) · 18 GB streaming · Sin HBO',
+      pills:['150 Mb','14 GB (7+7)','18 GB stream','100 min'],
+      movilPrecio:'$13',
+      movil:['7 GB + 7 GB Doble Datos','18 GB streaming (TikTok, YT, Spotify, Claro Video)','WA, FB, IG, X ilimitadas','100 min otras redes · Claro ilimitado · ASF'],
+      fijoPrecio:'$24',
+      fijo:['150 Megas (100 + 50% en GPON)','Claro TV+ · llamadas ilimitadas a Claro CA','Teléfono fijo inalámbrico incluido ($1)'],
+      extra:'Claro Video (Universal+, Atresplayer, Europa y Conference League) + 1 mes Prime Video cortesía.',
+      netOpt:'Full Claro Hogar 150→225 Mb ($32)', hbo:false
+    },
+    {
+      id:'fc39', filtro:'oriente', perfil:'Cliente Nuevo · Oriente', tagCls:'ok',
+      precio:'$39', titulo:'Full Claro $39', golden:'150 Mb + 16 GB (8+8) · 20 GB streaming · 120 min',
+      pills:['150 Mb','16 GB (8+8)','20 GB stream','120 min'],
+      movilPrecio:'$15',
+      movil:['8 GB + 8 GB Doble Datos','20 GB streaming (TikTok, YT, Spotify, Claro Video)','WA, FB, IG, X ilimitadas','120 min otras redes · Claro ilimitado · ASF'],
+      fijoPrecio:'$24',
+      fijo:['150 Megas (100 + 50% en GPON)','Claro TV+ · llamadas ilimitadas a Claro CA','Teléfono fijo inalámbrico incluido ($1)'],
+      extra:'Claro Video (Universal+, Atresplayer, Europa y Conference League) + 1 mes Prime Video cortesía.',
+      netOpt:'Full Claro Hogar 150→225 Mb ($32)', hbo:false
+    },
+    {
+      id:'fc43', filtro:'competencia', perfil:'Competencia y Oriente', tagCls:'pur',
+      precio:'$43', titulo:'Full Claro $43', golden:'⭐ Incluye HBO Max + 225 Mb + 20 GB (10+10)',
+      pills:['225 Mb','20 GB (10+10)','19 GB stream','HBO Max'],
+      movilPrecio:'$16',
+      movil:['10 GB + 10 GB Doble Datos','19 GB streaming (TikTok, YT, Claro Video)','WA, FB, IG, X, Spotify y Waze ilimitadas','100 min otras redes · Claro ilimitado · ASF'],
+      fijoPrecio:'$27',
+      fijo:['225 Megas (150 + 50% en GPON)','Claro TV+ · llamadas ilimitadas a Claro CA','Teléfono fijo inalámbrico incluido ($1)'],
+      extra:'HBO Max incluido + Claro Video (Universal+, Atresplayer, Europa y Conference League) + 1 mes Prime Video cortesía.',
+      netOpt:'Full Claro Hogar 150→225 Mb ($32)', hbo:true
+    },
+    {
+      id:'fc48', filtro:'regular', perfil:'Cliente Nuevo · Regular', tagCls:'info',
+      precio:'$48', titulo:'Full Claro $48', golden:'225 Mb + 20 GB (10+10) · Spotify y Waze ilim.',
+      pills:['225 Mb','20 GB (10+10)','19 GB stream','Sin HBO'],
+      movilPrecio:'$16',
+      movil:['10 GB + 10 GB Doble Datos','19 GB streaming (TikTok, YT, Claro Video)','WA, FB, IG, X, Spotify y Waze ilimitadas','100 min otras redes · Claro ilimitado · ASF'],
+      fijoPrecio:'$32',
+      fijo:['225 Megas (150 + 50% en GPON)','Claro TV+ · llamadas ilimitadas a Claro CA','Teléfono fijo inalámbrico incluido ($1)'],
+      extra:'Claro Video (Universal+, Atresplayer, Europa y Conference League) + 1 mes Prime Video cortesía (sin HBO Max).',
+      netOpt:'Full Claro Hogar 150→225 Mb ($32)', hbo:false
+    }
+  ],
+  focalizadas: [
+    {
+      id:'foc28', titulo:'Focalizada Oriente', precio:'$28', vel:'100 → 150 Megas',
+      cobertura:'Exclusiva en Oriente (Fibra Óptica)',
+      adv:'Fuera de Oriente se toma como inconsistencia.',
+      incluye:['100 → 150 Megas de internet','Claro TV+ y Canal FOX','Claro Video (Universal+, Atresplayer, Europa y Conference League)','1 mes Prime Video cortesía','Teléfono fijo inalámbrico ($1) y llamadas ilim. Claro CA'],
+      netOpt:'Focalizada Oriente 100→150 Mb ($28)'
+    },
+    {
+      id:'foc32', titulo:'Focalizada Sitios Seleccionados', precio:'$32', vel:'100 → 150 Megas',
+      cobertura:'Sitios Seleccionados (GPON y HFC)',
+      adv:'Validar en IntraSAC > Promociones > Residencial antes de vender.',
+      incluye:['100 → 150 Megas de internet','Claro TV+ y Canal FOX','Claro Video (Universal+, Atresplayer, Europa y Conference League)','1 mes Prime Video cortesía','Teléfono fijo inalámbrico ($1) y llamadas ilim. Claro CA'],
+      netOpt:'Focalizada Sitios Selec. 100→150 Mb ($32)'
+    }
+  ],
+  hogarFull: [
+    {id:'hf32', precio:'$32', regular:'150 Mb', full:'225 Mb', hbo:false, gpon:false, extra:'Claro TV+ · Claro Video · 1 mes Prime Video'},
+    {id:'hf36', precio:'$36', regular:'200 Mb', full:'300 Mb', hbo:false, gpon:false, extra:'Claro TV+ · Claro Video · 1 mes Prime Video'},
+    {id:'hf45', precio:'$45', regular:'300 Mb', full:'450 Mb', hbo:false, gpon:false, extra:'Claro TV+ · Claro Video · 1 mes Prime Video'},
+    {id:'hf65', precio:'$65', regular:'500 Mb', full:'800 Mb*', hbo:true, gpon:true, extra:'HBO Max · Claro TV+ · Claro Video · 1 mes Prime Video'}
+  ],
+  hogarReg: [
+    {id:'hr150', vel:'150 → 200 Megas', solo:'$28', triple:'$36', extras:'Claro Video · Canal FOX · 1m Prime · Fijo $1 · Claro CA', nota:''},
+    {id:'hr200', vel:'200 → 300 Megas', solo:'$35', triple:'$45', extras:'Ultra WiFi incluido · Llamadas ilim. USA y Canadá · Claro Video · FOX', nota:'Ultra WiFi + USA/CAN'},
+    {id:'hr300', vel:'300 → 500 Megas', solo:'$45', triple:'$65', extras:'Ultra WiFi incl. · HBO Max (en Triple) · Llamadas USA y Canadá', nota:'HBO Max en $65'},
+    {id:'hr500', vel:'500 → 800 Megas*', solo:'$65', triple:'$85', extras:'Ultra WiFi incl. · HBO Max (en Triple) · Llamadas USA y Canadá', nota:'Requiere ONT ZTE'}
+  ],
+  movil: {
+    dex: [
+      {id:'dx13', titulo:'Pospago DEX $13', precio:'$13', datos:'7 GB', stream:'18 GB (TikTok, YT, Spotify, Claro Video)', apps:'WA, FB, IG, X', min:'100 min', nota:'Claro ilim. + ASF'},
+      {id:'dx15', titulo:'Pospago DEX $15', precio:'$15', datos:'8 GB', stream:'20 GB (TikTok, YT, Spotify, Claro Video)', apps:'WA, FB, IG, X', min:'120 min', nota:'Claro ilim. + ASF'},
+      {id:'dx16', titulo:'Pospago DEX $16', precio:'$16', datos:'10 GB', stream:'19 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'100 min', nota:'Claro ilim. + ASF'},
+      {id:'pre13', titulo:'Ref. Prepago $13 (30 días)', precio:'$13', datos:'6 GB', stream:'5 GB (Claro Video)', apps:'WA, FB, IG, X, TikTok, YT', min:'100 min (y USA-CAN)', nota:'Referencia comparativa prepago'}
+    ],
+    regular: [
+      {id:'rg19', titulo:'Control Regular $19', precio:'$19', datos:'10 GB', stream:'22 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'100 min* (120 en Consideraciones)', nota:'Aplica venta nueva'},
+      {id:'rg23', titulo:'Control Regular $23', precio:'$23', datos:'20 GB', stream:'22 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'150 min', nota:'Destacado · Claro ilim. + ASF'},
+      {id:'rg28', titulo:'Control Regular $28', precio:'$28', datos:'25 GB', stream:'27 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'200 min', nota:'Claro ilim. + ASF'},
+      {id:'rg33', titulo:'Control Regular $33', precio:'$33', datos:'30 GB', stream:'27 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'250 min', nota:'Claro ilim. + ASF'},
+      {id:'rg38', titulo:'Pospago Regular $38', precio:'$38', datos:'35 GB', stream:'32 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'300 min', nota:'Claro ilim. + ASF'},
+      {id:'rg60', titulo:'Pospago Regular $60', precio:'$60', datos:'Ilimitados', stream:'Todo incluido', apps:'Todas', min:'800 min', nota:'ASF (40 GB + min. plan)'}
+    ],
+    especial: [
+      {id:'es19', titulo:'Control Especial $19', precio:'$19', datos:'12 GB', stream:'27 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'150 min', nota:'Pre→Pos, Portabilidad y Cross Selling'},
+      {id:'es23', titulo:'Control Especial $23', precio:'$23', datos:'20 GB', stream:'27 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'200 min', nota:'Destacado · Claro ilim. + ASF'},
+      {id:'es28', titulo:'Control Especial $28', precio:'$28', datos:'25 GB', stream:'32 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'250 min', nota:'Claro ilim. + ASF'},
+      {id:'es33', titulo:'Control Especial $33', precio:'$33', datos:'30 GB', stream:'32 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'300 min', nota:'Claro ilim. + ASF'},
+      {id:'es38', titulo:'Pospago Especial $38', precio:'$38', datos:'35 GB', stream:'32 GB (TikTok, YT, Claro Video)', apps:'WA, FB, IG, X, Spotify, Waze', min:'350 min', nota:'Claro ilim. + ASF'}
+    ],
+    incremento: [
+      {id:'in14', titulo:'Control Incremento $14', precio:'$14', antes:'$17', datos:'10 GB', stream:'22 GB (TikTok, YT, Claro Video)', apps:'FB, WA, IG, X, Spotify, Waze', min:'100 min', nota:'Renovación con incremento'},
+      {id:'in17', titulo:'Control Incremento $17', precio:'$17', antes:'$20', datos:'15 GB', stream:'22 GB (TikTok, YT, Claro Video)', apps:'FB, WA, IG, X, Spotify, Waze', min:'120 min', nota:'Renovación con incremento'},
+      {id:'in20', titulo:'Control Incremento $20', precio:'$20', antes:'$23', datos:'20 GB', stream:'27 GB (TikTok, YT, Claro Video)', apps:'FB, WA, IG, X, Spotify, Waze', min:'150 min', nota:'Renovación con incremento'},
+      {id:'in23', titulo:'Control Incremento $23', precio:'$23', antes:'$28', datos:'25 GB', stream:'32 GB (TikTok, YT, Claro Video)', apps:'FB, WA, IG, X, Spotify, Waze', min:'250 min', nota:'Renovación con incremento'},
+      {id:'in28', titulo:'Control Incremento $28', precio:'$28', antes:'$33', datos:'30 GB', stream:'32 GB (TikTok, YT, Claro Video)', apps:'FB, WA, IG, X, Spotify, Waze', min:'300 min', nota:'Renovación con incremento'}
+    ]
+  },
+  convergencia: [
+    {titulo:'3 Play + Móvil Pospago', open:true, badges:[['Doble Datos','ok'],['+50% GPON','red'],['Instal. gratis','info']], movil:'Doble Datos mensual en Pospago 360° (máx. 2 líneas por titular).', fijo:'+50% de velocidad mensual (solo GPON) + Instalación GRATIS.', extra:'Aprobación express, instalación en 1 día hábil y prioridad en mantenimiento.'},
+    {titulo:'2 Play + Móvil Pospago', open:false, badges:[['Doble Datos','ok'],['Instal. gratis','info']], movil:'Doble Datos mensual en Pospago 360° (máx. 2 líneas por titular).', fijo:'Instalación GRATIS en Claro Hogar Doble (sin +50% velocidad).', extra:'Aprobación express, instalación en 1 día hábil y prioridad en mantenimiento.'},
+    {titulo:'1 Play + Móvil Pospago', open:false, badges:[['Sin beneficio promo','']], movil:'Sin beneficios adicionales.', fijo:'Sin beneficios adicionales.', extra:'No aplica Doble Datos ni +50% velocidad.'},
+    {titulo:'Clientes existentes · Full Claro', open:false, badges:[['18m móvil y fijo','pur']], movil:'Plan Pospago 360° vigente (si no está vigente, renovar). Margen móvil: 12 y 6 meses.', fijo:'Claro Hogar Triple + firma de Términos y Condiciones.', extra:'5 escenarios: (1) Ninguno+Ninguno→Venta nueva FC; (2) Triple+Ninguno→Venta nueva Pospago; (3) Triple+Prepago→Pre→Pos; (4) Ninguno+Pospago→Triple; (5) Ninguno+Ninguno→FC c/Smartphone.'}
+  ],
+  gpon: {
+    '3 Play': {p36:'$10', p24:'$10', p18:'$10', p12:'$75', p6:'$75', p3:'$135', p0:'$200'},
+    '2 Play': {p36:'$10', p24:'$10', p18:'$10', p12:'$75', p6:'$75', p3:'$135', p0:'$200'},
+    '1 Play': {p36:'$10', p24:'$10', p18:'$10', p12:'$45', p6:'$45', p3:'$75',  p0:'$150'}
+  },
+  guias: [
+    {t:'Requisitos por tipo de cliente', b:'<b>Nuevo:</b> DUI 150% (revés/derecho), comprobante de ingresos (&lt;6m), recibo luz (máx. 60d vencido), cargo automático restrictivo. <i>Extranjeros:</i> pasaporte o carné residente, contrato arrendamiento con cláusula especial, débito automático, NIT.<br><b>Existente:</b> DUI 150%, al día con Claro, recibo luz (si cambia dirección), cargo automático (sin límite de edad; eval. sistema si &gt;80 años).<br><b>Competencia:</b> DUI 150%, última factura competencia cancelada (ticket/sello, máx. 60d) o estado de cuenta electrónico mismo titular/dirección (sustituye luz). Si tiene Claro ≥4m se suma; si no, la factura debe cubrir el monto o presentar ingresos.'},
+    {t:'Comprobantes de ingresos y vigencia', b:'Estado de cuenta bancario (últimos 3m, sello, 30d) · IVA (3m + mandamientos/pagos) · Remesas (3m, <b>no Tigo Money</b>) · Constancia salarial (45d, puesto/tiempo/salario) · AFP (6m cotizados, 30d) · Boleta de pago (1 mensual o 2 quincenales empresa reconocida) · Cargo a cuenta · Constancia de pensión (sellada/firmada, 30d).'},
+    {t:'Perfiles documentales', b:'<b>Pensionado:</b> DUI, luz, constancia pensión.<br><b>Asalariado:</b> DUI, luz, constancia salarial, boleta, banco, AFP.<br><b>Negocio propio:</b> DUI, luz, foto negocio, visita domiciliar.<br><b>Comercios:</b> DUI, luz, IVA 3m.<br><b>Remesa:</b> DUI, luz, remesas 3m.<br><b>Extranjero:</b> pasaporte, débito automático, NIT.'},
+    {t:'Clasificación crediticia y mora', b:'Existentes (6m facturados/cancelados): <b>A/B</b> ($0–$50), <b>AA/BB</b> ($51–$75), <b>AAA/BBB</b> (hasta $150), <b>C/CC/CCC</b> (buró externo; máx. $35 buenas/sin ref., máx. $42 multimedia; malas ref. solo Créditos/Mesa de Control).<br><b>Mora:</b> Cero Pagos, Cliente Fraude, Incobrable (&gt;120 días).'},
+    {t:'Ciclos de facturación móvil', b:'<b>Comercializables (Masivo, digital):</b> Ciclo <b>33</b> (3→2, vto 15, bal. 22–31) · Ciclo <b>35</b> (18→17, vto 30, bal. 12–21) · Ciclo <b>17</b> (11→10, vto 23, bal. 1–11).<br><b>No comercializables:</b> 31 (1→30, Gob/Corp/Auto) y 34 (25→24, Masivo).'},
+    {t:'Portabilidad numérica', b:'Horario <b>L–V 8:00 a.m.–5:00 p.m.</b> (sin asuetos) · <b>CIP</b> exclusivo prepago (SMS 5 min, válido mismo día) · Respuesta operador: <b>4h móvil / 8h fijo</b> · Ventana cambio: <b>L–V 1:00–3:00 a.m.</b><br>Requisitos: DUI, facturas al día (incl. emitidas no vencidas), ser titular, sin contrato vigente.'},
+    {t:'Metraje, postes y 4 llamadas', b:'Máx. <b>150 m</b> del poste al módem (hasta 200 m con autorización); medir siempre con <b>odómetro</b>. Postes cada 50 m y cada cruce de calle (Claro brinda <b>2 postes adicionales</b> en GPON).<br><b>4 llamadas:</b> (1) Validación Créditos · (2) Cita Despacho/ETA · (3) Técnica antes de llegar · (4) Satisfacción Despacho.'},
+    {t:'Autogestión, pagos e IPTV+', b:'<b>Pagos/apoyo:</b> Mi Claro App · WhatsApp <b>6060-5555</b> · Tel. <b>2250-5555</b> · <code>sv.mipagoclaro.com</code> · Bancos (Fedecrédito, Agrícola, Davivienda, BAC, Promérica, Hipotecario) · Aki Pago · Punto Xpress.<br><b>IPTV+:</b> convierte TV análogo en Smart TV, pausa/graba/retrocede, descarga apps/juegos, voz, espejo, Bluetooth (5 disp.) y control parental.'}
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2 = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const nowS = () => { const d=new Date(); return iso(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes()); };
+const fdt = s => { if(!s) return ''; const [d,t]=s.split('T'); const a=d.split('-'); return a[2]+'/'+a[1]+' '+(t||''); };
+const fph = v => { v=String(v||'').replace(/\D/g,'').slice(-8); return v.length>4 ? v.slice(0,4)+'-'+v.slice(4) : v; };
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+const mem = {};
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v!==null?v:d; }catch(_){ return mem[k]!==undefined?mem[k]:d; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,v); }catch(_){} }
+};
+
+function gmailUrl(subject, body){
+  return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(FB_EMAIL)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+function mailtoUrl(subject, body){
+  return 'mailto:'+FB_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+
+function fbWidgetHtml(offerName, openDefault){
+  return `
+    <details class="fb-inline"${openDefault?' open':''}>
+      <summary>⚠ ¿Ves algún error en esta promoción? Reportar</summary>
+      <div class="fb-box" data-offer="${esc(offerName)}">
+        <label>Ves algún error en esta promoción? Escribe cual es:</label>
+        <textarea placeholder="Describe qué precio, dato o condición está incorrecto..."></textarea>
+        <div class="fb-actions">
+          <button type="button" class="fb-btn fb-send">Enviar por Gmail</button>
+          <button type="button" class="fb-btn alt fb-mail">App correo</button>
+        </div>
+      </div>
+    </details>`;
+}
+
+document.addEventListener('click', e => {
+  if(e.target.closest('.fb-inline')){
+    const sendBtn = e.target.closest('.fb-send');
+    const mailBtn = e.target.closest('.fb-mail');
+    if(sendBtn || mailBtn){
+      e.preventDefault();
+      e.stopPropagation();
+      const box = e.target.closest('.fb-box');
+      const offer = box.dataset.offer || 'Promoción';
+      const msg = (box.querySelector('textarea').value || '').trim();
+      const su = 'Error en promoción: ' + offer;
+      const body = 'Ves algún error en esta promoción? Escribe cual es:\n\n' + (msg || '[Escribe aquí el detalle]') + '\n\n— Enviado desde ClaroExpress 360°';
+      const url = sendBtn ? gmailUrl(su, body) : mailtoUrl(su, body);
+      window.open(url, '_blank', 'noopener');
+      toast('Abriendo redactor hacia ' + FB_EMAIL);
+      return;
+    }
+    e.stopPropagation();
+  }
+});
+
+let tt;
+function toast(m){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(tt); tt=setTimeout(()=>t.style.display='none', 2500); }
+const openM = id => $('#'+id).classList.add('on');
+const shutM = id => $('#'+id).classList.remove('on');
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).catch(()=>fbCopy(txt));
+  return Promise.resolve(fbCopy(txt));
+}
+function fbCopy(txt){ const a=document.createElement('textarea'); a.value=txt; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); try{document.execCommand('copy');}catch(_){} a.remove(); }
+
+/* THEME */
+function applyTheme(th){
+  document.documentElement.setAttribute('data-theme', th);
+  store.set(K_THEME, th);
+  $('#meta-theme').setAttribute('content', th==='dark' ? '#1A2029' : '#D4231A');
+  $('#ic-theme').innerHTML = th==='dark'
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+    : '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>';
+}
+applyTheme(store.get(K_THEME, 'light'));
+$('#btn-theme').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark'));
+
+/* GENERAL FEEDBACK MODAL */
+$('#btn-fb-gen').addEventListener('click', () => {
+  $('#mg-t').textContent = 'Feedback General';
+  $('#mg-b').innerHTML = `
+    <p class="muted">Ayuda a mejorar <b>ClaroExpress 360°</b> enviando correcciones o sugerencias a <b>${FB_EMAIL}</b>.</p>
+    <div class="fg">
+      <label for="fb-gen-txt">Escribe tu comentario, error detectado o sugerencia:</label>
+      <textarea id="fb-gen-txt" rows="5" placeholder="Ej. en tal oferta cambió el precio o falta una zona..."></textarea>
+    </div>`;
+  $('#mg-f').innerHTML = `
+    <button type="button" class="btn w" id="fb-gen-gmail">Enviar por Gmail</button>
+    <div class="btn-grid">
+      <button type="button" class="btn sec sm" id="fb-gen-mail">App correo</button>
+      <button type="button" class="btn sec sm" data-x="m-gen">Cerrar</button>
+    </div>`;
+  const getBody = () => 'Hola, comparto el siguiente feedback o corrección sobre ClaroExpress 360°:\n\n' + (($('#fb-gen-txt').value||'').trim() || '[Escribe aquí tu mensaje]');
+  $('#fb-gen-gmail').addEventListener('click', () => {
+    window.open(gmailUrl('Feedback General - ClaroExpress 360°', getBody()), '_blank', 'noopener');
+    toast('Abriendo Gmail...');
+  });
+  $('#fb-gen-mail').addEventListener('click', () => {
+    window.open(mailtoUrl('Feedback General - ClaroExpress 360°', getBody()), '_blank', 'noopener');
+  });
+  $('#mg-f [data-x="m-gen"]').addEventListener('click', () => shutM('m-gen'));
+  openM('m-gen');
+});
+
+/* STATE */
+let db = { p: [], check: {} };
+let depItems = [];
+let comboFilter = 'todos';
+let curMovilTab = 'dex';
+let curGP = '3 Play';
+let clFilter = 'Todos';
+let curDet = null;
+let selectedTemp = 'Caliente';
+let selectedRemType = 'WhatsApp';
+let selectedExtras = new Set();
+let selectedChips = new Set();
+
+function loadDB(){
+  try{
+    const raw = store.get(K_DB, '');
+    if(raw){ const d=JSON.parse(raw); if(d && Array.isArray(d.p)) db={p:d.p, check:d.check||{}}; }
+  }catch(_){}
+  try{
+    const oldRaw = store.get(K_OLD_CL, '');
+    if(oldRaw){
+      const oldList = JSON.parse(oldRaw);
+      if(Array.isArray(oldList)){
+        let added = 0;
+        oldList.forEach(o=>{
+          if(!o || !o.name) return;
+          const oid = 'mig_'+(o.id||uid());
+          if(db.p.some(x=>x.id===oid)) return;
+          db.p.push({
+            id:oid, name:o.name, phone:String(o.phone||'').replace(/\D/g,'').slice(-8),
+            zone:/san miguel/i.test(o.zone||'')?'San Miguel':(/usulut|jiquil|triunfo|santiago/i.test(o.zone||'')?'Usulután':'Otra'),
+            ref:o.zone||'', internet:'', tv:/triple|full/i.test(o.pack||''), fija:/triple|full/i.test(o.pack||''),
+            pos:/pospago|full/i.test(o.pack||''), full:/full/i.test(o.pack||''), caja:false, cajaQty:1,
+            extras:[], pnotes:o.pack||'', estado:ESTADOS.includes(o.status)?o.status:'Seguimiento',
+            chips:[], story:o.notes||'', created:nowS(), last:iso(new Date()), rem:null,
+            hist:o.notes?[{at:nowS(),t:o.notes}]:[]
+          });
+          added++;
+        });
+        if(added>0) saveDB();
+      }
+    }
+  }catch(_){}
+  try{ const dr=store.get(K_DEP,''); if(dr) depItems=JSON.parse(dr); }catch(_){}
+  if(!Array.isArray(depItems) || !depItems.length){
+    depItems = [
+      {id:'d1', text:'Control Regular $19: confirmar 100 min vs 120 min (Consideraciones).', st:'Pendiente'},
+      {id:'d2', text:'Instalación: confirmar $0 promo Full Claro/competencia vs $10 tabla GPON.', st:'Pendiente'},
+      {id:'d3', text:'ZIP incluye captura ajena (requisitos matrícula UGB): ignorar.', st:'No aplica'}
+    ];
+  }
+}
+function saveDB(){ store.set(K_DB, JSON.stringify(db)); updateBadge(); }
+function saveDep(){ store.set(K_DEP, JSON.stringify(depItems)); renderDep(); }
+
+/* NAV */
+function goTab(v){
+  $$('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  $$('.view').forEach(sec=>sec.classList.toggle('on', sec.id==='v-'+v));
+  window.scrollTo(0,0);
+}
+$('#nav').addEventListener('click', e => { const b=e.target.closest('button[data-v]'); if(b) goTab(b.dataset.v); });
+$$('[data-x]').forEach(b=>b.addEventListener('click', ()=>shutM(b.dataset.x)));
+$$('.bd').forEach(b=>b.addEventListener('click', e=>{ if(e.target===b) b.classList.remove('on'); }));
+
+/* TAB 1: COMBOS */
+function renderComboChips(){
+  const F = [['todos','Todos (4)'],['oriente','Oriente'],['competencia','Competencia'],['regular','Regular']];
+  $('#combo-chips').innerHTML = F.map(([k,l])=>`<button type="button" class="chip${comboFilter===k?' on':''}" data-cf="${k}">${l}</button>`).join('');
+}
+$('#combo-chips').addEventListener('click', e => {
+  const b=e.target.closest('[data-cf]'); if(!b) return;
+  comboFilter=b.dataset.cf; renderComboChips(); renderCombos();
+});
+$('#q-combos').addEventListener('input', renderCombos);
+
+function renderCombos(){
+  const q = ($('#q-combos').value||'').trim().toLowerCase();
+  const list = DATA.combos.filter(c=>{
+    if(comboFilter!=='todos' && c.filtro!==comboFilter) return false;
+    if(!q) return true;
+    return (c.titulo+' '+c.perfil+' '+c.precio+' '+c.golden+' '+c.pills.join(' ')+' '+c.extra).toLowerCase().includes(q);
+  });
+  $('#list-combos').innerHTML = list.length ? list.map(c=>`
+    <div class="card tap accent-red" data-combo="${c.id}">
+      <div class="ctop">
+        <div class="ctop-l">
+          <span class="tag ${c.tagCls}" style="justify-self:start">${c.perfil}</span>
+          <h3>${c.titulo}</h3>
+        </div>
+        <div class="price"><b>${c.precio}</b><small>/mes</small></div>
+      </div>
+      <div class="golden">${c.golden}</div>
+      <div class="pills">${c.pills.map(p=>`<span class="tag${/HBO/.test(p)?' pur':''}">${p}</span>`).join('')}</div>
+      <div class="cfoot"><span>Móvil ${c.movilPrecio} + Fijo ${c.fijoPrecio}</span><span class="act">Ver detalle ›</span></div>
+      ${fbWidgetHtml(c.titulo + ' (' + c.perfil + ')', false)}
+    </div>
+  `).join('') : '<div class="empty">Sin coincidencias.</div>';
+}
+$('#list-combos').addEventListener('click', e => {
+  const card = e.target.closest('[data-combo]'); if(!card) return;
+  const c = DATA.combos.find(x=>x.id===card.dataset.combo); if(!c) return;
+  openDetail(
+    c.titulo,
+    `${c.titulo} (${c.perfil}) — ${c.precio}/mes\n• Móvil ${c.movilPrecio} (18m): ${c.movil.join(', ')}\n• Fijo ${c.fijoPrecio} (24m): ${c.fijo.join(', ')}\n• ${c.extra}`,
+    {label:`${c.titulo} (${c.perfil})`, internet:c.netOpt, tv:true, fija:true, pos:true, full:true, pnotes:`${c.titulo} (${c.perfil}) — ${c.precio}/mes. Móvil ${c.movilPrecio} + Fijo ${c.fijoPrecio}${c.hbo?' + HBO Max':''}.`},
+    `<div class="hero-sheet"><div><span class="tag ${c.tagCls}">${c.perfil}</span><p>Móvil 18 meses · Fijo 24 meses</p></div><b>${c.precio}</b></div>
+     <div class="blk"><div class="blk-h"><h4>Móvil · Sin equipo físico</h4><em>${c.movilPrecio}</em></div><ul>${c.movil.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+     <div class="blk"><div class="blk-h"><h4>Hogar Fijo · +50% velocidad</h4><em>${c.fijoPrecio}</em></div><ul>${c.fijo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+     <div class="blk"><div class="blk-h"><h4>Streaming y cortesías</h4></div><p style="font-size:.83rem">${esc(c.extra)}</p></div>`
+  );
+});
+
+/* TAB 2: HOGAR */
+$('#h-tabs').addEventListener('click', e => {
+  const b=e.target.closest('[data-ht]'); if(!b) return;
+  const t=b.dataset.ht;
+  $$('#h-tabs button').forEach(x=>x.classList.toggle('on', x===b));
+  $('#h-foc-box').style.display = t==='focalizada'?'block':'none';
+  $('#h-full-box').style.display = t==='full'?'block':'none';
+  $('#h-reg-box').style.display = t==='regular'?'block':'none';
+});
+
+function renderHogar(){
+  $('#list-foc').innerHTML = DATA.focalizadas.map(f=>`
+    <div class="card tap accent-warn" data-foc="${f.id}">
+      <div class="ctop">
+        <div class="ctop-l">
+          <span class="tag warn" style="justify-self:start">${f.cobertura}</span>
+          <h3>${f.titulo}</h3>
+        </div>
+        <div class="price warn"><b>${f.precio}</b><small>/mes</small></div>
+      </div>
+      <div class="golden">${f.vel} + Claro TV+ · Canal FOX · Claro Video</div>
+      <div class="muted">${f.adv}</div>
+      <div class="cfoot"><span>Sin línea pospago · Fijo $1 incl.</span><span class="act" style="color:var(--warn)">Ver detalle ›</span></div>
+      ${fbWidgetHtml(f.titulo + ' ' + f.precio, false)}
+    </div>
+  `).join('');
+
+  $('#list-hfull').innerHTML = DATA.hogarFull.map(r=>`
+    <div class="card tap accent-red" data-hf="${r.id}">
+      <div class="ctop">
+        <div class="ctop-l">
+          <div class="pills"><span class="tag red">Full Claro Triple</span>${r.hbo?'<span class="tag pur">HBO Max</span>':''}${r.gpon?'<span class="tag ok">GPON</span>':''}</div>
+          <h3>Hogar Triple ${r.precio}</h3>
+        </div>
+        <div class="price"><b>${r.precio}</b><small>/mes</small></div>
+      </div>
+      <div class="spd-row">
+        <div class="spd-box"><small>Regular</small><strong>${r.regular}</strong></div>
+        <span class="spd-arrow">→</span>
+        <div class="spd-box full"><small>Full Claro (+50%)</small><strong>${r.full}</strong></div>
+      </div>
+      <div class="cfoot"><span>${r.extra}</span><span class="act">Ver detalle ›</span></div>
+      ${fbWidgetHtml('Full Claro Hogar Triple ' + r.precio, false)}
+    </div>
+  `).join('');
+
+  $('#list-hreg').innerHTML = DATA.hogarReg.map(r=>`
+    <div class="card tap accent-info" data-hr="${r.id}">
+      <div class="ctop">
+        <div class="ctop-l">
+          <div class="pills"><span class="tag info">Regular</span>${r.nota?`<span class="tag warn">${r.nota}</span>`:''}</div>
+          <h3>${r.vel}</h3>
+        </div>
+      </div>
+      <div class="spd-row">
+        <div class="spd-box"><small>Solo Internet</small><strong style="color:var(--info)">${r.solo}/mes</strong></div>
+        <span class="spd-arrow">|</span>
+        <div class="spd-box"><small>Con Claro TV+</small><strong style="color:var(--info)">${r.triple}/mes</strong></div>
+      </div>
+      <div class="muted">${r.extras}</div>
+      ${fbWidgetHtml('Hogar Regular ' + r.vel, false)}
+    </div>
+  `).join('');
+}
+
+$('#list-foc').addEventListener('click', e => {
+  const card=e.target.closest('[data-foc]'); if(!card) return;
+  const f=DATA.focalizadas.find(x=>x.id===card.dataset.foc); if(!f) return;
+  openDetail(f.titulo, `${f.titulo} — ${f.precio}/mes (${f.vel})\n• ${f.cobertura}\n• ${f.incluye.join(', ')}\n• ${f.adv}`,
+    {label:`${f.titulo} ${f.precio}`, internet:f.netOpt, tv:true, fija:true, pos:false, full:false, pnotes:`${f.titulo} ${f.precio}/mes (${f.vel} + Claro TV+). ${f.cobertura}.`},
+    `<div class="hero-sheet" style="background:var(--ws)"><div><span class="tag warn">${f.cobertura}</span><p>${f.vel}</p></div><b style="color:var(--amber)">${f.precio}</b></div>
+     <div class="blk"><div class="blk-h"><h4>Incluye</h4></div><ul>${f.incluye.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+     <div class="blk"><div class="blk-h"><h4>Advertencia</h4></div><p style="font-size:.83rem">${esc(f.adv)}</p></div>`
+  );
+});
+$('#list-hfull').addEventListener('click', e => {
+  const card=e.target.closest('[data-hf]'); if(!card) return;
+  const r=DATA.hogarFull.find(x=>x.id===card.dataset.hf); if(!r) return;
+  openDetail(`Full Claro Hogar ${r.precio}`, `Claro Hogar Triple ${r.precio}/mes — ${r.regular} regular / ${r.full} Full Claro\n• ${r.extra}${r.gpon?'\n• 800 Mb exclusivo GPON':''}`,
+    {label:`Hogar Triple ${r.precio}`, internet:r.gpon?'Full Claro Hogar 500→800 Mb ($65 GPON)':'Full Claro Hogar '+r.regular.replace(' Mb','')+'→'+r.full+' ('+r.precio+')', tv:true, fija:true, pos:false, full:true, pnotes:`Full Claro Hogar Triple ${r.precio}/mes (${r.regular} → ${r.full}). ${r.extra}.`},
+    `<div class="hero-sheet"><div><span class="tag red">Full Claro Triple</span><p>${r.extra}</p></div><b>${r.precio}</b></div>
+     <div class="spd-row"><div class="spd-box"><small>Regular</small><strong>${r.regular}</strong></div><span class="spd-arrow">→</span><div class="spd-box full"><small>Full Claro (+50%)</small><strong>${r.full}</strong></div></div>`
+  );
+});
+$('#list-hreg').addEventListener('click', e => {
+  const card=e.target.closest('[data-hr]'); if(!card) return;
+  const r=DATA.hogarReg.find(x=>x.id===card.dataset.hr); if(!r) return;
+  openDetail(`Hogar Regular ${r.vel}`, `Oferta Comercial Fijo Regular ${r.vel}\n• Solo Internet: ${r.solo}/mes\n• Con Claro TV+: ${r.triple}/mes\n• ${r.extras}`,
+    {label:`Regular ${r.vel}`, internet:'Hogar Regular (Solo Int. / Triple)', tv:true, fija:true, pos:false, full:false, pnotes:`Hogar Regular ${r.vel}: Solo ${r.solo} / Triple ${r.triple}. ${r.extras}.`},
+    `<div class="hero-sheet" style="background:var(--is)"><div><span class="tag info">Regular</span><p>${r.vel}</p></div><b style="color:var(--info);font-size:1.35rem">${r.solo} / ${r.triple}</b></div>
+     <div class="blk"><div class="blk-h"><h4>Incluye</h4></div><p style="font-size:.83rem">${esc(r.extras)}${r.nota?'. <b>'+esc(r.nota)+'</b>':''}</p></div>`
+  );
+});
+
+/* TAB 3: MÓVIL POSPAGO + ULTRA WIFI */
+$('#m-tabs').addEventListener('click', e => {
+  const b=e.target.closest('[data-mt]'); if(!b) return;
+  curMovilTab=b.dataset.mt;
+  $$('#m-tabs button').forEach(x=>x.classList.toggle('on', x===b));
+  renderMovil();
+});
+
+function renderMovil(){
+  if(curMovilTab==='wifi'){
+    $('#m-list').style.display='none';
+    $('#m-note-box').style.display='none';
+    $('#m-wifi-box').style.display='grid';
+    $('#m-wifi-box').innerHTML = `
+      <div class="card accent-ok">
+        <div class="ctop"><div class="ctop-l"><span class="tag ok">Replicador WiFi 6 · App Huawei AI Life</span><h3>Huawei AX3 NEW (AX3000 Dual Core)</h3></div><div class="price ok"><b>$65</b><small>contado</small></div></div>
+        <div class="muted">Nota corregida: las columnas de 3 a 24 meses son <b>cuotas mensuales</b> (la lámina decía "Contado" por error tipográfico).</div>
+        <div class="tbl-wrap"><table>
+          <tr><th>Perfil</th><th>Prima</th><th>3m</th><th>6m</th><th>12m</th><th>18m</th><th>24m</th></tr>
+          <tr><td><b>Nuevo (NVO)</b></td><td><b>$10</b></td><td>$23</td><td>$13</td><td>$7</td><td>$5</td><td>$3</td></tr>
+          <tr><td><b>Existente (RNO)</b></td><td><b>$0</b></td><td>$23</td><td>$13</td><td>$7</td><td>$5</td><td>$3</td></tr>
+        </table></div>
+        ${fbWidgetHtml('Ultra WiFi Huawei AX3 NEW', false)}
+      </div>`;
+    return;
+  }
+  $('#m-wifi-box').style.display='none';
+  $('#m-list').style.display='grid';
+  $('#m-note-box').style.display='block';
+  const items = DATA.movil[curMovilTab] || [];
+  $('#m-list').innerHTML = items.map(m=>`
+    <div class="card tap accent-pur" data-mov="${m.id}">
+      <div class="ctop">
+        <div class="ctop-l">
+          <span class="tag pur" style="justify-self:start">${m.nota}</span>
+          <h3>${m.titulo}</h3>
+        </div>
+        <div class="price pur"><b>${m.antes?'<span class="strike">'+m.antes+'</span>':''}${m.precio}</b><small>/mes</small></div>
+      </div>
+      <div class="pills">
+        <span class="tag ok">Datos: ${m.datos}</span>
+        <span class="tag info">${m.min}</span>
+      </div>
+      <div class="golden">Stream: ${m.stream} · Ilim.: ${m.apps}</div>
+      ${fbWidgetHtml(m.titulo, false)}
+    </div>
+  `).join('');
+}
+$('#m-list').addEventListener('click', e => {
+  const card=e.target.closest('[data-mov]'); if(!card) return;
+  const m=(DATA.movil[curMovilTab]||[]).find(x=>x.id===card.dataset.mov); if(!m) return;
+  openDetail(m.titulo, `${m.titulo} — ${m.precio}/mes\n• Datos libres: ${m.datos}\n• Streaming: ${m.stream}\n• Apps ilimitadas: ${m.apps}\n• Min. otras redes: ${m.min}\n• Nota: ${m.nota}`,
+    {label:m.titulo, internet:'Solo Pospago (sin equipo)', tv:false, fija:false, pos:true, full:false, pnotes:`${m.titulo} (${m.precio}/mes): ${m.datos}, stream ${m.stream}, ${m.min}. ${m.nota}.`},
+    `<div class="hero-sheet" style="background:var(--ps)"><div><span class="tag pur">${m.nota}</span><p>${m.antes?'Antes '+m.antes+' · ':''}Sin venta de equipo físico</p></div><b style="color:var(--pur)">${m.precio}</b></div>
+     <div class="blk"><div class="blk-h"><h4>Detalle del plan</h4></div><ul><li><b>Datos libres:</b> ${esc(m.datos)}</li><li><b>Streaming:</b> ${esc(m.stream)}</li><li><b>Apps ilimitadas:</b> ${esc(m.apps)}</li><li><b>Minutos otras redes:</b> ${esc(m.min)}</li></ul></div>`
+  );
+});
+
+/* DETAIL MODAL */
+function openDetail(title, text, prefill, html){
+  curDet = { title, text, prefill };
+  $('#md-t').textContent = title;
+  $('#md-b').innerHTML = html + fbWidgetHtml(title, true);
+  openM('m-det');
+}
+$('#md-copy').addEventListener('click', () => { if(curDet) copyText(curDet.text).then(()=>toast('Oferta copiada')); });
+$('#md-campo').addEventListener('click', () => {
+  if(!curDet) return;
+  shutM('m-det'); goTab('campo'); switchCampoTab('nuevo');
+  applyPrefill(curDet.prefill); toast('Plantilla cargada en Campo');
+});
+
+/* TAB 4: REGLAS & GUÍAS */
+$('#r-tabs').addEventListener('click', e => {
+  const b=e.target.closest('[data-rt]'); if(!b) return;
+  const rt=b.dataset.rt;
+  $$('#r-tabs button').forEach(x=>x.classList.toggle('on', x===b));
+  $('#rt-conv').style.display = rt==='conv'?'grid':'none';
+  $('#rt-gpon').style.display = rt==='gpon'?'block':'none';
+  $('#rt-guia').style.display = rt==='guia'?'grid':'none';
+  $('#rt-pend').style.display = rt==='pend'?'grid':'none';
+});
+function renderReglas(){
+  $('#rt-conv').innerHTML = DATA.convergencia.map(c=>`
+    <details class="acc"${c.open?' open':''}>
+      <summary><div class="acc-head"><h3>${c.titulo}</h3><span class="muted">▾</span></div><div class="pills">${c.badges.map(([t,cls])=>`<span class="tag ${cls}">${t}</span>`).join('')}</div></summary>
+      <div class="acc-body">
+        <div class="kv"><span>Móvil 360°</span><div>${c.movil}</div></div>
+        <div class="kv"><span>Fijo</span><div>${c.fijo}</div></div>
+        <div class="kv"><span>Operativo</span><div>${c.extra}</div></div>
+        ${fbWidgetHtml('Convergencia: ' + c.titulo, false)}
+      </div>
+    </details>
+  `).join('');
+
+  $('#rt-guia').innerHTML = DATA.guias.map((g,i)=>`
+    <details class="acc"${i===0?' open':''}>
+      <summary><div class="acc-head"><h3>${g.t}</h3><span class="muted">▾</span></div></summary>
+      <div class="acc-body"><div style="line-height:1.5">${g.b}</div>${fbWidgetHtml('Guía: ' + g.t, false)}</div>
+    </details>
+  `).join('');
+  renderGPON();
+  renderDep();
+}
+$('#gpon-play').addEventListener('click', e => {
+  const b=e.target.closest('[data-gp]'); if(!b) return;
+  curGP=b.dataset.gp; $$('#gpon-play button').forEach(x=>x.classList.toggle('on', x===b)); renderGPON();
+});
+function renderGPON(){
+  const g=DATA.gpon[curGP];
+  const rows=[['24 meses*',g.p24,'esc'],['18 meses*',g.p18,'esc'],['12 meses',g.p12,''],['6 meses',g.p6,''],['3 meses',g.p3,''],['Sin plazo',g.p0,'']];
+  $('#gpon-view').innerHTML = `
+    <div class="hero-gpon"><div><small>Plazo principal · ${curGP}</small><h3>36 meses</h3><p>Fibra Óptica GPON</p></div><div class="big">${g.p36}</div></div>
+    <div class="grid2">${rows.map(([l,v,c])=>`<div class="mini-cell ${c}"><small>${l}</small><b>${v}</b></div>`).join('')}</div>
+    <div style="margin-top:8px" class="card accent-ok">${fbWidgetHtml('Instalación GPON ' + curGP, false)}</div>`;
+}
+function renderDep(){
+  const pend=depItems.filter(x=>x.st==='Pendiente').length;
+  $('#dep-count').textContent=pend+' pendiente'+(pend===1?'':'s');
+  $('#dep-list').innerHTML=depItems.length?depItems.map(d=>`
+    <div class="dep-item" data-dep="${esc(d.id)}">
+      <span>${esc(d.text)}</span>
+      <select class="dep-st">
+        <option ${d.st==='Pendiente'?'selected':''}>Pendiente</option>
+        <option ${d.st==='Resuelto'?'selected':''}>Resuelto</option>
+        <option ${d.st==='No aplica'?'selected':''}>No aplica</option>
+      </select>
+      <button type="button" class="x-sm dep-del">&times;</button>
+    </div>`).join(''):'<div class="muted">Sin puntos pendientes.</div>';
+}
+$('#dep-add').addEventListener('click', ()=>{
+  const inp=$('#dep-in'), t=inp.value.trim(); if(!t) return;
+  depItems.push({id:uid(), text:t, st:'Pendiente'}); inp.value=''; saveDep(); toast('Punto añadido');
+});
+$('#dep-list').addEventListener('change', e=>{
+  if(!e.target.classList.contains('dep-st')) return;
+  const item=depItems.find(x=>x.id===e.target.closest('[data-dep]').dataset.dep);
+  if(item){ item.st=e.target.value; saveDep(); }
+});
+$('#dep-list').addEventListener('click', e=>{
+  if(!e.target.classList.contains('dep-del')) return;
+  depItems=depItems.filter(x=>x.id!==e.target.closest('[data-dep]').dataset.dep); saveDep();
+});
+
+/* TAB 5: CAMPO INTEGRADO */
+function switchCampoTab(t){
+  $$('#cp-tabs button').forEach(b=>b.classList.toggle('on', b.dataset.cpt===t));
+  $('#cp-pendientes').style.display=t==='pendientes'?'block':'none';
+  $('#cp-nuevo').style.display=t==='nuevo'?'block':'none';
+  $('#cp-cierre').style.display=t==='cierre'?'grid':'none';
+  $('#cp-notas').style.display=t==='notas'?'grid':'none';
+}
+$('#cp-tabs').addEventListener('click', e => { const b=e.target.closest('[data-cpt]'); if(b) switchCampoTab(b.dataset.cpt); });
+
+function updateBadge(){
+  const today=iso(new Date());
+  const due=db.p.filter(p=>p.rem && p.rem.at.slice(0,10)<=today).length;
+  const b=$('#nav-badge'); b.textContent=due; b.style.display=due>0?'grid':'none';
+}
+function pkgLine(p){
+  const a=[];
+  if(p.internet) a.push(p.internet);
+  if(p.full) a.push('Full Claro'); else if(p.pos) a.push('Pospago');
+  if(p.tv) a.push('TV+'); if(p.fija) a.push('Fija'); if(p.caja) a.push('Caja x'+(p.cajaQty||1));
+  return a.join(' · ') || 'Sin paquete';
+}
+function renderClientes(){
+  const q=($('#q-cl').value||'').trim().toLowerCase(), qd=q.replace(/\D/g,'');
+  const today=iso(new Date()), ns=nowS();
+  const nVenc=db.p.filter(p=>p.rem && p.rem.at<ns).length;
+  const nHoy=db.p.filter(p=>p.rem && p.rem.at>=ns && p.rem.at.slice(0,10)===today).length;
+  const nCerr=db.p.filter(p=>p.estado==='Cerrado').length;
+  $('#cp-stats').innerHTML=`<div class="stat"><b>${db.p.length}</b><span>Total</span></div><div class="stat"><b style="color:${nVenc?'var(--red)':'var(--amber)'}">${nVenc||nHoy}</b><span>${nVenc?'Vencidos':'Hoy'}</span></div><div class="stat"><b style="color:var(--ok)">${nCerr}</b><span>Cerrados</span></div>`;
+  $('#cp-chips').innerHTML=['Todos',...ESTADOS].map(s=>{
+    const cnt=s==='Todos'?db.p.length:db.p.filter(p=>p.estado===s).length;
+    return `<button type="button" class="chip${clFilter===s?' on':''}" data-clf="${s}">${s} ${cnt}</button>`;
+  }).join('');
+  const list=db.p.filter(p=>{
+    if(clFilter!=='Todos' && p.estado!==clFilter) return false;
+    if(!q) return true;
+    return (p.name+' '+p.zone+' '+(p.ref||'')+' '+(p.pnotes||'')).toLowerCase().includes(q)||(qd&&(p.phone||'').includes(qd));
+  }).sort((a,b)=>(a.rem?.at||'9999').localeCompare(b.rem?.at||'9999'));
+  const bCls=s=>s==='Caliente'?'red':s==='Tibio'?'warn':s==='Frío'?'info':s==='Cerrado'?'ok':'pur';
+  $('#list-cl').innerHTML=list.length?list.map(p=>{
+    const hasPh=/^\d{8}$/.test(p.phone||'');
+    const isV=p.rem && p.rem.at<ns, isH=p.rem && !isV && p.rem.at.slice(0,10)===today;
+    return `<div class="card ${isV?'accent-red':isH?'accent-warn':'accent-info'}">
+      <div class="ctop"><div class="ctop-l"><h3>${esc(p.name)}</h3><span class="muted">📍 ${esc(p.zone)}${p.ref?' · '+esc(p.ref):''}${hasPh?' · '+fph(p.phone):''}</span></div><span class="tag ${bCls(p.estado)}">${esc(p.estado)}</span></div>
+      <div class="pills"><span class="tag">${esc(pkgLine(p))}</span>${p.rem?`<span class="tag ${isV?'red':isH?'warn':'info'}">${p.rem.type==='Llamada'?'📞':'💬'} ${fdt(p.rem.at)}</span>`:''}</div>
+      ${p.pnotes?`<p class="muted">${esc(p.pnotes.slice(0,120))}${p.pnotes.length>120?'…':''}</p>`:''}
+      <div class="acts3">
+        ${hasPh?`<button type="button" class="wa" data-cla="wa" data-id="${esc(p.id)}">💬 WA</button><a href="tel:+503${p.phone}">📞 Llamar</a>`:`<button type="button" disabled style="opacity:.4">WA</button><button type="button" disabled style="opacity:.4">Tel</button>`}
+        <button type="button" data-cla="edit" data-id="${esc(p.id)}">Editar</button>
+      </div>
+    </div>`;
+  }).join(''):'<div class="empty">Sin prospectos aún. Toca una oferta o entra a <b>+ Nuevo</b>.</div>';
+}
+$('#cp-chips').addEventListener('click', e=>{ const b=e.target.closest('[data-clf]'); if(b){ clFilter=b.dataset.clf; renderClientes(); } });
+$('#q-cl').addEventListener('input', renderClientes);
+$('#list-cl').addEventListener('click', e=>{
+  const b=e.target.closest('[data-cla]'); if(!b) return;
+  const p=db.p.find(x=>x.id===b.dataset.id); if(!p) return;
+  if(b.dataset.cla==='wa'){
+    const first=(p.name||'').split(' ')[0]||'hola';
+    const msg=`Hola ${first}, soy ejecutivo de Claro. Platicamos sobre ${p.pnotes||pkgLine(p)}. ¿Pudo revisarlo? Quedo atento para apoyarle con su instalación.`;
+    window.open('https://wa.me/503'+p.phone+'?text='+encodeURIComponent(msg), '_blank', 'noopener');
+  }else editProspect(p);
+});
+
+/* FORM */
+function renderFormChips(){
+  $('#cl-extras-chips').innerHTML=EXTRAS.map(x=>`<button type="button" class="chip pick${selectedExtras.has(x)?' on':''}" data-ex="${esc(x)}">${esc(x)}</button>`).join('');
+  $('#cl-story-chips').innerHTML=STORY_CHIPS.map(x=>`<button type="button" class="chip pick${selectedChips.has(x)?' on':''}" data-sc="${esc(x)}">${esc(x)}</button>`).join('');
+}
+$('#cl-extras-chips').addEventListener('click', e=>{ const b=e.target.closest('[data-ex]'); if(!b) return; selectedExtras.has(b.dataset.ex)?selectedExtras.delete(b.dataset.ex):selectedExtras.add(b.dataset.ex); renderFormChips(); });
+$('#cl-story-chips').addEventListener('click', e=>{ const b=e.target.closest('[data-sc]'); if(!b) return; selectedChips.has(b.dataset.sc)?selectedChips.delete(b.dataset.sc):selectedChips.add(b.dataset.sc); renderFormChips(); });
+$('#temp-row').addEventListener('click', e=>{ const b=e.target.closest('[data-t]'); if(!b) return; selectedTemp=b.dataset.t; $('#cl-est-sel').value=selectedTemp; $$('#temp-row .temp-btn').forEach(x=>x.classList.toggle('on', x===b)); });
+$('#cl-est-sel').addEventListener('change', e=>{ selectedTemp=e.target.value; $$('#temp-row .temp-btn').forEach(x=>x.classList.toggle('on', x.dataset.t===selectedTemp)); });
+$('#cl-caja').addEventListener('change', e=>$('#cl-caja-wrap').style.display=e.target.checked?'block':'none');
+$('#cl-rem-on').addEventListener('change', e=>{ $('#cl-rem-box').style.display=e.target.checked?'grid':'none'; $('#cl-rem-box').style.gap='8px'; $('#rem-sum-tag').textContent=e.target.checked?'Activo':'Opcional'; });
+$('#cl-rem-type').addEventListener('click', e=>{ const b=e.target.closest('[data-rt]'); if(!b) return; selectedRemType=b.dataset.rt; $$('#cl-rem-type button').forEach(x=>x.classList.toggle('on', x===b)); });
+$('#cl-rem-sc').addEventListener('click', e=>{ const b=e.target.closest('[data-d]'); if(!b) return; const d=new Date(); d.setDate(d.getDate()+ +b.dataset.d); $('#cl-rem-date').value=iso(d); });
+$('#cl-phone').addEventListener('input', e=>e.target.value=fph(e.target.value));
+$('#cl-net').addEventListener('change', updatePkgTag);
+['#cl-tv','#cl-fija','#cl-pos','#cl-full'].forEach(s=>$(s).addEventListener('change', updatePkgTag));
+
+function updatePkgTag(){
+  const parts=[];
+  if($('#cl-full').checked) parts.push('Full Claro'); else if($('#cl-pos').checked) parts.push('Pospago');
+  if($('#cl-net').value) parts.push($('#cl-net').value.slice(0,22));
+  $('#pkg-sum-tag').textContent=parts.length?parts.join(' · '):'Sin definir';
+}
+function resetForm(){
+  $('#cl-id').value=''; $('#f-cl').reset(); selectedTemp='Caliente'; selectedRemType='WhatsApp';
+  selectedExtras=new Set(); selectedChips=new Set();
+  $$('#temp-row .temp-btn').forEach(x=>x.classList.toggle('on', x.dataset.t==='Caliente'));
+  $$('#cl-rem-type button').forEach(x=>x.classList.toggle('on', x.dataset.rt==='WhatsApp'));
+  $('#cl-caja-wrap').style.display='none'; $('#cl-rem-box').style.display='none';
+  $('#rem-sum-tag').textContent='Opcional'; $('#cl-del').style.display='none';
+  $('#est-extra-wrap').style.display='none'; $('#prefill-banner').style.display='none';
+  renderFormChips(); updatePkgTag();
+}
+$('#prefill-clear').addEventListener('click', resetForm);
+function applyPrefill(pf){
+  resetForm();
+  if(pf.internet){
+    const opts=[...$('#cl-net').options].map(o=>o.value);
+    if(opts.includes(pf.internet)) $('#cl-net').value=pf.internet;
+  }
+  $('#cl-tv').checked=!!pf.tv; $('#cl-fija').checked=!!pf.fija; $('#cl-pos').checked=!!pf.pos; $('#cl-full').checked=!!pf.full;
+  if(pf.pnotes) $('#cl-pnotes').value=pf.pnotes;
+  if(pf.label){ $('#prefill-txt').textContent='Oferta cargada: '+pf.label; $('#prefill-banner').style.display='flex'; }
+  updatePkgTag();
+}
+function editProspect(p){
+  resetForm();
+  $('#cl-id').value=p.id; $('#cl-name').value=p.name||''; $('#cl-phone').value=fph(p.phone||'');
+  $('#cl-zone').value=['Usulután','San Miguel','Otra'].includes(p.zone)?p.zone:'Otra';
+  $('#cl-ref').value=p.ref||'';
+  if([...$('#cl-net').options].some(o=>o.value===(p.internet||''))) $('#cl-net').value=p.internet||'';
+  $('#cl-tv').checked=!!p.tv; $('#cl-fija').checked=!!p.fija; $('#cl-pos').checked=!!p.pos; $('#cl-full').checked=!!p.full;
+  $('#cl-caja').checked=!!p.caja; $('#cl-caja-wrap').style.display=p.caja?'block':'none'; $('#cl-caja-qty').value=p.cajaQty||1;
+  $('#cl-pnotes').value=p.pnotes||''; selectedTemp=p.estado||'Caliente'; $('#cl-est-sel').value=selectedTemp;
+  $('#est-extra-wrap').style.display='block'; $$('#temp-row .temp-btn').forEach(x=>x.classList.toggle('on', x.dataset.t===selectedTemp));
+  selectedExtras=new Set(p.extras||[]); selectedChips=new Set(p.chips||[]); $('#cl-story').value=p.story||'';
+  if(p.rem){
+    $('#cl-rem-on').checked=true; $('#cl-rem-box').style.display='grid'; $('#cl-rem-box').style.gap='8px';
+    selectedRemType=p.rem.type||'WhatsApp'; $$('#cl-rem-type button').forEach(x=>x.classList.toggle('on', x.dataset.rt===selectedRemType));
+    const [d,t]=(p.rem.at||'').split('T'); $('#cl-rem-date').value=d||''; $('#cl-rem-time').value=t||'09:00';
+    $('#cl-rem-goal').value=p.rem.goal||''; $('#rem-sum-tag').textContent='Activo';
+  }
+  $('#cl-del').style.display='inline-flex'; renderFormChips(); updatePkgTag(); switchCampoTab('nuevo');
+}
+$('#cl-save').addEventListener('click', ()=>{
+  const name=$('#cl-name').value.trim(); if(!name){ $('#cl-name').focus(); toast('Escribe el nombre del titular'); return; }
+  let rem=null;
+  if($('#cl-rem-on').checked){
+    const d=$('#cl-rem-date').value, t=$('#cl-rem-time').value;
+    if(!d||!t){ toast('Elige fecha y hora del recordatorio'); return; }
+    rem={type:selectedRemType, at:d+'T'+t, goal:$('#cl-rem-goal').value.trim()};
+  }
+  const id=$('#cl-id').value||uid(), old=db.p.find(x=>x.id===id);
+  const obj={
+    id, name, phone:$('#cl-phone').value.replace(/\D/g,'').slice(-8), zone:$('#cl-zone').value, ref:$('#cl-ref').value.trim(),
+    internet:$('#cl-net').value, tv:$('#cl-tv').checked, fija:$('#cl-fija').checked, pos:$('#cl-pos').checked, full:$('#cl-full').checked,
+    caja:$('#cl-caja').checked, cajaQty:+$('#cl-caja-qty').value||1, extras:[...selectedExtras], pnotes:$('#cl-pnotes').value.trim(),
+    estado:selectedTemp, chips:[...selectedChips], story:$('#cl-story').value.trim(),
+    created:old?old.created:nowS(), last:iso(new Date()), rem
+  };
+  const idx=db.p.findIndex(x=>x.id===id); if(idx>=0) db.p[idx]=obj; else db.p.unshift(obj);
+  saveDB(); renderClientes(); resetForm(); switchCampoTab('pendientes'); toast('Prospecto guardado');
+});
+$('#cl-del').addEventListener('click', ()=>{
+  const id=$('#cl-id').value; if(!id || !confirm('¿Eliminar este prospecto?')) return;
+  db.p=db.p.filter(x=>x.id!==id); saveDB(); renderClientes(); resetForm(); switchCampoTab('pendientes'); toast('Eliminado');
+});
+
+/* CHECKLIST, BACKUP & NOTAS */
+function renderChecklist(){
+  const done=CHECK.filter((_,i)=>db.check[i]).length;
+  $('#ck-count').textContent=done+'/'+CHECK.length;
+  $('#ck-list').innerHTML=CHECK.map((t,i)=>`<label class="chk"><input type="checkbox" data-cki="${i}" ${db.check[i]?'checked':''}><span>${esc(t)}</span></label>`).join('');
+}
+$('#ck-list').addEventListener('change', e=>{ if(e.target.dataset.cki!==undefined){ db.check[e.target.dataset.cki]=e.target.checked; saveDB(); renderChecklist(); } });
+$('#ck-reset').addEventListener('click', ()=>{ db.check={}; saveDB(); renderChecklist(); toast('Checklist reiniciado'); });
+
+function downloadFile(fname, content){
+  try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type:'application/json'})); a.download=fname; document.body.appendChild(a); a.click(); a.remove(); }catch(_){}
+}
+$('#cp-sum').addEventListener('click', ()=>{
+  const c=s=>db.p.filter(p=>p.estado===s).length;
+  const txt=`RESUMEN CLAROEXPRESS 360° (${new Date().toLocaleDateString('es-SV')})\nProspectos: ${db.p.length} | Calientes ${c('Caliente')} | Tibios ${c('Tibio')} | Fríos ${c('Frío')} | Cerrados ${c('Cerrado')}\n\n`+(db.p.map(p=>`- ${p.name} (${fph(p.phone)||'sin tel'}) · ${p.zone} · ${p.estado} · ${pkgLine(p)}`).join('\n')||'- ninguno');
+  copyText(txt).then(()=>toast('Resumen copiado'));
+});
+$('#cp-exp').addEventListener('click', ()=>{
+  const j=JSON.stringify({exportado:new Date().toISOString(), p:db.p, check:db.check, notas:$('#nb').value}, null, 2);
+  downloadFile('claro360-respaldo-'+iso(new Date())+'.json', j);
+  copyText(j).then(()=>toast('JSON descargado y copiado'));
+});
+$('#cp-imp').addEventListener('click', ()=>{
+  $('#mg-t').textContent='Importar respaldo JSON';
+  $('#mg-b').innerHTML=`<div class="fg"><label>Archivo .json</label><input id="imp-f" type="file" accept=".json,application/json"></div><div class="fg"><label>O pega el contenido JSON</label><textarea id="imp-t" rows="6" placeholder='{"p":[...]}'></textarea></div>`;
+  $('#mg-f').innerHTML=`<button type="button" class="btn w" id="imp-run">Importar y combinar</button><button type="button" class="btn sec w" data-x="m-gen">Cancelar</button>`;
+  $('#mg-f [data-x="m-gen"]').addEventListener('click', ()=>shutM('m-gen'));
+  $('#imp-run').addEventListener('click', ()=>{
+    const f=$('#imp-f').files[0];
+    if(f){ const r=new FileReader(); r.onload=()=>doImport(r.result); r.readAsText(f); } else doImport($('#imp-t').value);
+  });
+  openM('m-gen');
+});
+function doImport(raw){
+  try{
+    let d=JSON.parse(raw); if(Array.isArray(d)) d={p:d};
+    const arr=d.p||d.clientes||[]; if(!Array.isArray(arr)||!arr.length) throw 0;
+    let cnt=0;
+    arr.forEach(x=>{
+      if(!x||!x.name) return;
+      const obj=x.estado?x:{id:x.id||uid(), name:x.name, phone:String(x.phone||'').replace(/\D/g,'').slice(-8), zone:x.zone||'Usulután', ref:x.zone||'', internet:'', tv:/triple|full/i.test(x.pack||''), fija:/triple|full/i.test(x.pack||''), pos:/pospago|full/i.test(x.pack||''), full:/full/i.test(x.pack||''), caja:false, cajaQty:1, extras:[], pnotes:x.pack||'', estado:ESTADOS.includes(x.status)?x.status:'Seguimiento', chips:[], story:x.notes||'', created:nowS(), last:iso(new Date()), rem:null};
+      const i=db.p.findIndex(p=>p.id===obj.id); if(i>=0) db.p[i]=obj; else db.p.unshift(obj); cnt++;
+    });
+    if(d.check) db.check=Object.assign({}, db.check, d.check);
+    if(typeof d.notas==='string' && !$('#nb').value.trim()){ $('#nb').value=d.notas; store.set(K_NOTES, d.notas); }
+    saveDB(); renderClientes(); renderChecklist(); shutM('m-gen'); toast(`Importados ${cnt} registro(s)`);
+  }catch(_){ toast('JSON inválido o vacío'); }
+}
+
+const nb=$('#nb'); nb.value=store.get(K_NOTES,'');
+nb.addEventListener('input', ()=>{ store.set(K_NOTES, nb.value); $('#ns').textContent='Guardado'; });
+$('#note-chips').addEventListener('click', e=>{
+  const b=e.target.closest('[data-ins]'); if(!b) return;
+  nb.value+=(nb.value && !nb.value.endsWith('\n')?'\n':'')+b.dataset.ins;
+  store.set(K_NOTES, nb.value); $('#ns').textContent='Guardado'; nb.focus();
+});
+$('#cn').addEventListener('click', ()=>{ if(!nb.value || !confirm('¿Limpiar todas las notas?')) return; nb.value=''; store.set(K_NOTES,''); $('#ns').textContent='Limpio'; toast('Notas limpiadas'); });
+
+/* INIT */
+loadDB();
+renderComboChips();
+renderCombos();
+renderHogar();
+renderMovil();
+renderReglas();
+renderFormChips();
+updatePkgTag();
+renderClientes();
+renderChecklist();
+updateBadge();
+
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+})();
 </script>
 </body>
 </html>
