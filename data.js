@@ -5,7 +5,11 @@
  * y opcionalmente aquí en APP_VERSION para que a todos les salga el aviso.
  * ===================================================================== */
 window.CLARO_CONFIG = {
-  APP_VERSION: 'v3.1',
+  APP_VERSION: 'v3.2',
+  // URL pública del simulador de firma. Vacía ('') usa automáticamente ./firma.html
+  FIRMA_SHARE_URL: '',
+  // Días sin respaldo tras los cuales Campo → Cierre muestra aviso sutil
+  BACKUP_WARN_DAYS: 7,
   CATALOG_UPDATED: 'Oriente SV',
 
   // Correo de destino para Feedback y reporte de errores

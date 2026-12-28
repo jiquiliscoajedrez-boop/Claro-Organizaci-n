@@ -1,13 +1,11 @@
 /* =====================================================================
- * ClaroExpress 360° — Service Worker (claro360-v3.1)
- * IMPORTANTE: cada vez que subas cambios a index.html, data.js o íconos,
- * cambia el valor de CACHE_NAME (ej. claro360-v3.2) para que la app
- * muestre automáticamente el aviso «Nueva versión lista → Actualizar».
+ * ClaroExpress 360° — Service Worker (claro360-v3.2)
  * ===================================================================== */
-const CACHE_NAME = 'claro360-v3.1';
+const CACHE_NAME = 'claro360-v3.2';
 const ASSETS = [
   './',
   './index.html',
+  './firma.html',
   './data.js',
   './manifest.json',
   './icon-192.png',
@@ -21,7 +19,6 @@ self.addEventListener('install', event => {
       cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' })))
     )
   );
-  // No forzamos skipWaiting() aquí para respetar el aviso visual de actualización.
 });
 
 self.addEventListener('message', event => {
@@ -55,22 +52,24 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // 1) Navegación HTML: Network-first, respaldo seguro a ./index.html (ignoreSearch para shortcuts)
+  // 1) Navegación HTML: separar firma.html de index.html
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+    const isFirma = url.pathname.endsWith('/firma.html');
+    const cacheKey = isFirma ? './firma.html' : './index.html';
     event.respondWith(
       fetch(req)
         .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put('./index.html', copy));
+            caches.open(CACHE_NAME).then(c => c.put(cacheKey, copy));
           }
           return res;
         })
         .catch(() =>
-          caches.match('./index.html', { ignoreSearch: true }).then(cached =>
+          caches.match(cacheKey, { ignoreSearch: true }).then(cached =>
             cached || offlineFallback(
               'text/html; charset=utf-8',
-              '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sin conexión</title><body style="font-family:system-ui;padding:24px;text-align:center"><h2>Sin conexión</h2><p>Abre la app una vez con internet para guardarla offline.</p></body></html>'
+              '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sin conexión</title><body style="font-family:system-ui;padding:24px;text-align:center"><h2>Sin conexión</h2><p>Abre la página una vez con internet para guardarla offline.</p></body></html>'
             )
           )
         )
@@ -78,7 +77,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 2) data.js: Network-first para que cambios de precios lleguen de inmediato con internet
+  // 2) data.js: Network-first
   if (url.pathname.endsWith('/data.js')) {
     event.respondWith(
       fetch(req)
@@ -98,8 +97,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 3) Resto de recursos locales (PNG, manifest.json, etc.): Cache-first + actualización en segundo plano
-  // Nunca devuelve index.html ante un fallo para evitar romper imágenes o JSON.
+  // 3) Resto de recursos locales: Cache-first + refresco en segundo plano
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(cached => {
       const netPromise = fetch(req).then(res => {

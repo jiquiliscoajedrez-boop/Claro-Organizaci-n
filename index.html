@@ -302,6 +302,45 @@ nav button.on .ni{background:var(--rs);border-radius:9px;padding:3px 11px}
 
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);font-weight:800;font-size:.81rem;padding:9px 15px;border-radius:99px;display:none;z-index:80;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg)}
 @media(min-width:680px){.bd{align-items:center}.sheet{border-radius:22px}}
+
+/* FIRMA OVERLAY + PASO 2 CRM */
+.firma-ov{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column}
+.firma-ov.on{display:flex}
+.firma-hd{
+  background:var(--head-bg);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.firma-hd h3{font-size:.94rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.firma-hd-acts{display:flex;align-items:center;gap:6px;flex:none}
+.firma-frame{flex:1;width:100%;border:0;background:#f1f5f9}
+.st-sel{
+  border:0;border-radius:7px;padding:4px 7px;font-size:.69rem;font-weight:800;
+  cursor:pointer;outline:0;max-width:118px;flex:none;
+}
+.st-sel.red{background:var(--rs);color:var(--red)}
+.st-sel.warn{background:var(--ws);color:var(--warn)}
+.st-sel.info{background:var(--is);color:var(--info)}
+.st-sel.ok{background:var(--os);color:var(--ok)}
+.st-sel.pur{background:var(--ps);color:var(--pur)}
+.rem-acts{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.mini-act{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:7px;padding:3px 8px;font-size:.69rem;font-weight:800;min-height:26px;
+}
+.mini-act.ok{background:var(--os);color:var(--ok);border-color:rgba(11,107,70,.3)}
+.hist-acc{border-top:1px solid var(--line);padding-top:6px}
+.hist-acc summary{list-style:none;font-size:.73rem;font-weight:800;color:var(--mute);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.hist-acc summary::-webkit-details-marker{display:none}
+.hist-list{display:grid;gap:4px;margin:6px 0;max-height:145px;overflow-y:auto}
+.hist-it{font-size:.75rem;background:var(--soft);border-radius:8px;padding:5px 8px;word-break:break-word}
+.hist-it small{color:var(--mute);font-weight:700;margin-right:5px}
+.hist-add-row{display:flex;gap:6px;margin-top:6px}
+.hist-add-row input{flex:1;min-width:0;min-height:34px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 9px;font-size:.8rem;outline:0}
+.hist-add-row input:focus{border-color:var(--red);background:var(--card)}
+.acts4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding-top:7px;border-top:1px solid var(--line)}
+.acts4 a,.acts4 button{border:0;background:var(--soft);color:var(--ink);border-radius:9px;padding:8px 3px;font-size:.72rem;font-weight:800;text-align:center;text-decoration:none;min-height:36px;display:flex;align-items:center;justify-content:center;gap:2px}
+.acts4 .wa{background:var(--os);color:var(--ok)}
 </style>
 </head>
 <body>
@@ -313,7 +352,7 @@ nav button.on .ni{background:var(--rs);border-radius:9px;padding:3px 11px}
     <div class="meta">
       <span class="dot-ok"></span>
       <span id="hdr-sub">Offline · Oriente SV</span>
-      <button class="ver-pill" id="btn-ver" type="button" title="Tocar para buscar actualización">v3.1</button>
+      <button class="ver-pill" id="btn-ver" type="button" title="Tocar para buscar actualización">v3.2</button>
     </div>
   </div>
   <button class="fb-top" id="btn-fb-gen" type="button" title="Enviar sugerencia o error">✉ Feedback</button>
@@ -620,20 +659,37 @@ nav button.on .ni{background:var(--rs);border-radius:9px;padding:3px 11px}
         <div class="acc-body muted" id="apoyo-box" style="gap:6px"></div>
       </details>
 
+      <div class="card accent-info">
+        <div class="pwa-row">
+          <div>
+            <h3 style="font-size:.94rem">Simulador de firma electrónica</h3>
+            <div class="muted">Práctica educativa 100% local (DUI, 5 docs y trazo).</div>
+          </div>
+        </div>
+        <div class="btn-grid">
+          <button type="button" class="btn sm" data-open-firma>Abrir práctica aquí</button>
+          <button type="button" class="btn sec sm" data-share-firma>Compartir enlace</button>
+        </div>
+      </div>
+
       <div class="card">
-        <h3 style="font-size:.94rem">Respaldos locales (JSON)</h3>
+        <h3 style="font-size:.94rem">Respaldos locales (JSON y CSV)</h3>
+        <div id="bk-warn" class="alert-warn" style="display:none;margin-bottom:0"></div>
         <div class="btn-grid">
           <button type="button" class="btn sec sm" id="cp-sum">Copiar resumen</button>
           <button type="button" class="btn sec sm" id="cp-exp">Descargar JSON</button>
         </div>
-        <button type="button" class="btn ok sm w" id="cp-imp">Importar respaldo JSON</button>
+        <div class="btn-grid">
+          <button type="button" class="btn sec sm" id="cp-csv">Exportar CSV</button>
+          <button type="button" class="btn ok sm" id="cp-imp">Importar JSON</button>
+        </div>
       </div>
 
       <div class="card accent-ok">
         <div class="pwa-row">
           <div>
             <h3 style="font-size:.94rem">App &amp; Actualizaciones</h3>
-            <div class="muted">Versión <b id="app-ver-lbl">v3.1</b> · <span id="sw-status">Verificando modo offline...</span></div>
+            <div class="muted">Versión <b id="app-ver-lbl">v3.2</b> · <span id="sw-status">Verificando modo offline...</span></div>
           </div>
           <button type="button" class="btn sec sm" id="btn-check-upd">Buscar actualización</button>
         </div>
@@ -710,6 +766,17 @@ nav button.on .ni{background:var(--rs);border-radius:9px;padding:3px 11px}
 
 <div id="toast" class="toast">Listo</div>
 
+<div id="firma-ov" class="firma-ov" aria-hidden="true">
+  <div class="firma-hd">
+    <h3>Práctica de firma electrónica</h3>
+    <div class="firma-hd-acts">
+      <button type="button" class="btn sec sm" data-share-firma>Compartir</button>
+      <button type="button" class="btn sm" id="firma-close">Cerrar</button>
+    </div>
+  </div>
+  <iframe id="firma-frame" class="firma-frame" title="Práctica de firma electrónica"></iframe>
+</div>
+
 <script src="./data.js"></script>
 <script>
 (function(){
@@ -724,7 +791,7 @@ if(!CFG){
   return;
 }
 
-const APP_VERSION = CFG.APP_VERSION || 'v3.1';
+const APP_VERSION = CFG.APP_VERSION || 'v3.2';
 const FB_EMAIL = CFG.FB_EMAIL || 'Cseuropa1890@gmail.com';
 const FB_WHATSAPP = String(CFG.FB_WHATSAPP || '').replace(/\D/g, '');
 const ESTADOS = CFG.ESTADOS;
@@ -738,6 +805,9 @@ const K_OLD_CL = 'fc_clients_v2';
 const K_NOTES = 'fc_notes_v2';
 const K_THEME = 'fc_theme_v2';
 const K_DEP = 'fc_dep_v3';
+const FIRMA_SHARE_URL = CFG.FIRMA_SHARE_URL || '';
+const BACKUP_WARN_DAYS = Number(CFG.BACKUP_WARN_DAYS) || 7;
+const K_LAST_BACKUP = 'claro_last_backup_v1';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -911,7 +981,7 @@ function loadDB(){
     depItems = (CFG.DEFAULT_DEP || []).map(x => Object.assign({}, x));
   }
 }
-function saveDB(){ store.set(K_DB, JSON.stringify(db)); updateBadge(); }
+function saveDB(){ store.set(K_DB, JSON.stringify(db)); updateBadge(); updateBackupBanner(); }
 function saveDep(){ store.set(K_DEP, JSON.stringify(depItems)); renderDep(); }
 
 /* NAV & SUBTAB HELPERS */
@@ -1186,6 +1256,122 @@ $('#md-report').addEventListener('click', () => {
   openFeedbackModal(label);
 });
 
+/* FIRMA SIMULADOR & COMPARTIR */
+function getFirmaShareUrl(){
+  if(FIRMA_SHARE_URL) return FIRMA_SHARE_URL;
+  try{ return new URL('./firma.html', location.href).href; }catch(_){ return './firma.html'; }
+}
+function openFirmaOverlay(){
+  const fr = $('#firma-frame');
+  if(!fr.getAttribute('src')) fr.setAttribute('src', './firma.html');
+  $('#firma-ov').classList.add('on');
+  $('#firma-ov').setAttribute('aria-hidden', 'false');
+}
+function closeFirmaOverlay(){
+  $('#firma-ov').classList.remove('on');
+  $('#firma-ov').setAttribute('aria-hidden', 'true');
+}
+function shareFirmaLink(){
+  const url = getFirmaShareUrl();
+  const txt = `Te comparto esta práctica guiada de firma electrónica (simulador educativo local, no envía datos):\n${url}`;
+  if(navigator.share){
+    navigator.share({ title:'Práctica de firma electrónica', text:'Simulador educativo local para practicar paso a paso.', url }).catch(()=>{});
+  }else{
+    copyText(txt).then(()=>toast('Enlace de práctica copiado'));
+  }
+}
+$('#firma-close').addEventListener('click', closeFirmaOverlay);
+document.addEventListener('click', e => {
+  if(e.target.closest('[data-open-firma]')) openFirmaOverlay();
+  if(e.target.closest('[data-share-firma]')) shareFirmaLink();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && $('#firma-ov').classList.contains('on')) closeFirmaOverlay();
+});
+
+/* UTILIDADES CRM PASO 2 */
+const openHistIds = new Set();
+
+function parseLocalDT(s){
+  if(typeof s !== 'string' || !s.includes('T')) return null;
+  const [ds, ts] = s.split('T');
+  const da = ds.split('-').map(Number);
+  const ta = (ts || '09:00').split(':').map(Number);
+  if(da.length !== 3 || da.some(isNaN)) return null;
+  return new Date(da[0], da[1] - 1, da[2], isNaN(ta[0]) ? 9 : ta[0], isNaN(ta[1]) ? 0 : ta[1]);
+}
+function icsEsc(v){
+  return String(v ?? '').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+}
+function updateBackupBanner(){
+  const el = $('#bk-warn'); if(!el) return;
+  if(!db.p.length){ el.style.display='none'; return; }
+  const last = store.get(K_LAST_BACKUP, '');
+  if(!last){
+    el.style.display='block';
+    el.textContent='Aún no has descargado un respaldo JSON de tus prospectos.';
+    return;
+  }
+  const ts = new Date(last).getTime();
+  if(isNaN(ts)){
+    el.style.display='block';
+    el.textContent='Aún no has descargado un respaldo JSON válido.';
+    return;
+  }
+  const days = Math.floor((Date.now() - ts) / 86400000);
+  if(days >= BACKUP_WARN_DAYS){
+    el.style.display='block';
+    el.textContent=`Último respaldo hace ${days} día(s). Recomendado descargar uno nuevo.`;
+  }else el.style.display='none';
+}
+function downloadIcs(p){
+  if(!p || !p.rem || !p.rem.at) return;
+  const start = parseLocalDT(p.rem.at);
+  if(!start){ toast('Fecha de recordatorio inválida'); return; }
+  const end = new Date(start.getTime() + 30*60000);
+  const fmt = d => d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00';
+  const sum = `Seguimiento Claro: ${p.name} (${p.rem.type || 'Seguimiento'})`;
+  const desc = [pkgLine(p), p.rem.goal || '', p.ref || '', fph(p.phone)].filter(Boolean).join(' | ');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ClaroExpress 360//ES','BEGIN:VEVENT',
+    'UID:'+uid()+'@claro360','DTSTART:'+fmt(start),'DTEND:'+fmt(end),
+    'SUMMARY:'+icsEsc(sum),
+    'DESCRIPTION:'+icsEsc(desc),
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  downloadFile('seguimiento-'+(p.id||'cliente')+'.ics', ics, 'text/calendar;charset=utf-8');
+  toast('Evento .ics descargado');
+}
+function openWaTemplatesModal(p){
+  const first = (p.name||'').trim().split(/\s+/)[0] || 'hola';
+  const pkg = p.pnotes || pkgLine(p);
+  const fUrl = getFirmaShareUrl();
+  const templates = [
+    { label:'Cotización inicial', txt:`Hola ${first}, soy ejecutivo de Claro. Platicamos sobre ${pkg}. ¿Pudo revisarlo? Quedo atento para apoyarle con su instalación.` },
+    { label:'Seguimiento corto', txt:`Hola ${first}, ¿cómo está? Le escribo para darle seguimiento a la opción de ${pkg}. Si le parece bien, coordinamos hoy mismo.` },
+    { label:'Pedir DUI y recibo', txt:`Hola ${first}, para avanzar con el ingreso de su servicio Claro solo necesito foto legible de: 1) DUI (frente y reverso) y 2) Recibo de luz reciente (máx. 60 días).` },
+    { label:'Enviar práctica de firma', txt:`Hola ${first}, antes de la firma real le comparto este simulador educativo (no envía datos) para que practique paso a paso:\n${fUrl}` }
+  ];
+  $('#mg-t').textContent = 'WhatsApp · ' + p.name;
+  $('#mg-b').innerHTML = templates.map((t,i)=>`
+    <div class="blk">
+      <div class="blk-h"><h4>${esc(t.label)}</h4></div>
+      <p style="font-size:.8rem;white-space:pre-line">${esc(t.txt)}</p>
+      <div class="btn-grid">
+        <button type="button" class="btn wa-solid sm" data-wa-send="${i}">Abrir WA</button>
+        <button type="button" class="btn sec sm" data-wa-copy="${i}">Copiar</button>
+      </div>
+    </div>`).join('');
+  $('#mg-f').innerHTML = `<button type="button" class="btn sec w" id="wa-m-close">Cerrar</button>`;
+  $('#wa-m-close').addEventListener('click', ()=>shutM('m-gen'));
+  $('#mg-b').querySelectorAll('[data-wa-send]').forEach(btn=>btn.addEventListener('click', ()=>{
+    window.open('https://wa.me/503'+p.phone+'?text='+encodeURIComponent(templates[+btn.dataset.waSend].txt), '_blank', 'noopener');
+    shutM('m-gen');
+  }));
+  $('#mg-b').querySelectorAll('[data-wa-copy]').forEach(btn=>btn.addEventListener('click', ()=>{
+    copyText(templates[+btn.dataset.waCopy].txt).then(()=>toast('Plantilla copiada'));
+  }));
+  openM('m-gen');
+}
+
 /* TAB 4: REGLAS & GUÍAS */
 $('#r-tabs').addEventListener('click', e => {
   const b=e.target.closest('[data-rt]'); if(b) switchReglasTab(b.dataset.rt);
@@ -1211,7 +1397,15 @@ function renderReglas(){
         <div class="cfoot" style="padding-bottom:0"><span>Guía operativa</span>${fbChipHtml('Guía: ' + g.t)}</div>
       </div>
     </details>
-  `).join('');
+  `).join('') + `
+    <div class="card accent-info">
+      <div class="ctop"><div class="ctop-l"><span class="tag info" style="justify-self:start">Capacitación</span><h3>Práctica de firma electrónica</h3></div></div>
+      <p class="muted">Simulador local paso a paso para clientes o nuevos asesores (DUI, 5 documentos y firma).</p>
+      <div class="btn-grid">
+        <button type="button" class="btn sm" data-open-firma>Abrir simulador</button>
+        <button type="button" class="btn sec sm" data-share-firma>Compartir enlace</button>
+      </div>
+    </div>`;
   renderGPON();
   renderDep();
 }
@@ -1290,27 +1484,95 @@ function renderClientes(){
   $('#list-cl').innerHTML=list.length?list.map(p=>{
     const hasPh=/^\d{8}$/.test(p.phone||'');
     const isV=p.rem && p.rem.at<ns, isH=p.rem && !isV && p.rem.at.slice(0,10)===today;
-    return `<div class="card ${isV?'accent-red':isH?'accent-warn':'accent-info'}">
-      <div class="ctop"><div class="ctop-l"><h3>${esc(p.name)}</h3><span class="muted">📍 ${esc(p.zone)}${p.ref?' · '+esc(p.ref):''}${hasPh?' · '+fph(p.phone):''}</span></div><span class="tag ${bCls(p.estado)}">${esc(p.estado)}</span></div>
-      <div class="pills"><span class="tag">${esc(pkgLine(p))}</span>${p.rem?`<span class="tag ${isV?'red':isH?'warn':'info'}">${p.rem.type==='Llamada'?'📞':'💬'} ${fdt(p.rem.at)}</span>`:''}</div>
+    const hist=Array.isArray(p.hist)?p.hist:[];
+    const isOpen=openHistIds.has(p.id);
+    const hasLoc=!!(p.ref || (p.zone && p.zone!=='Otra'));
+    const mapQuery=[p.ref, p.zone && p.zone!=='Otra' ? p.zone : '', 'El Salvador'].filter(Boolean).join(' ');
+    return `<div class="card ${isV?'accent-red':isH?'accent-warn':'accent-info'}" data-card-id="${esc(p.id)}">
+      <div class="ctop">
+        <div class="ctop-l">
+          <h3>${esc(p.name)}</h3>
+          <span class="muted">📍 ${esc(p.zone)}${p.ref?' · '+esc(p.ref):''}${hasPh?' · '+fph(p.phone):''}</span>
+        </div>
+        <select class="st-sel ${bCls(p.estado)}" data-st-id="${esc(p.id)}" aria-label="Estado">
+          ${ESTADOS.map(s=>`<option value="${esc(s)}"${p.estado===s?' selected':''}>${esc(s)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="pills"><span class="tag">${esc(pkgLine(p))}</span></div>
+      ${p.rem?`<div class="rem-acts">
+        <span class="tag ${isV?'red':isH?'warn':'info'}">${p.rem.type==='Llamada'?'📞':'💬'} ${fdt(p.rem.at)}</span>
+        <button type="button" class="mini-act ok" data-cla="rem-done" data-id="${esc(p.id)}">✓ Listo</button>
+        <button type="button" class="mini-act" data-cla="rem-snooze" data-id="${esc(p.id)}">+3 días</button>
+        <button type="button" class="mini-act" data-cla="ics" data-id="${esc(p.id)}">.ics</button>
+      </div>`:''}
       ${p.pnotes?`<p class="muted">${esc(p.pnotes.slice(0,120))}${p.pnotes.length>120?'…':''}</p>`:''}
-      <div class="acts3">
-        ${hasPh?`<button type="button" class="wa" data-cla="wa" data-id="${esc(p.id)}">💬 WA</button><a href="tel:+503${p.phone}">📞 Llamar</a>`:`<button type="button" disabled style="opacity:.4">WA</button><button type="button" disabled style="opacity:.4">Tel</button>`}
+      <details class="hist-acc" data-hist-det="${esc(p.id)}"${isOpen?' open':''}>
+        <summary><span>Historial (${hist.length})</span><span>▾</span></summary>
+        <div class="hist-list">${hist.length?hist.slice().reverse().map(h=>`<div class="hist-it"><small>${fdt(h.at)}</small>${esc(h.t)}</div>`).join(''):'<div class="muted" style="font-size:.73rem">Sin notas todavía.</div>'}</div>
+        <div class="hist-add-row">
+          <input type="text" placeholder="Nota rápida de seguimiento..." data-hist-in="${esc(p.id)}">
+          <button type="button" class="mini-act ok" data-cla="hist-add" data-id="${esc(p.id)}">+ Nota</button>
+        </div>
+      </details>
+      <div class="acts4">
+        ${hasPh?`<button type="button" class="wa" data-cla="wa" data-id="${esc(p.id)}">💬 WA</button><a href="tel:+503${p.phone}">📞 Tel</a>`:`<button type="button" disabled style="opacity:.4">WA</button><button type="button" disabled style="opacity:.4">Tel</button>`}
+        ${hasLoc?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}" target="_blank" rel="noopener">🗺 Mapa</a>`:`<button type="button" disabled style="opacity:.4">Mapa</button>`}
         <button type="button" data-cla="edit" data-id="${esc(p.id)}">Editar</button>
       </div>
     </div>`;
   }).join(''):'<div class="empty">Sin prospectos aún. Toca una oferta o entra a <b>+ Nuevo</b>.</div>';
 }
+function addHistNote(id, text){
+  const p=db.p.find(x=>x.id===id); if(!p) return;
+  const t=(text||'').trim(); if(!t) return;
+  if(!Array.isArray(p.hist)) p.hist=[];
+  p.hist.push({at:nowS(), t});
+  p.last=iso(new Date());
+  openHistIds.add(id);
+  saveDB(); renderClientes(); toast('Nota guardada');
+}
 $('#cp-chips').addEventListener('click', e=>{ const b=e.target.closest('[data-clf]'); if(b){ clFilter=b.dataset.clf; renderClientes(); } });
 $('#q-cl').addEventListener('input', renderClientes);
+$('#list-cl').addEventListener('toggle', e=>{
+  const det=e.target;
+  if(!det.matches || !det.matches('[data-hist-det]')) return;
+  if(det.open) openHistIds.add(det.dataset.histDet);
+  else openHistIds.delete(det.dataset.histDet);
+}, true);
+$('#list-cl').addEventListener('keydown', e=>{
+  if(e.key!=='Enter' || !e.target.matches('[data-hist-in]')) return;
+  e.preventDefault();
+  addHistNote(e.target.dataset.histIn, e.target.value);
+});
+$('#list-cl').addEventListener('change', e=>{
+  const sel=e.target.closest('[data-st-id]'); if(!sel) return;
+  const p=db.p.find(x=>x.id===sel.dataset.stId); if(!p) return;
+  p.estado=sel.value;
+  p.last=iso(new Date());
+  if(!Array.isArray(p.hist)) p.hist=[];
+  p.hist.push({at:nowS(), t:'Estado cambiado a '+sel.value});
+  saveDB(); renderClientes(); toast('Estado actualizado');
+});
 $('#list-cl').addEventListener('click', e=>{
   const b=e.target.closest('[data-cla]'); if(!b) return;
   const p=db.p.find(x=>x.id===b.dataset.id); if(!p) return;
-  if(b.dataset.cla==='wa'){
-    const first=(p.name||'').split(' ')[0]||'hola';
-    const msg=`Hola ${first}, soy ejecutivo de Claro. Platicamos sobre ${p.pnotes||pkgLine(p)}. ¿Pudo revisarlo? Quedo atento para apoyarle con su instalación.`;
-    window.open('https://wa.me/503'+p.phone+'?text='+encodeURIComponent(msg), '_blank', 'noopener');
-  }else editProspect(p);
+  const act=b.dataset.cla;
+  if(act==='wa') openWaTemplatesModal(p);
+  else if(act==='edit') editProspect(p);
+  else if(act==='ics') downloadIcs(p);
+  else if(act==='rem-done'){
+    if(!Array.isArray(p.hist)) p.hist=[];
+    p.hist.push({at:nowS(), t:'Recordatorio completado: '+fdt(p.rem?.at||'')});
+    p.rem=null; saveDB(); renderClientes(); toast('Recordatorio marcado listo');
+  }else if(act==='rem-snooze' && p.rem){
+    const d=parseLocalDT(p.rem.at) || new Date();
+    d.setDate(d.getDate()+3);
+    p.rem.at=iso(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes());
+    saveDB(); renderClientes(); toast('Recordatorio movido +3 días');
+  }else if(act==='hist-add'){
+    const inp=b.closest('.hist-add-row').querySelector('input');
+    addHistNote(p.id, inp ? inp.value : '');
+  }
 });
 
 /* FORM */
@@ -1326,7 +1588,29 @@ $('#cl-caja').addEventListener('change', e=>$('#cl-caja-wrap').style.display=e.t
 $('#cl-rem-on').addEventListener('change', e=>{ $('#cl-rem-box').style.display=e.target.checked?'grid':'none'; $('#cl-rem-box').style.gap='8px'; $('#rem-sum-tag').textContent=e.target.checked?'Activo':'Opcional'; });
 $('#cl-rem-type').addEventListener('click', e=>{ const b=e.target.closest('[data-rt]'); if(!b) return; selectedRemType=b.dataset.rt; $$('#cl-rem-type button').forEach(x=>x.classList.toggle('on', x===b)); });
 $('#cl-rem-sc').addEventListener('click', e=>{ const b=e.target.closest('[data-d]'); if(!b) return; const d=new Date(); d.setDate(d.getDate()+ +b.dataset.d); $('#cl-rem-date').value=iso(d); });
-$('#cl-phone').addEventListener('input', e=>e.target.value=fph(e.target.value));
+function checkPhoneDup(){
+  let w = $('#dup-warn');
+  if(!w){
+    w = document.createElement('div');
+    w.id = 'dup-warn';
+    w.className = 'alert-warn';
+    w.style.cssText = 'display:none;margin:4px 0 0';
+    $('#cl-phone').insertAdjacentElement('afterend', w);
+  }
+  const ph = $('#cl-phone').value.replace(/\D/g,'').slice(-8);
+  const curId = $('#cl-id').value;
+  if(ph.length===8){
+    const match = db.p.find(x => x.phone===ph && x.id!==curId);
+    if(match){
+      w.textContent = `⚠ Ya existe un prospecto con este teléfono: ${match.name} (${match.estado}).`;
+      w.style.display = 'block';
+      return match;
+    }
+  }
+  w.style.display = 'none';
+  return null;
+}
+$('#cl-phone').addEventListener('input', e=>{ e.target.value=fph(e.target.value); checkPhoneDup(); });
 $('#cl-net').addEventListener('change', updatePkgTag);
 ['#cl-tv','#cl-fija','#cl-pos','#cl-full'].forEach(s=>$(s).addEventListener('change', updatePkgTag));
 
@@ -1344,7 +1628,7 @@ function resetForm(){
   $('#cl-caja-wrap').style.display='none'; $('#cl-rem-box').style.display='none';
   $('#rem-sum-tag').textContent='Opcional'; $('#cl-del').style.display='none';
   $('#est-extra-wrap').style.display='none'; $('#prefill-banner').style.display='none';
-  renderFormChips(); updatePkgTag();
+  renderFormChips(); updatePkgTag(); checkPhoneDup();
 }
 $('#prefill-clear').addEventListener('click', resetForm);
 function applyPrefill(pf){
@@ -1375,7 +1659,7 @@ function editProspect(p){
     const [d,t]=(p.rem.at||'').split('T'); $('#cl-rem-date').value=d||''; $('#cl-rem-time').value=t||'09:00';
     $('#cl-rem-goal').value=p.rem.goal||''; $('#rem-sum-tag').textContent='Activo';
   }
-  $('#cl-del').style.display='inline-flex'; renderFormChips(); updatePkgTag(); switchCampoTab('nuevo');
+  $('#cl-del').style.display='inline-flex'; renderFormChips(); updatePkgTag(); checkPhoneDup(); switchCampoTab('nuevo');
 }
 $('#cl-save').addEventListener('click', ()=>{
   const name=$('#cl-name').value.trim(); if(!name){ $('#cl-name').focus(); toast('Escribe el nombre del titular'); return; }
@@ -1411,8 +1695,18 @@ function renderChecklist(){
 $('#ck-list').addEventListener('change', e=>{ if(e.target.dataset.cki!==undefined){ db.check[e.target.dataset.cki]=e.target.checked; saveDB(); renderChecklist(); } });
 $('#ck-reset').addEventListener('click', ()=>{ db.check={}; saveDB(); renderChecklist(); toast('Checklist reiniciado'); });
 
-function downloadFile(fname, content){
-  try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type:'application/json'})); a.download=fname; document.body.appendChild(a); a.click(); a.remove(); }catch(_){}
+function downloadFile(fname, content, mime){
+  try{
+    const url = URL.createObjectURL(new Blob([content],{type:mime||'application/json'}));
+    const a=document.createElement('a'); a.href=url; a.download=fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1500);
+  }catch(_){}
+}
+function csvCell(v){
+  let s = String(v ?? '');
+  if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g,'""') + '"';
 }
 $('#cp-sum').addEventListener('click', ()=>{
   const c=s=>db.p.filter(p=>p.estado===s).length;
@@ -1421,8 +1715,20 @@ $('#cp-sum').addEventListener('click', ()=>{
 });
 $('#cp-exp').addEventListener('click', ()=>{
   const j=JSON.stringify({exportado:new Date().toISOString(), p:db.p, check:db.check, notas:$('#nb').value}, null, 2);
-  downloadFile('claro360-respaldo-'+iso(new Date())+'.json', j);
+  downloadFile('claro360-respaldo-'+iso(new Date())+'.json', j, 'application/json');
+  store.set(K_LAST_BACKUP, new Date().toISOString());
+  updateBackupBanner();
   copyText(j).then(()=>toast('JSON descargado y copiado'));
+});
+$('#cp-csv').addEventListener('click', ()=>{
+  const hdr=['Nombre','Teléfono','Zona','Referencia','Estado','Paquete','Notas','Recordatorio','Creado'];
+  const rows=db.p.map(p=>[
+    p.name, fph(p.phone), p.zone, p.ref||'', p.estado, pkgLine(p),
+    (p.pnotes||'')+(p.story?' | '+p.story:''), p.rem?`${p.rem.type} ${fdt(p.rem.at)}`:'', p.created||''
+  ].map(csvCell).join(','));
+  const csv='\uFEFF'+[hdr.map(csvCell).join(','), ...rows].join('\r\n');
+  downloadFile('claro360-prospectos-'+iso(new Date())+'.csv', csv, 'text/csv;charset=utf-8');
+  toast('CSV exportado');
 });
 $('#cp-imp').addEventListener('click', ()=>{
   $('#mg-t').textContent='Importar respaldo JSON';
@@ -1442,7 +1748,7 @@ function doImport(raw){
     let cnt=0;
     arr.forEach(x=>{
       if(!x||!x.name) return;
-      const obj=x.estado?x:{id:x.id||uid(), name:x.name, phone:String(x.phone||'').replace(/\D/g,'').slice(-8), zone:x.zone||'Usulután', ref:x.zone||'', internet:'', tv:/triple|full/i.test(x.pack||''), fija:/triple|full/i.test(x.pack||''), pos:/pospago|full/i.test(x.pack||''), full:/full/i.test(x.pack||''), caja:false, cajaQty:1, extras:[], pnotes:x.pack||'', estado:ESTADOS.includes(x.status)?x.status:'Seguimiento', chips:[], story:x.notes||'', created:nowS(), last:iso(new Date()), rem:null};
+      const obj=x.estado?Object.assign({}, x, {hist:Array.isArray(x.hist)?x.hist:[]}):{id:x.id||uid(), name:x.name, phone:String(x.phone||'').replace(/\D/g,'').slice(-8), zone:x.zone||'Usulután', ref:x.zone||'', internet:'', tv:/triple|full/i.test(x.pack||''), fija:/triple|full/i.test(x.pack||''), pos:/pospago|full/i.test(x.pack||''), full:/full/i.test(x.pack||''), caja:false, cajaQty:1, extras:[], pnotes:x.pack||'', estado:ESTADOS.includes(x.status)?x.status:'Seguimiento', chips:[], story:x.notes||'', created:nowS(), last:iso(new Date()), rem:null, hist:x.notes?[{at:nowS(),t:x.notes}]:[]};
       const i=db.p.findIndex(p=>p.id===obj.id); if(i>=0) db.p[i]=obj; else db.p.unshift(obj); cnt++;
     });
     if(d.check) db.check=Object.assign({}, db.check, d.check);
@@ -1466,7 +1772,8 @@ function applyShortcutsFromUrl(){
     const params = new URLSearchParams(location.search);
     const tab = params.get('tab');
     const sub = params.get('sub');
-    if(!tab) return;
+    const openParam = params.get('open');
+    if(!tab && !openParam) return;
     if(['combos','hogar','movil','reglas','campo'].includes(tab)) goTab(tab);
     if(tab==='campo' && ['pendientes','nuevo','cierre','notas'].includes(sub)) switchCampoTab(sub);
     if(tab==='hogar' && ['focalizada','full','regular'].includes(sub)) switchHogarTab(sub);
@@ -1476,6 +1783,7 @@ function applyShortcutsFromUrl(){
       $$('#m-tabs button').forEach(x=>x.classList.toggle('on', x.dataset.mt===sub));
       renderMovil();
     }
+    if(openParam==='firma') openFirmaOverlay();
     history.replaceState(null, '', location.pathname + location.hash);
   }catch(_){}
 }
@@ -1590,6 +1898,7 @@ updatePkgTag();
 renderClientes();
 renderChecklist();
 updateBadge();
+updateBackupBanner();
 applyShortcutsFromUrl();
 })();
 </script>

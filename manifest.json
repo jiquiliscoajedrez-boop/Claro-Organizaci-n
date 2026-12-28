@@ -69,6 +69,19 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "Práctica de firma",
+      "short_name": "Firma",
+      "description": "Abrir el simulador educativo de firma electrónica",
+      "url": "./?tab=campo&sub=cierre&open=firma",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

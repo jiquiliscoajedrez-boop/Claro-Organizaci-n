@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Práctica de Firma Electrónica — Simulador educativo</title>
+  <style>
+    :root {
+      --bg:#f1f5f9; --card:#ffffff; --soft:#f8fafc; --ink:#0f172a; --mute:#475569;
+      --line:#cbd5e1; --brand:#1e1b4b; --ok:#15803d; --ok-bg:#f0fdf4; --warn:#92400e; --warn-bg:#fffbeb;
+      --red:#b91c1c; --red-bg:#fef2f2;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body {
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg); color:var(--ink); min-height:100vh; padding:12px;
+      display:flex; justify-content:center; align-items:flex-start; line-height:1.45;
+    }
+    .app {
+      width:100%; max-width:640px; background:var(--card); border:1px solid var(--line);
+      border-radius:18px; overflow:hidden; box-shadow:0 12px 30px rgba(15,23,42,.08);
+    }
+    .banner {
+      background:var(--warn-bg); border-bottom:1px solid #fde68a; color:var(--warn);
+      padding:9px 14px; font-size:.78rem; font-weight:700; text-align:center;
+    }
+    .progress {
+      background:var(--soft); border-bottom:1px solid #e2e8f0; padding:14px 12px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:4px;
+    }
+    .step-ind { display:flex; flex-direction:column; align-items:center; width:68px; flex:none; }
+    .dot {
+      width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+      font-weight:800; font-size:.86rem; border:2px solid var(--line); background:#fff; color:var(--mute);
+    }
+    .dot.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+    .dot.done { background:var(--ok); border-color:var(--ok); color:#fff; }
+    .lbl { font-size:.68rem; font-weight:700; color:var(--mute); margin-top:5px; text-align:center; line-height:1.15; }
+    .lbl.active { color:var(--brand); }
+    .lbl.done { color:var(--ok); }
+    .bar { flex:1; height:3px; background:var(--line); margin-top:16px; border-radius:99px; }
+    .bar.done { background:var(--ok); }
+    .content { padding:18px 16px 20px; }
+    .step { display:none; }
+    .step.on { display:block; animation:fade .2s ease; }
+    @keyframes fade { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
+    h1 { font-size:1.22rem; font-weight:850; margin-bottom:4px; }
+    .sub { font-size:.86rem; color:var(--mute); margin-bottom:14px; }
+    .priv {
+      background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a;
+      border-radius:11px; padding:9px 11px; font-size:.78rem; margin-bottom:14px;
+    }
+    label.fl { display:block; font-size:.8rem; font-weight:800; color:var(--ink); margin-bottom:5px; }
+    input[type="text"] {
+      width:100%; border:1.5px solid var(--line); border-radius:11px; padding:11px 12px;
+      font-size:1.05rem; font-weight:700; letter-spacing:.04em; outline:0;
+    }
+    input[type="text"]:focus { border-color:var(--brand); }
+    .err { color:var(--red); font-size:.78rem; font-weight:700; margin-top:5px; display:none; }
+    .err.on { display:block; }
+    .row-between { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .link-btn { background:none; border:0; color:var(--brand); font-weight:800; font-size:.8rem; text-decoration:underline; cursor:pointer; }
+    .docs { display:grid; gap:9px; margin-bottom:14px; }
+    .doc-card {
+      border:1.5px solid var(--line); border-radius:12px; padding:10px 11px;
+      display:flex; align-items:center; gap:10px; background:#fff;
+    }
+    .doc-card.loaded { border-color:var(--ok); background:var(--ok-bg); }
+    .doc-thumb {
+      width:46px; height:46px; border-radius:9px; background:var(--soft); border:1px solid #e2e8f0;
+      display:grid; place-items:center; flex:none; overflow:hidden; font-size:.7rem; font-weight:800; color:var(--mute);
+    }
+    .doc-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .doc-info { flex:1; min-width:0; }
+    .doc-info b { display:block; font-size:.85rem; }
+    .doc-info small { display:block; font-size:.74rem; color:var(--mute); }
+    .doc-acts { display:flex; gap:5px; flex:none; flex-wrap:wrap; justify-content:flex-end; }
+    .file-lbl, .mini-btn {
+      border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px;
+      padding:6px 9px; font-size:.73rem; font-weight:800; cursor:pointer; display:inline-block;
+    }
+    .file-lbl input { display:none; }
+    .summary-strip {
+      background:var(--soft); border:1px solid #e2e8f0; border-radius:11px; padding:10px 12px;
+      display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; font-size:.8rem;
+    }
+    .summary-strip span { color:var(--mute); display:block; font-size:.7rem; font-weight:700; }
+    .summary-strip b { font-size:.9rem; }
+    .checks { display:grid; gap:8px; margin-bottom:12px; }
+    .check-card {
+      border:1.5px solid var(--line); border-radius:12px; padding:11px; display:flex; align-items:flex-start;
+      gap:10px; cursor:pointer; background:#fff; font-size:.86rem; font-weight:600;
+    }
+    .check-card.checked { border-color:var(--ok); background:var(--ok-bg); }
+    .check-card input { width:20px; height:20px; margin-top:1px; accent-color:var(--ok); flex:none; }
+    .canvas-wrap {
+      border:2px dashed #94a3b8; border-radius:14px; background:#fff; height:190px; position:relative;
+      overflow:hidden; margin-bottom:8px;
+    }
+    .canvas-wrap.locked { border-style:solid; border-color:var(--ok); background:#f8fff9; }
+    #sig-canvas { width:100%; height:100%; display:block; touch-action:none; cursor:crosshair; }
+    .canvas-wrap.locked #sig-canvas { pointer-events:none; cursor:default; }
+    .canvas-hint {
+      position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+      color:#94a3b8; font-size:.85rem; font-weight:700;
+    }
+    .canvas-wrap.has-ink .canvas-hint { display:none; }
+    .sig-status { font-size:.78rem; font-weight:700; color:var(--mute); margin-bottom:10px; }
+    .sig-status.ok { color:var(--ok); }
+    .btns { display:flex; gap:8px; margin-top:14px; }
+    .btn {
+      flex:1; border:0; border-radius:11px; padding:12px 14px; font-size:.9rem; font-weight:800;
+      cursor:pointer; background:var(--brand); color:#fff; min-height:46px;
+    }
+    .btn:disabled { opacity:.42; cursor:not-allowed; }
+    .btn.sec { background:#e2e8f0; color:var(--ink); }
+    .btn.ok { background:var(--ok); color:#fff; }
+    .btn.sm { padding:9px 11px; min-height:38px; font-size:.8rem; }
+    .done-badge {
+      width:58px; height:58px; border-radius:50%; background:var(--ok-bg); color:var(--ok);
+      border:2px solid var(--ok); display:grid; place-items:center; font-size:1.7rem; margin:0 auto 10px;
+    }
+    .sig-preview {
+      border:1px solid var(--line); border-radius:12px; background:#fff; padding:8px; text-align:center; margin:10px 0;
+    }
+    .sig-preview img { max-width:100%; max-height:130px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="banner">Modo Práctica / Guía — Simulador educativo local (sin envío a servidores)</div>
+
+    <div class="progress" id="progressBar">
+      <div class="step-ind"><div class="dot active" id="ind-1">1</div><div class="lbl active" id="lbl-1">DUI</div></div>
+      <div class="bar" id="line-1"></div>
+      <div class="step-ind"><div class="dot" id="ind-2">2</div><div class="lbl" id="lbl-2">Documentos</div></div>
+      <div class="bar" id="line-2"></div>
+      <div class="step-ind"><div class="dot" id="ind-3">3</div><div class="lbl" id="lbl-3">Aceptar</div></div>
+      <div class="bar" id="line-3"></div>
+      <div class="step-ind"><div class="dot" id="ind-4">4</div><div class="lbl" id="lbl-4">Firma</div></div>
+    </div>
+
+    <div class="content">
+      <section class="step on" id="step-1">
+        <h1>1. Ingresa tu número de DUI</h1>
+        <p class="sub">Formato El Salvador: 8 dígitos, guion y 1 dígito verificador.</p>
+        <div class="priv">
+          <strong>Privacidad:</strong> esta práctica corre 100% en este dispositivo. Puedes usar un DUI de ejemplo (<code>00000000-0</code>) y nada se guarda ni se envía por internet.
+        </div>
+        <label class="fl" for="duiInput">Número de DUI</label>
+        <input type="text" id="duiInput" inputmode="numeric" maxlength="10" placeholder="00000000-0" autocomplete="off">
+        <div class="err" id="duiError">Escribe un DUI válido en formato 00000000-0.</div>
+        <div class="row-between">
+          <button type="button" class="link-btn" id="fillExampleBtn">Usar ejemplo (00000000-0)</button>
+          <span style="font-size:.74rem;color:var(--mute)">Solo para práctica</span>
+        </div>
+        <div class="btns">
+          <button type="button" class="btn" id="btnStep1Next">Continuar a documentos</button>
+        </div>
+      </section>
+
+      <section class="step" id="step-2">
+        <h1>2. Adjunta documentos (Opcional)</h1>
+        <p class="sub">Practica cómo se cargan las fotos solicitadas. Cargados: <b id="docsCounter">0 de 5</b>.</p>
+        <div class="docs" id="docsGrid"></div>
+        <div class="btns">
+          <button type="button" class="btn sec" id="btnStep2Back">Atrás</button>
+          <button type="button" class="btn" id="btnStep2Next">Continuar</button>
+        </div>
+      </section>
+
+      <section class="step" id="step-3">
+        <h1>3. Autorización y confirmación</h1>
+        <p class="sub">Revisa el resumen y marca las 3 casillas para habilitar la firma.</p>
+        <div class="summary-strip">
+          <div><span>DUI ingresado</span><b id="authDniDisplay">—</b></div>
+          <div><span>Documentos</span><b id="authDocsDisplay">—</b></div>
+        </div>
+        <div class="checks">
+          <label class="check-card"><input type="checkbox" class="check-input"><span>Acepto la Política de Privacidad.</span></label>
+          <label class="check-card"><input type="checkbox" class="check-input"><span>Autorizo el uso y tratamiento de mis datos personales.</span></label>
+          <label class="check-card"><input type="checkbox" class="check-input"><span>Acepto los Términos y Condiciones y confirmo mi consentimiento.</span></label>
+        </div>
+        <div style="font-size:.78rem;font-weight:700;color:var(--mute)" id="checkCounter">0 de 3 casillas marcadas</div>
+        <div class="btns">
+          <button type="button" class="btn sec" id="btnStep3Back">Atrás</button>
+          <button type="button" class="btn" id="btnStep3Next" disabled>Ir a firmar</button>
+        </div>
+      </section>
+
+      <section class="step" id="step-4">
+        <h1>4. Dibuja tu firma</h1>
+        <p class="sub">Usa tu dedo o ratón dentro del recuadro, luego pulsa <b>Guardar firma</b>.</p>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="sig-canvas"></canvas>
+          <div class="canvas-hint">Firma aquí</div>
+        </div>
+        <div class="sig-status" id="sigStatus">Pendiente: dibuja tu trazo.</div>
+        <div class="btns" style="margin-top:0">
+          <button type="button" class="btn sec sm" id="btnClearSign">Limpiar</button>
+          <button type="button" class="btn ok sm" id="btnSaveSign" disabled>Guardar firma</button>
+        </div>
+        <div class="btns">
+          <button type="button" class="btn sec" id="btnStep4Back">Atrás</button>
+          <button type="button" class="btn" id="btnFinish" disabled>Finalizar práctica</button>
+        </div>
+      </section>
+
+      <section class="step" id="step-done" style="text-align:center">
+        <div class="done-badge">✓</div>
+        <h1>¡Excelente! Práctica completada</h1>
+        <p class="sub">Así se verá el cierre cuando completes el proceso real.</p>
+        <div class="summary-strip" style="text-align:left">
+          <div><span>DUI practicado</span><b id="summaryDui">—</b></div>
+          <div><span>Documentos</span><b id="summaryDocs">—</b></div>
+        </div>
+        <div class="sig-preview"><img id="summarySignImg" alt="Firma practicada"></div>
+        <div class="priv" style="text-align:left">
+          Ningún dato se almacenó ni se transmitió. Al reiniciar o cerrar esta pantalla todo se borra automáticamente.
+        </div>
+        <div class="btns">
+          <button type="button" class="btn" id="btnRestart">Reiniciar práctica</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    'use strict';
+
+    const docSlots = [
+      { id:'dui-front', title:'DUI — Frente (Derecho)', subtitle:'Foto legible al 150%, sin reflejos', dataUrl:null },
+      { id:'dui-back', title:'DUI — Reverso (Atrás)', subtitle:'Foto completa de los bordes', dataUrl:null },
+      { id:'recibo-luz', title:'Recibo de energía eléctrica', subtitle:'Máximo 60 días de vencido', dataUrl:null },
+      { id:'ingresos', title:'Comprobante de ingresos o factura competencia', subtitle:'Constancia, boleta, remesa o recibo pagado', dataUrl:null },
+      { id:'extra-fachada', title:'Fachada o respaldo adicional (Opcional)', subtitle:'Foto de vivienda, negocio o apoyo', dataUrl:null }
+    ];
+
+    function makeSampleSvg(label){
+      const safe = String(label).slice(0,22).replace(/[<>&"]/g,'');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150"><rect width="240" height="150" rx="12" fill="#e2e8f0"/><rect x="14" y="14" width="212" height="122" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="5 4"/><text x="120" y="68" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#334155">EJEMPLO</text><text x="120" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">${safe}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    let userDui = '';
+    let hasDrawn = false;
+    let isSignatureSaved = false;
+    let savedDataUrl = '';
+    let draftDataUrl = '';
+    let isDrawing = false;
+    let lastX = 0, lastY = 0;
+    let lastCanvasW = 0, lastCanvasH = 0;
+
+    const $ = id => document.getElementById(id);
+    const sections = { 1:$('step-1'), 2:$('step-2'), 3:$('step-3'), 4:$('step-4'), done:$('step-done') };
+    const duiInput = $('duiInput'), duiError = $('duiError');
+    const docsGrid = $('docsGrid'), docsCounter = $('docsCounter');
+    const checkInputs = [...document.querySelectorAll('.check-input')];
+    const canvasWrap = $('canvasWrap'), canvas = $('sig-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function formatDui(raw){
+      const d = String(raw || '').replace(/\D/g, '').slice(0, 9);
+      return d.length > 8 ? d.slice(0, 8) + '-' + d.slice(8) : d;
+    }
+
+    function uploadedCount(){
+      return docSlots.filter(s => !!s.dataUrl).length;
+    }
+
+    function updateProgress(step){
+      const bar = $('progressBar');
+      if (step === 'done') { bar.style.display = 'none'; return; }
+      bar.style.display = 'flex';
+      for (let i = 1; i <= 4; i++) {
+        const dot = $('ind-' + i), lbl = $('lbl-' + i);
+        dot.className = 'dot' + (i < step ? ' done' : i === step ? ' active' : '');
+        dot.textContent = i < step ? '✓' : String(i);
+        lbl.className = 'lbl' + (i < step ? ' done' : i === step ? ' active' : '');
+        if (i < 4) $('line-' + i).className = 'bar' + (i < step ? ' done' : '');
+      }
+    }
+
+    function goToStep(step){
+      Object.values(sections).forEach(s => s.classList.remove('on'));
+      sections[step].classList.add('on');
+      updateProgress(step);
+      if (step === 3) {
+        $('authDniDisplay').textContent = userDui;
+        const c = uploadedCount();
+        $('authDocsDisplay').textContent = c === 0 ? 'Omitidos (0 de 5)' : `${c} de 5 cargados`;
+      }
+      if (step === 4) {
+        requestAnimationFrame(() => resizeCanvas(true, true));
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // Paso 1
+    duiInput.addEventListener('input', () => {
+      duiInput.value = formatDui(duiInput.value);
+      duiError.classList.remove('on');
+    });
+    $('fillExampleBtn').addEventListener('click', () => {
+      duiInput.value = '00000000-0';
+      duiError.classList.remove('on');
+    });
+    $('btnStep1Next').addEventListener('click', () => {
+      const val = duiInput.value.trim();
+      if (!/^\d{8}-\d$/.test(val)) {
+        duiError.classList.add('on');
+        duiInput.focus();
+        return;
+      }
+      userDui = val;
+      goToStep(2);
+    });
+
+    // Paso 2
+    function renderDocs(){
+      docsGrid.innerHTML = '';
+      docSlots.forEach((slot, idx) => {
+        const card = document.createElement('div');
+        card.className = 'doc-card' + (slot.dataUrl ? ' loaded' : '');
+        card.innerHTML = `
+          <div class="doc-thumb">${slot.dataUrl ? `<img src="${slot.dataUrl}" alt="">` : (idx + 1)}</div>
+          <div class="doc-info"><b>${slot.title}</b><small>${slot.subtitle}</small></div>
+          <div class="doc-acts">
+            <button type="button" class="mini-btn" data-sample="${idx}">Ejemplo</button>
+            <label class="file-lbl">${slot.dataUrl ? 'Cambiar' : 'Subir foto'}<input type="file" accept="image/*" data-file="${idx}"></label>
+          </div>`;
+        docsGrid.appendChild(card);
+      });
+      docsCounter.textContent = `${uploadedCount()} de 5`;
+    }
+    docsGrid.addEventListener('click', e => {
+      const b = e.target.closest('[data-sample]');
+      if (!b) return;
+      const slot = docSlots[Number(b.dataset.sample)];
+      slot.dataUrl = makeSampleSvg(slot.title);
+      renderDocs();
+    });
+    docsGrid.addEventListener('change', e => {
+      const inp = e.target.closest('[data-file]');
+      if (!inp || !inp.files || !inp.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        docSlots[Number(inp.dataset.file)].dataUrl = String(reader.result || '');
+        renderDocs();
+      };
+      reader.readAsDataURL(inp.files[0]);
+    });
+    $('btnStep2Back').addEventListener('click', () => goToStep(1));
+    $('btnStep2Next').addEventListener('click', () => goToStep(3));
+
+    // Paso 3
+    function updateChecks(){
+      const n = checkInputs.filter(c => c.checked).length;
+      checkInputs.forEach(c => c.closest('.check-card').classList.toggle('checked', c.checked));
+      $('checkCounter').textContent = `${n} de 3 casillas marcadas`;
+      $('btnStep3Next').disabled = n !== 3;
+    }
+    checkInputs.forEach(c => c.addEventListener('change', updateChecks));
+    $('btnStep3Back').addEventListener('click', () => goToStep(2));
+    $('btnStep3Next').addEventListener('click', () => goToStep(4));
+
+    // Paso 4 — Canvas DPI + preservación proporcional al rotar/redimensionar
+    function drawImageContain(dataUrl, w, h){
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        if (!img.width || !img.height) return;
+        const scale = Math.min(w / img.width, h / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      };
+      img.src = dataUrl;
+    }
+
+    function resizeCanvas(restore, force){
+      const rect = canvasWrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const rw = Math.round(rect.width);
+      const rh = Math.round(rect.height);
+      if (!force && rw === lastCanvasW && rh === lastCanvasH) return;
+      const prev = restore ? (isSignatureSaved ? savedDataUrl : (draftDataUrl || (hasDrawn ? canvas.toDataURL('image/png') : ''))) : '';
+      lastCanvasW = rw;
+      lastCanvasH = rh;
+      const dpr = Math.max(window.devicePixelRatio || 1, 1);
+      canvas.width = Math.round(rw * dpr);
+      canvas.height = Math.round(rh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#0f172a';
+      ctx.clearRect(0, 0, rw, rh);
+      if (prev) drawImageContain(prev, rw, rh);
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        if (sections[4].classList.contains('on')) resizeCanvas(true, false);
+      }).observe(canvasWrap);
+    } else {
+      window.addEventListener('resize', () => {
+        if (sections[4].classList.contains('on')) resizeCanvas(true, false);
+      });
+    }
+
+    function getPt(e){
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function updateSigUI(){
+      canvasWrap.classList.toggle('has-ink', hasDrawn);
+      canvasWrap.classList.toggle('locked', isSignatureSaved);
+      $('btnSaveSign').disabled = !hasDrawn;
+      $('btnSaveSign').textContent = isSignatureSaved ? 'Editar firma' : 'Guardar firma';
+      $('btnClearSign').disabled = isSignatureSaved || !hasDrawn;
+      $('btnFinish').disabled = !isSignatureSaved;
+      const st = $('sigStatus');
+      if (isSignatureSaved) {
+        st.textContent = 'Firma bloqueada y lista para finalizar.';
+        st.className = 'sig-status ok';
+      } else if (hasDrawn) {
+        st.textContent = 'Trazo listo: pulsa «Guardar firma».';
+        st.className = 'sig-status';
+      } else {
+        st.textContent = 'Pendiente: dibuja tu trazo.';
+        st.className = 'sig-status';
+      }
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (isSignatureSaved) return;
+      e.preventDefault();
+      try { canvas.setPointerCapture(e.pointerId); } catch(_){}
+      const pt = getPt(e);
+      isDrawing = true;
+      lastX = pt.x; lastY = pt.y;
+      ctx.beginPath();
+      ctx.moveTo(pt.x, pt.y);
+      ctx.lineTo(pt.x + 0.1, pt.y + 0.1);
+      ctx.stroke();
+      hasDrawn = true;
+      updateSigUI();
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!isDrawing || isSignatureSaved) return;
+      e.preventDefault();
+      const pt = getPt(e);
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      lastX = pt.x; lastY = pt.y;
+    });
+
+    function endStroke(e){
+      if (!isDrawing) return;
+      isDrawing = false;
+      try { if (e && e.pointerId !== undefined) canvas.releasePointerCapture(e.pointerId); } catch(_){}
+      draftDataUrl = canvas.toDataURL('image/png');
+    }
+    canvas.addEventListener('pointerup', endStroke);
+    canvas.addEventListener('pointercancel', endStroke);
+
+    function clearSignature(){
+      const r = canvasWrap.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      hasDrawn = false;
+      isSignatureSaved = false;
+      draftDataUrl = '';
+      savedDataUrl = '';
+      updateSigUI();
+    }
+
+    $('btnClearSign').addEventListener('click', () => {
+      if (!isSignatureSaved) clearSignature();
+    });
+    $('btnSaveSign').addEventListener('click', () => {
+      if (isSignatureSaved) {
+        isSignatureSaved = false;
+        draftDataUrl = savedDataUrl || canvas.toDataURL('image/png');
+        updateSigUI();
+        return;
+      }
+      if (!hasDrawn) return;
+      savedDataUrl = canvas.toDataURL('image/png');
+      isSignatureSaved = true;
+      updateSigUI();
+    });
+    $('btnStep4Back').addEventListener('click', () => goToStep(3));
+    $('btnFinish').addEventListener('click', () => {
+      if (!isSignatureSaved || !savedDataUrl) return;
+      $('summaryDui').textContent = userDui;
+      const c = uploadedCount();
+      $('summaryDocs').textContent = c === 0 ? 'Omitidos en práctica (0 de 5)' : `${c} de 5 cargados`;
+      $('summarySignImg').src = savedDataUrl;
+      goToStep('done');
+    });
+
+    // Reinicio
+    $('btnRestart').addEventListener('click', () => {
+      userDui = '';
+      duiInput.value = '';
+      duiError.classList.remove('on');
+      docSlots.forEach(s => s.dataUrl = null);
+      renderDocs();
+      checkInputs.forEach(c => c.checked = false);
+      updateChecks();
+      clearSignature();
+      goToStep(1);
+    });
+
+    renderDocs();
+    updateChecks();
+    updateSigUI();
+  })();
+  </script>
+</body>
+</html>
