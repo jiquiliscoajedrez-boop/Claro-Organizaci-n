@@ -1,0 +1,72 @@
+/* =====================================================================
+ * RedPulso — Tokens de diseño (v4.0)
+ * Estética empresarial sobria: neutros + línea de acento #DA291C.
+ * ===================================================================== */
+
+:root {
+  --red: #DA291C;
+  --red-dark: #B42015;
+  --red-soft: #FDF2F1;
+
+  --bg: #F4F5F7;
+  --card: #FFFFFF;
+  --soft: #F9FAFB;
+  --head-bg: #FFFFFF;
+  --ink: #111827;
+  --ink-2: #374151;
+  --mute: #6B7280;
+  --line: #E5E7EB;
+  --line-2: #D1D5DB;
+
+  --ok: #15803D;
+  --ok-bg: #F0FDF4;
+  --warn: #B45309;
+  --warn-bg: #FFFBEB;
+  --info: #1D4ED8;
+  --info-bg: #EFF6FF;
+  --pur: #6D28D9;
+  --pur-bg: #F5F3FF;
+  --wa: #16A34A;
+  --wa-dark: #15803D;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+  --shadow-lg: 0 12px 32px rgba(17, 24, 39, 0.14);
+
+  --hd-h: 58px;
+  --nav-h: 62px;
+  --max-w: 980px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+[data-theme="dark"] {
+  --red: #E5483B;
+  --red-dark: #C8372B;
+  --red-soft: #2D1817;
+
+  --bg: #0F1115;
+  --card: #171A21;
+  --soft: #1E222B;
+  --head-bg: #14171D;
+  --ink: #F3F4F6;
+  --ink-2: #D1D5DB;
+  --mute: #9CA3AF;
+  --line: #282D37;
+  --line-2: #383F4D;
+
+  --ok: #4ADE80;
+  --ok-bg: #10261A;
+  --warn: #FBBF24;
+  --warn-bg: #2A210F;
+  --info: #60A5FA;
+  --info-bg: #132138;
+  --pur: #A78BFA;
+  --pur-bg: #1F1933;
+  --wa: #22C55E;
+  --wa-dark: #16A34A;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+}

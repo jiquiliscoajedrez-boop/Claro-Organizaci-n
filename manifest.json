@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "ClaroExpress 360°",
-  "short_name": "Claro360",
-  "description": "Catálogo unificado Full Claro, Hogar, Pospago, GPON, Guías y Prospectos offline.",
+  "name": "RedPulso",
+  "short_name": "RedPulso",
+  "description": "Catálogo comercial unificado, guías, anotador rápido con recordatorios y CRM offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F4F5F8",
-  "theme_color": "#D4231A",
+  "background_color": "#F4F5F7",
+  "theme_color": "#DA291C",
   "lang": "es-SV",
   "icons": [
     {
@@ -32,10 +32,10 @@
   ],
   "shortcuts": [
     {
-      "name": "+ Nuevo prospecto",
-      "short_name": "Nuevo",
-      "description": "Registrar un nuevo cliente en Campo",
-      "url": "./?tab=campo&sub=nuevo",
+      "name": "Anotador rápido",
+      "short_name": "Rápido",
+      "description": "Anotar un cliente en segundos y recordar en Meta AI",
+      "url": "./?tab=campo&sub=rapido",
       "icons": [
         {
           "src": "./icon-192.png",
@@ -47,7 +47,7 @@
     {
       "name": "Combos Full Claro",
       "short_name": "Combos",
-      "description": "Ver paquetes Full Claro $37–$48",
+      "description": "Ver paquetes Full Claro $35–$48",
       "url": "./?tab=combos",
       "icons": [
         {
@@ -60,7 +60,7 @@
     {
       "name": "Focalizadas Hogar",
       "short_name": "Focalizadas",
-      "description": "Consultar ofertas focalizadas Oriente y sitios seleccionados",
+      "description": "Consultar focalizadas $20/$21, $25/$26, $27/$28 y $32",
       "url": "./?tab=hogar&sub=focalizada",
       "icons": [
         {

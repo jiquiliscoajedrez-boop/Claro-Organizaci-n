@@ -1,16 +1,44 @@
 /* =====================================================================
- * ClaroExpress 360° — Service Worker (claro360-v3.2)
+ * RedPulso — Service Worker (redpulso-v4.0)
+ * Todos los archivos viven planos en la raíz del repositorio.
+ * IMPORTANTE: cada vez que subas cambios, sube CACHE_NAME (ej. redpulso-v4.1).
  * ===================================================================== */
-const CACHE_NAME = 'claro360-v3.2';
+const CACHE_NAME = 'redpulso-v4.0';
+
 const ASSETS = [
   './',
   './index.html',
   './firma.html',
-  './data.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './icon-maskable-512.png'
+  './icon-maskable-512.png',
+  './css-tokens.css',
+  './css-base.css',
+  './css-components.css',
+  './css-views.css',
+  './config.js',
+  './data-combos.js',
+  './data-hogar.js',
+  './data-movil.js',
+  './data-reglas.js',
+  './data-listas.js',
+  './app.js',
+  './core-utils.js',
+  './core-state.js',
+  './ui-icons.js',
+  './ui-modal.js',
+  './ui-feedback.js',
+  './ui-firma.js',
+  './view-combos.js',
+  './view-hogar.js',
+  './view-movil.js',
+  './view-reglas.js',
+  './campo-rapido.js',
+  './campo-clientes.js',
+  './campo-form.js',
+  './campo-whatsapp.js',
+  './campo-cierre.js'
 ];
 
 self.addEventListener('install', event => {
@@ -52,7 +80,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // 1) Navegación HTML: separar firma.html de index.html
+  // Navegación HTML: mantener firma.html separado de index.html
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     const isFirma = url.pathname.endsWith('/firma.html');
     const cacheKey = isFirma ? './firma.html' : './index.html';
@@ -66,53 +94,27 @@ self.addEventListener('fetch', event => {
           return res;
         })
         .catch(() =>
-          caches.match(cacheKey, { ignoreSearch: true }).then(cached =>
-            cached || offlineFallback(
-              'text/html; charset=utf-8',
-              '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sin conexión</title><body style="font-family:system-ui;padding:24px;text-align:center"><h2>Sin conexión</h2><p>Abre la página una vez con internet para guardarla offline.</p></body></html>'
-            )
+          caches.match(cacheKey).then(r =>
+            r || offlineFallback('text/html; charset=utf-8', '<h1>Sin conexión</h1><p>Abre la app cuando recuperes señal para completar la caché inicial.</p>')
           )
         )
     );
     return;
   }
 
-  // 2) data.js: Network-first
-  if (url.pathname.endsWith('/data.js')) {
-    event.respondWith(
-      fetch(req)
+  // Recursos estáticos (CSS, JS, JSON, PNG): cache-first con refresco silencioso
+  event.respondWith(
+    caches.match(req).then(cached => {
+      const net = fetch(req)
         .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put('./data.js', copy));
+            caches.open(CACHE_NAME).then(c => c.put(req, copy));
           }
           return res;
         })
-        .catch(() =>
-          caches.match('./data.js', { ignoreSearch: true }).then(cached =>
-            cached || offlineFallback('text/javascript; charset=utf-8', '/* offline */')
-          )
-        )
-    );
-    return;
-  }
-
-  // 3) Resto de recursos locales: Cache-first + refresco en segundo plano
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(cached => {
-      const netPromise = fetch(req).then(res => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy));
-        }
-        return res;
-      }).catch(() => null);
-
-      if (cached) {
-        event.waitUntil(netPromise);
-        return cached;
-      }
-      return netPromise.then(res => res || offlineFallback('text/plain; charset=utf-8', 'Offline'));
+        .catch(() => cached);
+      return cached || net || offlineFallback('text/plain; charset=utf-8', 'Offline');
     })
   );
 });

@@ -1,0 +1,107 @@
+/* =====================================================================
+ * RedPulso — Estilos puntuales por vista (v4.0)
+ * ===================================================================== */
+
+/* Franja horizontal Regular -> Full Claro */
+.speed-strip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 0.82rem; font-weight: 600;
+}
+.speed-strip .arrow { color: var(--red); font-weight: 700; }
+
+/* Anotador rápido */
+.quick-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: grid; gap: 12px;
+}
+.quick-acts {
+  display: grid; gap: 8px;
+}
+@media (min-width: 560px) {
+  .quick-acts { grid-template-columns: 1fr 1fr; }
+  .quick-acts .btn-primary { grid-column: 1 / -1; }
+}
+
+/* Tarjeta de cliente CRM con barra inferior acoplada */
+.cl-card { padding: 0; overflow: hidden; }
+.cl-body { padding: 13px 14px; display: grid; gap: 6px; }
+.cl-acts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  background: var(--soft);
+}
+.cl-acts button, .cl-acts a {
+  min-height: 38px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 0.74rem; font-weight: 600; color: var(--ink-2);
+  border-right: 1px solid var(--line);
+  text-decoration: none;
+}
+.cl-acts > *:last-child { border-right: 0; }
+.cl-acts button:hover, .cl-acts a:hover { background: var(--card); color: var(--ink); }
+
+/* Línea de tiempo de historial */
+.tl {
+  border-left: 2px solid var(--line);
+  margin-left: 6px; padding-left: 12px;
+  display: grid; gap: 8px;
+}
+.tl-item { font-size: 0.8rem; color: var(--ink-2); position: relative; }
+.tl-item::before {
+  content: '';
+  position: absolute; left: -17px; top: 5px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--line-2);
+}
+.tl-time { font-size: 0.7rem; color: var(--mute); font-weight: 600; }
+
+/* Checklist */
+.chk-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+.chk-item:last-child { border-bottom: 0; }
+.chk-item input[type="checkbox"] {
+  width: 18px; height: 18px; margin-top: 1px; accent-color: var(--red); flex: none;
+}
+
+/* Depurar */
+.dep-row {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.83rem;
+}
+.dep-row:last-child { border-bottom: 0; }
+.dep-row select { width: auto; min-height: 30px; padding: 2px 6px; font-size: 0.75rem; }
+
+/* Visor aislado del simulador de firma */
+.firma-ov {
+  position: fixed; inset: 0; z-index: 70;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+}
+.firma-hd {
+  background: var(--head-bg);
+  border-top: 2px solid var(--red);
+  border-bottom: 1px solid var(--line);
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.firma-hd h3 {
+  font-size: 0.92rem; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.firma-hd-acts { display: flex; align-items: center; gap: 6px; flex: none; }
+.firma-frame { flex: 1; width: 100%; border: 0; background: var(--bg); }
