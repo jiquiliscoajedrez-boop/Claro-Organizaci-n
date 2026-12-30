@@ -1,12 +1,12 @@
 /* =====================================================================
- * RedPulso — Vista 1: Combos Full Claro (v4.0)
+ * RedPulso — Vista 1: Combos Full Claro (v4.1)
  * ===================================================================== */
 
 import { CONFIG } from './config.js';
 import { COMBOS } from './data-combos.js';
 import { IPTV_BENEFITS } from './data-reglas.js';
 import { $, $$, esc, copyText, openWhatsApp, toast } from './core-utils.js';
-import { openDetailModal, closeModal } from './ui-modal.js';
+import { openDetailModal } from './ui-modal.js';
 
 const FILTERS = [
   { id: 'all', label: 'Todos' },
@@ -21,7 +21,7 @@ let query = '';
 function buildWaPitch(item) {
   const wp = CONFIG.WA_PITCH || {};
   const useEmoji = wp.useEmojis !== false;
-  const vendor = wp.vendorName || 'Alejo';
+  const vendor = wp.vendorName || 'Asesor';
   const greeting = (useEmoji ? wp.greeting : wp.greetingPlain || wp.greeting || '')
     .replace('{vendor}', vendor);
   const title = useEmoji

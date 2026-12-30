@@ -1,8 +1,9 @@
 /* =====================================================================
- * RedPulso — Campo: Cierre, Firma, Respaldo y Notas (v4.0)
+ * RedPulso — Campo: Cierre, Firma, Respaldo y Notas (v4.1)
  * ===================================================================== */
 
-import { CHECKLIST_CIERRE } from './data-listas.js';
+import { CONFIG } from './config.js';
+import { CHECK, APOYO_COMERCIAL } from './data-listas.js';
 import {
   state,
   saveNotes,
@@ -10,7 +11,7 @@ import {
   importBackupPayload,
   markBackupNow
 } from './core-state.js';
-import { $, esc, downloadText, fmtDateTime, toast } from './core-utils.js';
+import { $, esc, downloadText, fmtDateTime, daysSince, toast } from './core-utils.js';
 
 let onOpenFirmaCb = () => {};
 let onDataChangedCb = () => {};
@@ -47,15 +48,12 @@ export function renderCierreTab() {
   const wrap = $('#cp-cierre');
   if (!wrap) return;
 
-  const items = Array.isArray(CHECKLIST_CIERRE) && CHECKLIST_CIERRE.length
-    ? CHECKLIST_CIERRE
-    : [
-        'Verificar cobertura GPON o red disponible en la dirección exacta.',
-        'Confirmar precio final, plazo de contrato y si aplica instalación $0 o tabla GPON.',
-        'Solicitar DUI vigente por ambos lados y número alterno de contacto.',
-        'Explicar fecha de corte y primer prorrateo si aplica.',
-        'Practicar firma electrónica con el cliente antes del envío.'
-      ];
+  const warnDays = Number(CONFIG.BACKUP_WARN_DAYS) || 7;
+  const elapsed = daysSince(state.lastBackup);
+  const showBackupWarn = state.clients.length > 0 && elapsed >= warnDays;
+  const warnText = elapsed === Infinity
+    ? 'Aún no has exportado un respaldo de tus prospectos. Conviene guardar una copia JSON.'
+    : `Han pasado ${elapsed} día(s) desde tu último respaldo. Conviene exportar una copia JSON.`;
 
   wrap.innerHTML = `
     <div class="card mb-12">
@@ -71,7 +69,7 @@ export function renderCierreTab() {
     <div class="card mb-12">
       <h3 class="card-title">Checklist de cierre</h3>
       <div>
-        ${items.map((txt, i) => `
+        ${CHECK.map((txt, i) => `
           <label class="chk-item">
             <input type="checkbox" id="chk-c-${i}">
             <span>${esc(txt)}</span>
@@ -80,8 +78,18 @@ export function renderCierreTab() {
       </div>
     </div>
 
+    <div class="card mb-12">
+      <h3 class="card-title">Apoyo comercial rápido</h3>
+      <div style="display:grid;gap:8px">
+        ${APOYO_COMERCIAL.map(item => `
+          <div class="card-sub"><b>${esc(item.k)}:</b> ${esc(item.v)}</div>
+        `).join('')}
+      </div>
+    </div>
+
     <div class="card">
       <h3 class="card-title">Respaldo de datos (JSON)</h3>
+      ${showBackupWarn ? `<div class="alert warn">${esc(warnText)}</div>` : ''}
       <p class="muted">
         Prospectos guardados: <b>${state.clients.length}</b> ·
         Último respaldo: ${state.lastBackup ? esc(fmtDateTime(state.lastBackup)) : 'Nunca'}

@@ -1,14 +1,15 @@
 /* =====================================================================
- * RedPulso — Campo: Lista y gestión de clientes (v4.0)
+ * RedPulso — Campo: Lista y gestión de clientes (v4.1)
  * ===================================================================== */
 
+import { ESTADOS } from './data-listas.js';
 import { state, deleteClient, addClientHistory } from './core-state.js';
 import { $, esc, formatPhone, fmtDateTime, onlyDigits, toast } from './core-utils.js';
 import { ICONS } from './ui-icons.js';
 import { openDetailModal, confirmDialog, closeModal } from './ui-modal.js';
 import { openClientWaModal } from './campo-whatsapp.js';
 
-const ESTADOS = ['Todos', 'Caliente', 'Tibio', 'Frío', 'Cerrado'];
+const FILTER_ESTADOS = ['Todos', ...ESTADOS];
 
 let filterEstado = 'Todos';
 let searchQ = '';
@@ -17,12 +18,16 @@ let onEditCb = () => {};
 function tagClassForEstado(est) {
   if (est === 'Caliente') return 'red';
   if (est === 'Cerrado') return 'ok';
+  if (est === 'Seguimiento') return 'pur';
   if (est === 'Frío') return 'info';
   return 'warn';
 }
 
 function openClientDetail(client) {
   const hist = Array.isArray(client.history) ? client.history : [];
+  const chips = Array.isArray(client.chips) ? client.chips : [];
+  const extras = Array.isArray(client.extras) ? client.extras : [];
+
   const body = `
     <div class="hero-sheet">
       <div>
@@ -38,6 +43,8 @@ function openClientDetail(client) {
       ${client.direccion ? `<div class="card-sub"><b>Dirección:</b> ${esc(client.direccion)}</div>` : ''}
       ${client.recordatorio ? `<div class="card-sub"><b>Recordatorio:</b> ${esc(fmtDateTime(client.recordatorio))}</div>` : ''}
     </div>
+    ${chips.length ? `<div class="blk"><div class="blk-h"><h4>Contexto / etiquetas</h4></div><div class="tags">${chips.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div></div>` : ''}
+    ${extras.length ? `<div class="blk"><div class="blk-h"><h4>Extras de interés</h4></div><div class="tags">${extras.map(x => `<span class="tag pur">${esc(x)}</span>`).join('')}</div></div>` : ''}
     ${client.notas ? `<div class="blk"><div class="blk-h"><h4>Notas</h4></div><p class="card-sub">${esc(client.notas)}</p></div>` : ''}
     <div class="blk">
       <div class="blk-h"><h4>Historial</h4></div>
@@ -115,7 +122,11 @@ export function renderClientesTab() {
   const filtered = state.clients.filter(c => {
     if (filterEstado !== 'Todos' && c.estado !== filterEstado) return false;
     if (!q) return true;
-    const hay = [c.nombre, c.tel, c.zona, c.plan, c.notas].join(' ').toLowerCase();
+    const hay = [
+      c.nombre, c.tel, c.zona, c.plan, c.notas,
+      ...(Array.isArray(c.chips) ? c.chips : []),
+      ...(Array.isArray(c.extras) ? c.extras : [])
+    ].join(' ').toLowerCase();
     return hay.includes(q);
   });
 
@@ -131,7 +142,7 @@ export function renderClientesTab() {
     </div>
 
     <div class="chips-row" id="cl-est-chips">
-      ${ESTADOS.map(est => `<button type="button" class="chip ${filterEstado === est ? 'on' : ''}" data-est="${est}">${est}</button>`).join('')}
+      ${FILTER_ESTADOS.map(est => `<button type="button" class="chip ${filterEstado === est ? 'on' : ''}" data-est="${esc(est)}">${esc(est)}</button>`).join('')}
     </div>
 
     <div class="grid-cards" id="cl-list">

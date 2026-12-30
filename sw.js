@@ -1,9 +1,9 @@
 /* =====================================================================
- * RedPulso — Service Worker (redpulso-v4.0)
+ * RedPulso — Service Worker (redpulso-v4.1)
  * Todos los archivos viven planos en la raíz del repositorio.
- * IMPORTANTE: cada vez que subas cambios, sube CACHE_NAME (ej. redpulso-v4.1).
+ * IMPORTANTE: cada vez que subas cambios, sube CACHE_NAME (ej. redpulso-v4.2).
  * ===================================================================== */
-const CACHE_NAME = 'redpulso-v4.0';
+const CACHE_NAME = 'redpulso-v4.1';
 
 const ASSETS = [
   './',
@@ -43,9 +43,9 @@ const ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' })))
-    )
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
